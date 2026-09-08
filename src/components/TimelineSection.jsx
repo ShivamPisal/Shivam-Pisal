@@ -9,9 +9,9 @@ function TimelineSection({ items, emptyState }) {
         initial={{ opacity: 0, y: 16 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.35 }}
-        className="premium-card mx-auto max-w-3xl rounded-lg border border-metallic-gold/18 bg-white/55 p-6 text-center shadow-[0_12px_28px_rgba(30,20,12,0.08)] dark:bg-white/[0.03] md:p-8"
+        className="premium-card mx-auto max-w-3xl rounded-[20px] border border-metallic-gold/18 bg-white/70 p-6 text-center shadow-[0_8px_20px_rgba(0,0,0,0.1)] dark:bg-white/[0.03] md:p-8"
       >
-        <p className="text-[0.72rem] font-bold uppercase tracking-[0.28em] text-metallic-copper dark:text-metallic-champagne">
+        <p className="text-[0.72rem] font-bold uppercase text-metallic-copper dark:text-metallic-champagne">
           {emptyState.eyebrow}
         </p>
         <h3 className="mt-4 font-heading text-2xl font-semibold text-vintage-dark dark:text-vintage-base md:text-3xl">
@@ -48,14 +48,14 @@ function TimelineSection({ items, emptyState }) {
                     ? undefined
                     : {
                         boxShadow: [
-                          "0 0 0 rgba(212,175,55,0)",
-                          "0 0 26px rgba(212,175,55,0.2)",
-                          "0 0 0 rgba(212,175,55,0)",
+                          "0 0 0 rgba(124,110,230,0)",
+                          "0 0 26px rgba(124,110,230,0.18)",
+                          "0 0 0 rgba(124,110,230,0)",
                         ],
                       }
                 }
                 transition={{ duration: 3.8, repeat: Infinity, delay: idx * 0.35 }}
-                className={`absolute top-5 hidden h-10 w-10 -translate-x-1/2 items-center justify-center rounded-full border shadow-[0_0_30px_rgba(212,175,55,0.16)] dark:bg-vintage-dark md:flex ${
+                className={`absolute top-5 hidden h-10 w-10 -translate-x-1/2 items-center justify-center rounded-full border shadow-[0_0_24px_rgba(124,110,230,0.16)] dark:bg-vintage-dark md:flex ${
                   item.iconBadgeClassName ??
                   "border-metallic-gold/40 bg-vintage-base text-metallic-gold"
                 } ${
@@ -71,11 +71,11 @@ function TimelineSection({ items, emptyState }) {
                 )}
               </motion.div>
 
-              <div className="premium-card glass-panel rounded-lg p-5 md:p-6">
-                <div className="mb-4 inline-flex rounded-full border border-metallic-gold/22 bg-metallic-gold/10 px-3 py-1 text-[0.7rem] font-semibold uppercase tracking-[0.22em] text-metallic-gold">
+              <div className="premium-card glass-panel rounded-[20px] p-5 md:p-6">
+                <div className="mb-4 inline-flex rounded-full border border-metallic-gold/22 bg-metallic-gold/10 px-3 py-1 text-[0.7rem] font-semibold uppercase text-metallic-gold">
                   {item.period}
                 </div>
-                <h3 className="font-heading text-2xl font-semibold text-vintage-dark dark:text-vintage-base">
+                <h3 className="font-heading text-2xl font-semibold leading-tight text-vintage-dark dark:text-vintage-base">
                   {item.title}
                 </h3>
                 <p className="mt-2 text-base font-medium text-vintage-dark/72 dark:text-vintage-base/72">

@@ -10,11 +10,11 @@ function AmbientMotion() {
   const reduceMotion = useReducedMotion();
 
   return (
-    <div className="pointer-events-none fixed inset-0 z-0 block overflow-hidden opacity-60 md:opacity-100" aria-hidden="true">
+    <div className="pointer-events-none fixed inset-0 z-0 block overflow-hidden opacity-50 md:opacity-80" aria-hidden="true">
       {bands.map((className, index) => (
         <motion.div
           key={className}
-          className={`absolute h-px bg-gradient-to-r from-transparent via-metallic-gold/20 to-transparent ${className}`}
+          className={`absolute h-px bg-gradient-to-r from-transparent via-metallic-gold/24 to-transparent ${className}`}
           animate={
             reduceMotion
               ? undefined

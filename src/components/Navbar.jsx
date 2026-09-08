@@ -117,18 +117,18 @@ function Navbar({ darkMode, onToggleTheme }) {
       transition={{ duration: 0.6 }}
       className="sticky top-0 z-50"
     >
-      <nav className="navbar-panel glass-panel flex w-full items-center justify-between gap-4 px-4 py-3 md:px-6">
+      <nav className="navbar-panel glass-panel flex w-full items-center justify-between gap-4 rounded-none px-4 py-3 md:px-6">
         <a
           href="#hero"
           onClick={(event) => handleNavClick(event, "hero")}
-          className="navbar-brand group flex items-center gap-3 rounded-md focus-ring"
+          className="navbar-brand group flex items-center gap-3 rounded-[15px] focus-ring"
         >
           <img
-            src="/favicon.png"
+            src="/sp-logo-violet.png"
             alt="SP Logo"
-            className="h-10 w-10 object-contain transition-transform duration-300 group-hover:rotate-3 group-hover:scale-110"
+            className="h-10 w-10 object-contain transition-transform duration-300 group-hover:rotate-3 group-hover:scale-105 sm:w-14"
           />
-          <span className="navbar-brand-name hidden font-heading text-lg font-semibold tracking-[0.08em] text-vintage-dark dark:text-vintage-base sm:block">
+          <span className="navbar-brand-name hidden font-heading text-lg font-semibold text-vintage-dark dark:text-vintage-base sm:block">
             Shivam <span className="text-metallic-gold">Pisal</span>
           </span>
         </a>
@@ -142,7 +142,7 @@ function Navbar({ darkMode, onToggleTheme }) {
               key={link.id}
               href={`#${link.id}`}
               onClick={(event) => handleNavClick(event, link.id)}
-              className={`navbar-link group relative rounded-md px-3 py-2 text-sm font-medium transition focus-ring ${
+              className={`navbar-link group relative rounded-[15px] px-3 py-2 text-sm font-medium transition focus-ring ${
                 activeSection === link.id
                   ? "font-semibold text-vintage-dark dark:text-vintage-base"
                   : "text-vintage-dark/70 hover:text-vintage-dark dark:text-vintage-base/65 dark:hover:text-vintage-base"
@@ -151,7 +151,7 @@ function Navbar({ darkMode, onToggleTheme }) {
               {activeSection === link.id && (
                 <motion.span
                   layoutId="nav-active-pill"
-                  className="absolute inset-0 rounded-md bg-metallic-gold/10 shadow-[inset_0_0_0_1px_rgba(212,175,55,0.18)]"
+                  className="absolute inset-0 rounded-[15px] bg-metallic-gold/12 shadow-[inset_0_0_0_1px_rgba(124,110,230,0.2)]"
                   transition={{ type: "spring", stiffness: 360, damping: 32 }}
                 />
               )}
@@ -176,7 +176,7 @@ function Navbar({ darkMode, onToggleTheme }) {
           <button
             type="button"
             onClick={onToggleTheme}
-            className="interactive-ring flex h-11 w-11 items-center justify-center rounded-md border border-metallic-gold/25 bg-vintage-base/70 text-vintage-dark transition focus-ring dark:bg-vintage-dark/65 dark:text-vintage-base"
+            className="interactive-ring flex h-11 w-11 items-center justify-center rounded-[15px] border border-metallic-gold/25 bg-vintage-base/70 text-vintage-dark transition focus-ring dark:bg-vintage-dark/65 dark:text-vintage-base"
             aria-label="Toggle theme"
           >
             {darkMode ? <Sun size={18} /> : <Moon size={18} />}
@@ -185,7 +185,7 @@ function Navbar({ darkMode, onToggleTheme }) {
           <button
             type="button"
             onClick={() => setMenuOpen((open) => !open)}
-            className="interactive-ring flex h-11 w-11 items-center justify-center rounded-md border border-metallic-gold/25 bg-vintage-base/70 text-vintage-dark transition focus-ring dark:bg-vintage-dark/65 dark:text-vintage-base md:hidden"
+            className="interactive-ring flex h-11 w-11 items-center justify-center rounded-[15px] border border-metallic-gold/25 bg-vintage-base/70 text-vintage-dark transition focus-ring dark:bg-vintage-dark/65 dark:text-vintage-base md:hidden"
             aria-label="Toggle menu"
             aria-expanded={menuOpen}
           >
@@ -203,13 +203,13 @@ function Navbar({ darkMode, onToggleTheme }) {
             transition={{ duration: 0.28, ease: "easeOut" }}
             className="md:hidden"
           >
-            <div className="glass-panel overflow-hidden px-3 py-3">
+            <div className="glass-panel overflow-hidden rounded-none px-3 py-3">
               {navLinks.map((link) => (
                 <a
                   key={link.id}
                   href={`#${link.id}`}
                   onClick={(event) => handleNavClick(event, link.id)}
-                  className={`flex items-center justify-between rounded-lg px-4 py-3 text-sm font-medium transition focus-ring ${
+                  className={`flex items-center justify-between rounded-[15px] px-4 py-3 text-sm font-medium transition focus-ring ${
                     activeSection === link.id
                       ? "bg-metallic-gold/12 text-vintage-dark dark:text-vintage-base"
                       : "text-vintage-dark/70 hover:bg-white/40 dark:text-vintage-base/72 dark:hover:bg-white/5"
@@ -223,7 +223,7 @@ function Navbar({ darkMode, onToggleTheme }) {
                     {link.label}
                   </span>
                   {activeSection === link.id && (
-                    <span className="h-2 w-2 rounded-full bg-metallic-gold shadow-[0_0_18px_rgba(212,175,55,0.6)]" />
+                    <span className="h-2 w-2 rounded-full bg-metallic-gold shadow-[0_0_18px_rgba(124,110,230,0.38)]" />
                   )}
                 </a>
               ))}

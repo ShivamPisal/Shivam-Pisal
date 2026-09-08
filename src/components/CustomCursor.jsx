@@ -27,7 +27,7 @@ function CustomCursor() {
 
   return (
     <motion.div
-      className="pointer-events-none fixed left-0 top-0 z-[80] hidden h-2 w-2 rounded-full bg-metallic-gold shadow-[0_0_10px_rgba(212,175,55,0.35)] md:block"
+      className="pointer-events-none fixed left-0 top-0 z-[80] hidden h-2 w-2 rounded-full bg-metallic-gold shadow-[0_0_10px_rgba(124,110,230,0.35)] md:block"
       style={{ x: dotX, y: dotY, translateX: "-50%", translateY: "-50%", willChange: "transform" }}
     />
   );

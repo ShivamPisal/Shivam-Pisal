@@ -77,7 +77,7 @@ function App() {
       transition={{ duration: reduceMotion ? 0.2 : 0.45 }}
       className="relative min-h-screen overflow-x-clip bg-transparent text-vintage-dark transition-colors dark:text-vintage-base"
     >
-      <div className="pointer-events-none fixed inset-0 z-10 opacity-[0.035] dark:opacity-[0.055] soft-grid" />
+      <div className="pointer-events-none fixed inset-0 z-10 opacity-[0.025] dark:opacity-[0.045] soft-grid" />
       <AmbientMotion />
       
       <Navbar
