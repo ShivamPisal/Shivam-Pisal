@@ -35,6 +35,7 @@ import {
 } from "lucide-react";
 import {
   SiClaude,
+  SiDocker,
   SiGmail,
   SiGithub,
   SiGithubcopilot,
@@ -43,13 +44,12 @@ import {
   SiJira,
   SiJavascript,
   SiMysql,
-  SiOpenai,
   SiReact,
   SiSpringboot,
   SiTailwindcss,
 } from "react-icons/si";
 import { FaLinkedin } from "react-icons/fa";
-import heroImage from "../assets/profile-photo.png";
+import heroImage from "../assets/profile-photo-cutout-cropped.png";
 import resumeFile from "../assets/shivam-pisal-cv.pdf";
 import SectionTitle from "../components/SectionTitle";
 import TimelineSection from "../components/TimelineSection";
@@ -65,15 +65,30 @@ import {
 const projectFilters = ["All", ...Array.from(new Set(projects.map((project) => project.category)))];
 const smoothEase = [0.22, 1, 0.36, 1];
 const heroTechItems = ["Java", "Spring Boot", "React", "AWS", "AI Tools"];
+const heroSkillTickerItems = [
+  "Java",
+  "Spring Boot",
+  "React",
+  "Tailwind CSS",
+  "JavaScript",
+  "MySQL",
+  "Docker",
+  "Git",
+  "GitHub",
+  "AWS",
+  "DynamoDB",
+  "ChatGPT",
+  "Codex",
+];
 const journeyTabs = [
-  { id: "experience", label: "Certification", icon: Award, iconClassName: "text-amber-600" },
+  { id: "experience", label: "Certification", icon: Award, iconClassName: "text-violet-600" },
   { id: "education", label: "Education", icon: GraduationCap, iconClassName: "text-indigo-600" },
 ];
 const subskillMeta = {
   Java: {
     icon: BadgeCheck,
-    iconClassName: "text-[#ea7d23]",
-    badgeClassName: "bg-[#fff4eb] border-[#f6c79d] dark:bg-[#ea7d23]/15",
+    iconClassName: "text-violet-600",
+    badgeClassName: "bg-violet-50 border-violet-200 dark:bg-violet-500/15",
   },
   "Spring Boot": {
     icon: SiSpringboot,
@@ -102,8 +117,8 @@ const subskillMeta = {
   },
   "Schema Design": {
     icon: DatabaseZap,
-    iconClassName: "text-amber-600",
-    badgeClassName: "bg-amber-50 border-amber-200 dark:bg-amber-500/10",
+    iconClassName: "text-indigo-600",
+    badgeClassName: "bg-indigo-50 border-indigo-200 dark:bg-indigo-500/10",
   },
   "Query Optimization": {
     icon: Gauge,
@@ -122,8 +137,8 @@ const subskillMeta = {
   },
   JavaScript: {
     icon: SiJavascript,
-    iconClassName: "text-[#f7df1e]",
-    badgeClassName: "bg-yellow-50 border-yellow-200 dark:bg-yellow-400/10",
+    iconClassName: "text-slate-700 dark:text-slate-200",
+    badgeClassName: "bg-slate-100 border-slate-300 dark:bg-slate-500/10",
   },
   "Responsive Design": {
     icon: MonitorSmartphone,
@@ -150,10 +165,15 @@ const subskillMeta = {
     iconClassName: "text-pink-600",
     badgeClassName: "bg-pink-50 border-pink-200 dark:bg-pink-500/10",
   },
+  Docker: {
+    icon: SiDocker,
+    iconClassName: "text-[#2496ed]",
+    badgeClassName: "bg-sky-50 border-sky-200 dark:bg-sky-500/10",
+  },
   Git: {
     icon: SiGit,
-    iconClassName: "text-[#f05032]",
-    badgeClassName: "bg-orange-50 border-orange-200 dark:bg-orange-500/10",
+    iconClassName: "text-rose-600",
+    badgeClassName: "bg-rose-50 border-rose-200 dark:bg-rose-500/10",
   },
   GitHub: {
     icon: SiGithub,
@@ -177,13 +197,13 @@ const subskillMeta = {
   },
   AWS: {
     icon: CloudCog,
-    iconClassName: "text-[#ff9900]",
-    badgeClassName: "bg-amber-50 border-amber-200 dark:bg-amber-500/10",
+    iconClassName: "text-indigo-600",
+    badgeClassName: "bg-indigo-50 border-indigo-200 dark:bg-indigo-500/10",
   },
   EC2: {
     icon: ServerCog,
-    iconClassName: "text-orange-600",
-    badgeClassName: "bg-orange-50 border-orange-200 dark:bg-orange-500/10",
+    iconClassName: "text-slate-700 dark:text-slate-200",
+    badgeClassName: "bg-slate-100 border-slate-300 dark:bg-slate-500/10",
   },
   RDS: {
     icon: DatabaseZap,
@@ -211,7 +231,7 @@ const subskillMeta = {
     badgeClassName: "bg-slate-100 border-slate-300 dark:bg-slate-500/10",
   },
   Codex: {
-    icon: SiOpenai,
+    icon: BotMessageSquare,
     iconClassName: "text-emerald-700",
     badgeClassName: "bg-emerald-50 border-emerald-200 dark:bg-emerald-500/10",
   },
@@ -222,11 +242,11 @@ const subskillMeta = {
   },
   Claude: {
     icon: SiClaude,
-    iconClassName: "text-[#d97757]",
-    badgeClassName: "bg-orange-50 border-orange-200 dark:bg-orange-500/10",
+    iconClassName: "text-violet-600",
+    badgeClassName: "bg-violet-50 border-violet-200 dark:bg-violet-500/10",
   },
   ChatGPT: {
-    icon: SiOpenai,
+    icon: BotMessageSquare,
     iconClassName: "text-[#10a37f]",
     badgeClassName: "bg-emerald-50 border-emerald-200 dark:bg-emerald-500/10",
   },
@@ -237,8 +257,8 @@ const subskillMeta = {
   },
   "Prompt Design": {
     icon: PenTool,
-    iconClassName: "text-amber-700",
-    badgeClassName: "bg-amber-50 border-amber-200 dark:bg-amber-500/10",
+    iconClassName: "text-indigo-600",
+    badgeClassName: "bg-indigo-50 border-indigo-200 dark:bg-indigo-500/10",
   },
   "Research Support": {
     icon: FileSearch,
@@ -256,8 +276,8 @@ const heroPillMeta = {
 };
 const skillAccentMeta = {
   "Java Backend": {
-    badgeClassName: "bg-[#fff4eb] border-[#f6c79d] dark:bg-[#ea7d23]/15",
-    iconClassName: "text-[#ea7d23]",
+    badgeClassName: "bg-violet-50 border-violet-200 dark:bg-violet-500/15",
+    iconClassName: "text-violet-600",
   },
   "Data Layer": {
     badgeClassName: "bg-cyan-50 border-cyan-200 dark:bg-cyan-500/10",
@@ -271,13 +291,13 @@ const skillAccentMeta = {
     badgeClassName: "bg-rose-50 border-rose-200 dark:bg-rose-500/10",
     iconClassName: "text-rose-600",
   },
-  "Version Control": {
-    badgeClassName: "bg-orange-50 border-orange-200 dark:bg-orange-500/10",
-    iconClassName: "text-[#f05032]",
+  DevOps: {
+    badgeClassName: "bg-sky-50 border-sky-200 dark:bg-sky-500/10",
+    iconClassName: "text-sky-600",
   },
   "Cloud Foundations": {
-    badgeClassName: "bg-amber-50 border-amber-200 dark:bg-amber-500/10",
-    iconClassName: "text-[#ff9900]",
+    badgeClassName: "bg-indigo-50 border-indigo-200 dark:bg-indigo-500/10",
+    iconClassName: "text-indigo-600",
   },
   "AI Coding Assistants": {
     badgeClassName: "bg-emerald-50 border-emerald-200 dark:bg-emerald-500/10",
@@ -311,8 +331,8 @@ const projectTechMeta = {
   ...subskillMeta,
   "AWS Lambda": {
     icon: CloudCog,
-    iconClassName: "text-[#ff9900]",
-    badgeClassName: "bg-amber-50 border-amber-200 dark:bg-amber-500/10",
+    iconClassName: "text-indigo-600",
+    badgeClassName: "bg-indigo-50 border-indigo-200 dark:bg-indigo-500/10",
   },
   CloudFront: {
     icon: Cloud,
@@ -416,7 +436,7 @@ function PortfolioPage() {
     <main className="mx-auto flex w-full max-w-7xl flex-col gap-6 px-4 pb-16 pt-2 sm:px-6 lg:gap-8 lg:px-12">
       <section
         id="hero"
-        className="hero-section section-shell surface-soft animated-border relative isolate overflow-hidden rounded-lg px-4 pt-3 pb-10 sm:px-6 md:px-8 md:pt-5 md:pb-11 lg:px-10"
+        className="hero-section section-shell surface-soft animated-border relative isolate overflow-hidden rounded-lg px-4 pt-8 pb-10 sm:px-6 md:px-8 md:pt-10 md:pb-11 lg:px-10"
       >
         <div className="section-aurora" />
         <div className="glass-panel absolute inset-0 -z-20 rounded-lg" />
@@ -424,10 +444,10 @@ function PortfolioPage() {
           <div className="absolute inset-0 soft-grid opacity-45 dark:opacity-30" />
           <div className="absolute left-0 top-0 h-full w-24 bg-gradient-to-r from-metallic-gold/14 to-transparent" />
           <div className="absolute bottom-0 right-0 h-24 w-full bg-gradient-to-t from-metallic-copper/12 to-transparent" />
-          <div className="absolute inset-0 bg-[linear-gradient(135deg,rgba(255,255,255,0.3),transparent_40%,rgba(212,175,55,0.08))] dark:bg-[linear-gradient(135deg,rgba(255,255,255,0.03),transparent_38%,rgba(212,175,55,0.08))]" />
+          <div className="absolute inset-0 bg-[linear-gradient(135deg,rgba(255,255,255,0.3),transparent_40%,rgba(124,110,230,0.08))] dark:bg-[linear-gradient(135deg,rgba(255,255,255,0.03),transparent_38%,rgba(124,110,230,0.08))]" />
         </div>
 
-        <div className="grid items-center gap-8 md:gap-10 lg:grid-cols-2">
+        <div className="grid items-start gap-8 md:gap-10 lg:grid-cols-2">
           <Reveal
             as="div"
             amount={0.15}
@@ -436,7 +456,7 @@ function PortfolioPage() {
           >
             <motion.h1
               variants={itemVariants}
-              className="mt-3 font-heading text-4xl font-bold leading-[1.02] sm:text-5xl md:text-6xl lg:text-6xl xl:text-7xl"
+              className="font-heading text-4xl font-bold leading-[1.02] sm:text-5xl md:text-6xl lg:text-6xl xl:text-7xl"
             >
               <span className="text-vintage-dark dark:text-white">Shivam</span>{" "}
               <span className="text-metallic-gold">Pisal</span>
@@ -517,7 +537,7 @@ function PortfolioPage() {
               <a
                 href={resumeFile}
                 download
-                className="interactive-ring inline-flex w-full items-center justify-center gap-2 rounded-md border border-metallic-gold/28 bg-metallic-gold/10 px-6 py-4 text-sm font-semibold uppercase tracking-[0.18em] text-vintage-dark transition duration-300 hover:-translate-y-1 hover:border-metallic-gold hover:bg-metallic-gold hover:text-vintage-base hover:shadow-[0_18px_40px_rgba(212,175,55,0.22)] sm:w-auto dark:text-vintage-base dark:hover:text-vintage-dark"
+                className="interactive-ring inline-flex w-full items-center justify-center gap-2 rounded-md border border-metallic-gold/28 bg-metallic-gold/10 px-6 py-4 text-sm font-semibold uppercase tracking-[0.18em] text-vintage-dark transition duration-300 hover:-translate-y-1 hover:border-metallic-gold hover:bg-metallic-gold hover:text-vintage-base hover:shadow-[0_18px_40px_rgba(124,110,230,0.22)] sm:w-auto dark:text-vintage-base dark:hover:text-vintage-dark"
               >
                 <Download size={18} />
                 Download Resume
@@ -545,6 +565,53 @@ function PortfolioPage() {
                   </p>
                 </div>
               ))}
+            </motion.div>
+
+            <motion.div
+              variants={itemVariants}
+              className="premium-card mt-6 hidden overflow-hidden rounded-lg border border-metallic-gold/18 bg-white/52 p-3 shadow-[0_10px_28px_rgba(47,39,115,0.08)] backdrop-blur-sm dark:bg-white/[0.035] lg:block"
+            >
+              <div className="flex items-center">
+                <div className="relative min-w-0 flex-1 overflow-hidden">
+                  <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-8 bg-gradient-to-r from-white/80 to-transparent dark:from-[#121a2a]/80" />
+                  <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-8 bg-gradient-to-l from-white/80 to-transparent dark:from-[#121a2a]/80" />
+                  <motion.div
+                    className="flex w-max items-center gap-3"
+                    animate={
+                      reduceMotion
+                        ? undefined
+                        : {
+                            x: ["0%", "-50%"],
+                          }
+                    }
+                    transition={{
+                      duration: 22,
+                      repeat: Infinity,
+                      ease: "linear",
+                    }}
+                  >
+                    {[...heroSkillTickerItems, ...heroSkillTickerItems].map(
+                      (skill, index) => {
+                        const meta = subskillMeta[skill];
+                        const SkillIcon = meta?.icon ?? BadgeCheck;
+
+                        return (
+                          <span
+                            key={`${skill}-${index}`}
+                            className="inline-flex h-10 min-w-10 items-center justify-center rounded-md border border-metallic-gold/18 bg-white/70 px-2 text-vintage-dark shadow-[0_8px_18px_rgba(47,39,115,0.08)] dark:bg-white/[0.055] dark:text-vintage-base"
+                            title={skill}
+                          >
+                            <SkillIcon
+                              size={18}
+                              className={meta?.iconClassName ?? "text-metallic-gold"}
+                            />
+                          </span>
+                        );
+                      },
+                    )}
+                  </motion.div>
+                </div>
+              </div>
             </motion.div>
 
             <motion.div
@@ -593,10 +660,9 @@ function PortfolioPage() {
           >
             <motion.div
               variants={itemVariants}
-              className="relative mx-auto flex max-w-md flex-col items-center gap-8 py-6 text-center"
+              className="relative mx-auto flex max-w-[34rem] flex-col items-center gap-3 py-6 text-center"
             >
-              <div className="absolute top-8 z-0 h-52 w-72 rotate-[-8deg] rounded-lg border border-metallic-gold/12 bg-white/20 soft-grid opacity-70 dark:bg-white/[0.03]" />
-              <div className="pointer-events-none absolute inset-x-0 top-2 z-0 block h-[19rem] sm:top-4 sm:h-[24rem]">
+              <div className="pointer-events-none absolute inset-x-0 top-2 z-0 hidden h-[19rem] sm:top-4 sm:h-[24rem]">
                 {heroTechItems.map((item, index) => {
                   const meta = heroPillMeta[item];
                   const FloatingIcon = meta?.icon ?? BadgeCheck;
@@ -636,44 +702,35 @@ function PortfolioPage() {
                 })}
               </div>
               <motion.div
-                initial={{ opacity: 0, scale: 0.9 }}
+                className="hero-photo-frame relative z-10 mx-auto flex aspect-square w-full max-w-[20rem] items-end justify-center sm:max-w-[24rem] md:max-w-[27rem] lg:max-w-[29rem] xl:max-w-[31rem]"
+                initial={{ opacity: 0, scale: 0.94, y: -12 }}
                 animate={
                   reduceMotion
-                    ? { opacity: 1, scale: 1, y: 0 }
+                    ? { opacity: 1, scale: 1, y: -24 }
                     : {
                         opacity: 1,
                         scale: 1,
-                        y: [0, -10, 0],
+                        y: [-24, -30, -24],
                       }
                 }
                 transition={
                   reduceMotion
-                    ? {
-                        opacity: { duration: 0.55, delay: 0.12 },
-                        scale: { duration: 0.55, delay: 0.12 },
-                      }
+                    ? { duration: 0.45, delay: 0.1 }
                     : {
-                        opacity: { duration: 0.55, delay: 0.12 },
-                        scale: { duration: 0.55, delay: 0.12 },
-                        y: {
-                          duration: 4,
-                          repeat: Infinity,
-                          ease: "easeInOut",
-                        },
+                        opacity: { duration: 0.45, delay: 0.1 },
+                        scale: { duration: 0.45, delay: 0.1 },
+                        y: { duration: 4.8, repeat: Infinity, ease: "easeInOut" },
                       }
                 }
-                className="hero-photo-frame relative z-10"
               >
-                <div className="animated-border rounded-full border border-metallic-gold/30 bg-[linear-gradient(180deg,rgba(255,255,255,0.8),rgba(243,229,171,0.3))] p-3 shadow-[0_20px_60px_rgba(212,175,55,0.18)] dark:bg-[linear-gradient(180deg,rgba(255,255,255,0.05),rgba(212,175,55,0.08))]">
-                  <img
-                    src={heroImage}
-                    alt="Shivam Pisal"
-                    className="h-72 w-72 rounded-full object-cover object-top shadow-[0_16px_40px_rgba(0,0,0,0.18)] sm:h-80 sm:w-80 md:h-80 md:w-80 xl:h-[22rem] xl:w-[22rem]"
-                  />
-                </div>
+                <img
+                  src={heroImage}
+                  alt="Shivam Pisal"
+                  className="relative z-10 h-full w-full object-contain object-bottom opacity-95 drop-shadow-[0_18px_24px_rgba(15,23,42,0.2)]"
+                />
               </motion.div>
 
-              <div className="premium-card glass-panel mt-12 hidden w-full rounded-lg p-4 text-left sm:p-5 lg:block">
+              <div className="premium-card glass-panel mt-0 hidden w-full rounded-lg p-4 text-left sm:p-5 lg:block">
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <div>
                     <p className="text-xs uppercase tracking-[0.28em] text-vintage-dark/68 dark:text-vintage-base/45">
@@ -881,7 +938,7 @@ function PortfolioPage() {
                   )}
                   <div className="flex items-start gap-4">
                     <div
-                      className={`flex h-14 w-14 items-center justify-center rounded-lg border transition duration-300 group-hover:shadow-[0_0_20px_rgba(212,175,55,0.18)] ${
+                      className={`flex h-14 w-14 items-center justify-center rounded-lg border transition duration-300 group-hover:shadow-[0_0_20px_rgba(124,110,230,0.18)] ${
                         accentMeta?.badgeClassName ??
                         "border-metallic-gold/22 bg-metallic-gold/10"
                       }`}
@@ -947,9 +1004,9 @@ function PortfolioPage() {
             whileHover={reduceMotion ? undefined : { y: -6 }}
             className="group premium-card animated-border glass-panel mb-8 grid overflow-hidden rounded-lg border border-metallic-gold/20 shadow-[0_22px_60px_rgba(30,20,12,0.12)] lg:grid-cols-[0.82fr_1.18fr]"
           >
-            <div className="relative min-h-[15rem] overflow-hidden bg-[linear-gradient(135deg,#221d14,#111111_64%,#080808)] p-4 text-vintage-base sm:p-5">
+            <div className="project-preview-panel relative min-h-[15rem] overflow-hidden p-4 text-vintage-dark dark:text-vintage-base sm:p-5">
               <div className="absolute inset-0 soft-grid opacity-20" />
-              <div className="absolute inset-0 bg-[linear-gradient(135deg,rgba(212,175,55,0.22),transparent_42%),radial-gradient(circle_at_top_right,rgba(239,225,180,0.18),transparent_34%),linear-gradient(180deg,transparent,rgba(0,0,0,0.28))]" />
+              <div className="absolute inset-0 bg-[linear-gradient(135deg,rgba(124,110,230,0.2),transparent_42%),radial-gradient(circle_at_top_right,rgba(199,210,254,0.18),transparent_34%),linear-gradient(180deg,transparent,rgba(0,0,0,0.18))]" />
               <motion.div
                 className="absolute -left-20 top-12 h-40 w-40 rounded-full border border-metallic-gold/20"
                 animate={reduceMotion ? undefined : { rotate: 360 }}
@@ -994,7 +1051,7 @@ function PortfolioPage() {
                         <div className="mb-3 flex items-center justify-between border-b border-white/10 pb-2">
                           <div className="flex items-center gap-2">
                             <span className="h-2.5 w-2.5 rounded-full bg-red-400/80" />
-                            <span className="h-2.5 w-2.5 rounded-full bg-yellow-300/80" />
+                            <span className="h-2.5 w-2.5 rounded-full bg-slate-300/80" />
                             <span className="h-2.5 w-2.5 rounded-full bg-emerald-400/80" />
                           </div>
                           <span className="rounded-full border border-metallic-gold/20 bg-metallic-gold/10 px-3 py-1 text-[0.65rem] font-semibold uppercase text-metallic-champagne">
@@ -1165,8 +1222,8 @@ function PortfolioPage() {
                 return (
                   <>
               <div className="relative overflow-hidden border-b border-metallic-gold/12 p-6">
-                <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(212,175,55,0.16),transparent_35%),linear-gradient(135deg,rgba(255,255,255,0.16),transparent_60%)] dark:bg-[radial-gradient(circle_at_top_left,rgba(212,175,55,0.1),transparent_35%),linear-gradient(135deg,rgba(255,255,255,0.04),transparent_60%)]" />
-                <div className="relative flex min-h-[20rem] flex-1 flex-col rounded-lg border border-metallic-gold/16 bg-vintage-dark p-4 text-vintage-base shadow-[0_16px_50px_rgba(16,14,12,0.28)]">
+                <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(124,110,230,0.14),transparent_35%),linear-gradient(135deg,rgba(255,255,255,0.18),transparent_60%)] dark:bg-[radial-gradient(circle_at_top_left,rgba(124,110,230,0.12),transparent_35%),linear-gradient(135deg,rgba(255,255,255,0.04),transparent_60%)]" />
+                <div className="project-preview-panel relative flex min-h-[20rem] flex-1 flex-col rounded-lg p-4 text-vintage-dark dark:text-vintage-base">
                   <div className="mb-5 flex items-center justify-between">
                     <div className="flex flex-wrap items-center gap-2">
                       {project.featured && (
@@ -1199,8 +1256,8 @@ function PortfolioPage() {
                     </span>
                   </div>
                   <div className="grid flex-1 gap-3">
-                    <div className="overflow-hidden rounded-lg border border-white/8 bg-[linear-gradient(135deg,rgba(212,175,55,0.18),rgba(255,255,255,0.05))]">
-                      <div className="relative flex aspect-[1900/870] items-center justify-center border-b border-white/8 bg-[radial-gradient(circle_at_top,rgba(255,255,255,0.1),rgba(28,25,23,0.82))] p-3 sm:p-4">
+                    <div className="project-screenshot-card overflow-hidden rounded-lg">
+                      <div className="project-screenshot-stage relative flex aspect-[1900/870] items-center justify-center p-3 sm:p-4">
                         {project.demoImage ? (
                           <img
                             src={project.demoImage}
@@ -1378,7 +1435,7 @@ function PortfolioPage() {
             <a
               href={resumeFile}
               download
-              className="interactive-ring inline-flex w-full items-center justify-center gap-2 rounded-md bg-metallic-gold px-6 py-3 text-sm font-semibold uppercase tracking-[0.16em] text-vintage-base transition hover:-translate-y-1 hover:shadow-[0_18px_40px_rgba(212,175,55,0.22)] sm:w-auto dark:text-vintage-dark"
+              className="interactive-ring inline-flex w-full items-center justify-center gap-2 rounded-md bg-metallic-gold px-6 py-3 text-sm font-semibold uppercase tracking-[0.16em] text-vintage-base transition hover:-translate-y-1 hover:shadow-[0_18px_40px_rgba(124,110,230,0.22)] sm:w-auto dark:text-vintage-dark"
             >
               <Download size={18} />
               Download
@@ -1540,13 +1597,13 @@ function PortfolioPage() {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 0.4 }}
         transition={{ duration: 0.55, ease: smoothEase }}
-        className="premium-card relative overflow-hidden rounded-lg border border-metallic-gold/18 bg-[linear-gradient(180deg,rgba(239,231,221,0.92),rgba(228,218,205,0.86))] px-5 py-6 text-center shadow-[0_12px_28px_rgba(30,20,12,0.08)] dark:bg-[linear-gradient(180deg,rgba(24,21,18,0.88),rgba(16,14,12,0.82))]"
+        className="premium-card relative overflow-hidden rounded-lg border border-metallic-gold/18 bg-[linear-gradient(180deg,rgba(255,255,255,0.88),rgba(244,247,251,0.82))] px-5 py-6 text-center shadow-[0_8px_20px_rgba(0,0,0,0.08)] dark:bg-[linear-gradient(180deg,rgba(22,31,48,0.88),rgba(12,18,30,0.84))]"
       >
         <div className="metal-line-animated absolute left-6 right-6 top-0" />
         <p className="font-heading text-xl font-semibold text-vintage-dark dark:text-vintage-base">
           Shivam Pisal
         </p>
-        <p className="mt-2 text-sm uppercase tracking-[0.24em] text-metallic-copper dark:text-metallic-champagne">
+        <p className="mt-2 text-sm uppercase tracking-[0.24em] text-metallic-gold dark:text-indigo-200">
           Full Stack Developer
         </p>
         <p className="mt-3 text-sm text-vintage-dark/80 dark:text-vintage-base/72">
@@ -1556,7 +1613,7 @@ function PortfolioPage() {
         <div className="mt-4 flex flex-wrap justify-center gap-4 text-sm font-medium text-vintage-dark/82 dark:text-vintage-base/74">
           <a
             href="mailto:shivampisal.866@gmail.com"
-            className="inline-flex items-center gap-2 hover:text-metallic-copper dark:hover:text-metallic-champagne"
+            className="inline-flex items-center gap-2 transition hover:text-metallic-gold dark:hover:text-indigo-200"
           >
             <SiGmail size={16} className="text-[#ea4335]" />
             Email
@@ -1565,7 +1622,7 @@ function PortfolioPage() {
             href="https://github.com/ShivamPisal"
             target="_blank"
             rel="noreferrer"
-            className="inline-flex items-center gap-2 hover:text-metallic-copper dark:hover:text-metallic-champagne"
+            className="inline-flex items-center gap-2 transition hover:text-metallic-gold dark:hover:text-indigo-200"
           >
             <SiGithub size={16} className="text-slate-900 dark:text-white" />
             GitHub
@@ -1574,7 +1631,7 @@ function PortfolioPage() {
             href="https://www.linkedin.com/in/shivam-pisal"
             target="_blank"
             rel="noreferrer"
-            className="inline-flex items-center gap-2 hover:text-metallic-copper dark:hover:text-metallic-champagne"
+            className="inline-flex items-center gap-2 transition hover:text-metallic-gold dark:hover:text-indigo-200"
           >
             <FaLinkedin size={16} className="text-[#0a66c2]" />
             LinkedIn

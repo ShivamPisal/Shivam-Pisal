@@ -12,15 +12,15 @@ function SectionTitle({
   return (
     <motion.div
       variants={itemVariants}
-      className={`mb-12 text-center md:mb-16 ${className}`}
+      className={`mb-10 text-center md:mb-12 ${className}`}
     >
-      <p className="mb-3 text-[0.72rem] font-bold uppercase tracking-[0.42em] text-metallic-copper dark:text-metallic-champagne">
+      <p className="mb-3 text-[0.72rem] font-bold uppercase text-metallic-copper dark:text-metallic-champagne">
         {eyebrow}
       </p>
-      <h2 className={`font-heading text-4xl font-bold text-vintage-dark dark:text-vintage-base md:text-6xl ${titleClassName}`}>
+      <h2 className={`mx-auto max-w-4xl font-heading text-4xl font-bold leading-[1.1] text-vintage-dark dark:text-vintage-base md:text-6xl ${titleClassName}`}>
         {title}
       </h2>
-      <p className={`mx-auto mt-5 max-w-2xl text-base leading-8 text-vintage-dark/80 dark:text-vintage-base/72 md:text-lg ${subtitleClassName}`}>
+      <p className={`mx-auto mt-5 max-w-2xl text-base leading-8 text-vintage-dark/78 dark:text-vintage-base/72 md:text-lg ${subtitleClassName}`}>
         {subtitle}
       </p>
       <motion.div

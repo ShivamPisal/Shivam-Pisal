@@ -17,7 +17,7 @@ import {
 } from "lucide-react";
 import serverlessFeedbackDemo from "../assets/projects/serverless-feedback-demo.png";
 import smartServeDemo from "../assets/projects/smart-serve-dashboard.png";
-import reactPortfolioDemo from "../assets/projects/Portfolio-demo.png";
+import portfolioProjectDisplay from "../assets/projects/portfolio-project-display.png";
 import helthofileDemo from "../assets/projects/Helthofile-demo.png";
 
 export const navLinks = [
@@ -81,8 +81,8 @@ export const experienceTimeline = [
     period: "Ongoing",
     details: "Currently preparing for an AWS developer-focused certification covering serverless systems, cloud services, and deployment workflows.",
     icon: Award,
-    iconClassName: "text-amber-600",
-    iconBadgeClassName: "bg-amber-50 border-amber-200 dark:bg-amber-500/12",
+    iconClassName: "text-violet-600",
+    iconBadgeClassName: "bg-violet-50 border-violet-200 dark:bg-violet-500/12",
   },
   {
     title: "Full Stack Development Course",
@@ -143,10 +143,10 @@ export const skillCategories = [
     category: "DevOps & Cloud",
     skills: [
       {
-        name: "Version Control",
+        name: "DevOps",
         icon: GitBranch,
         accentIcon: GitFork,
-        subskills: ["Git", "GitHub", "Jira", "Collaboration Workflow"],
+        subskills: ["Docker", "Git", "GitHub", "Jira", "Collaboration Workflow"],
       },
       {
         name: "Cloud Foundations",
@@ -241,7 +241,7 @@ export const projects = [
     metrics: ["Responsive layout", "Project showcase", "Smooth navigation"],
     outcomes: ["Presents skills and projects in a professional format", "Makes it easier for recruiters and clients to review work quickly"],
     preview: "Modern personal portfolio",
-    demoImage: reactPortfolioDemo,
+    demoImage: portfolioProjectDisplay,
     demoImageAlt: "React Portfolio Website preview",
     github: "https://github.com/ShivamPisal",
     demo: "https://my-new-portfolio-livid-sigma.vercel.app/",
