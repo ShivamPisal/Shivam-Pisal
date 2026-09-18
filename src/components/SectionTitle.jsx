@@ -17,10 +17,10 @@ function SectionTitle({
       <p className="mb-3 text-[0.72rem] font-bold uppercase text-metallic-copper dark:text-metallic-champagne">
         {eyebrow}
       </p>
-      <h2 className={`mx-auto max-w-4xl font-heading text-4xl font-bold leading-[1.1] text-vintage-dark dark:text-vintage-base md:text-6xl ${titleClassName}`}>
+      <h2 className={`mx-auto max-w-4xl text-balance font-heading text-[clamp(2rem,4.8vw,3.4rem)] font-bold leading-[1.08] text-vintage-dark dark:text-vintage-base ${titleClassName}`}>
         {title}
       </h2>
-      <p className={`mx-auto mt-5 max-w-2xl text-base leading-8 text-vintage-dark/78 dark:text-vintage-base/72 md:text-lg ${subtitleClassName}`}>
+      <p className={`mx-auto mt-5 max-w-2xl text-pretty text-base leading-8 text-vintage-dark/74 dark:text-vintage-base/70 md:text-lg ${subtitleClassName}`}>
         {subtitle}
       </p>
       <motion.div
