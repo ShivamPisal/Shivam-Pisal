@@ -359,6 +359,6 @@ export const projects = [
     demoImage: portfolioProjectDisplay,
     demoImageAlt: "React Portfolio Website preview",
     github: "https://github.com/ShivamPisal",
-    demo: "https://my-new-portfolio-livid-sigma.vercel.app/",
+    demo: "https://shivampisal.vercel.app/",
   },
 ];
