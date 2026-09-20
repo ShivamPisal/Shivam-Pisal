@@ -49,6 +49,7 @@ import {
   SiJira,
   SiJavascript,
   SiMysql,
+  SiPostgresql,
   SiReact,
   SiSpringboot,
   SiTailwindcss,
@@ -392,6 +393,7 @@ const projectFilterMeta = {
   Backend: { icon: ServerCog, iconClassName: "text-emerald-600" },
   Cloud: { icon: Cloud, iconClassName: "text-violet-600" },
   Industrial: { icon: Factory, iconClassName: "text-amber-700" },
+  AI: { icon: Brain, iconClassName: "text-fuchsia-600" },
 };
 const projectTypeMeta = {
   Company: {
@@ -436,6 +438,26 @@ const projectTechMeta = {
     icon: Route,
     iconClassName: "text-sky-600",
     badgeClassName: "bg-sky-50 border-sky-200 dark:bg-sky-500/10",
+  },
+  PostgreSQL: {
+    icon: SiPostgresql,
+    iconClassName: "text-[#336791]",
+    badgeClassName: "bg-sky-50 border-sky-200 dark:bg-sky-500/10",
+  },
+  pgvector: {
+    icon: DatabaseZap,
+    iconClassName: "text-cyan-700",
+    badgeClassName: "bg-cyan-50 border-cyan-200 dark:bg-cyan-500/10",
+  },
+  Ollama: {
+    icon: BotMessageSquare,
+    iconClassName: "text-slate-800 dark:text-slate-100",
+    badgeClassName: "bg-slate-100 border-slate-300 dark:bg-slate-500/10",
+  },
+  "Llama 3.1 8B": {
+    icon: Brain,
+    iconClassName: "text-fuchsia-600",
+    badgeClassName: "bg-fuchsia-50 border-fuchsia-200 dark:bg-fuchsia-500/10",
   },
 };
 const contactItems = [

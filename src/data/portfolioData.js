@@ -22,6 +22,7 @@ import { FaUniversity } from "react-icons/fa";
 import smartServeDemo from "../assets/projects/smart-serve-dashboard-16x9.png";
 import portfolioProjectDisplay from "../assets/projects/portfolio-homepage-demo-16x9.png";
 import industrialInspectionDemo from "../assets/projects/industrial-inspection-platform-demo.png";
+import documentQaAssistantDemo from "../assets/projects/document-qa-assistant-demo.png";
 import personalHealthRecordsDemo from "../assets/projects/personal-health-records-demo.png";
 import cloudFeedbackDashboardDemo from "../assets/projects/cloud-feedback-dashboard-demo.png";
 import cloudtrimLogo from "../assets/logos/cloudtrim-technologies-logo.png";
@@ -266,6 +267,27 @@ export const projects = [
     preview: "Factory production and inspection workflows",
     demoImage: industrialInspectionDemo,
     demoImageAlt: "Anonymized industrial production and inspection platform dashboard preview",
+    github: "https://github.com/ShivamPisal",
+    demo: "#",
+  },
+  {
+    title: "Document Q&A Assistant",
+    category: "AI",
+    projectType: "Company",
+    featured: false,
+    problem: "Teams need a private way to ask questions across uploaded documents while keeping data inside their own environment.",
+    solution: "Built an offline RAG application with a React chat UI and Spring Boot REST backend, using document chunking, embeddings, PostgreSQL with pgvector, Ollama, and local Llama 3.1 8B responses grounded in retrieved source snippets.",
+    summary: "An offline RAG assistant that lets users upload documents, ask natural-language questions, and receive grounded answers with source references.",
+    tech: ["Spring Boot", "React", "PostgreSQL", "pgvector", "Ollama", "Llama 3.1 8B"],
+    metrics: ["Offline document Q&A", "Source-grounded answers", "Private local processing"],
+    outcomes: [
+      "Supports document upload, chunking, embeddings, and vector retrieval",
+      "Generates answers from retrieved document context with source references",
+      "Keeps client data inside the local environment",
+    ],
+    preview: "Private RAG document assistant",
+    demoImage: documentQaAssistantDemo,
+    demoImageAlt: "Anonymized Document Q&A Assistant RAG dashboard preview",
     github: "https://github.com/ShivamPisal",
     demo: "#",
   },
