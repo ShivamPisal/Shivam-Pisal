@@ -2,8 +2,11 @@ import {
   GraduationCap,
   Award,
   Coffee,
+  Cpu,
   Server,
   Database,
+  Factory,
+  ClipboardCheck,
   Atom,
   AppWindow,
   GitBranch,
@@ -15,10 +18,19 @@ import {
   GitFork,
   BrainCircuit
 } from "lucide-react";
-import serverlessFeedbackDemo from "../assets/projects/serverless-feedback-demo.png";
-import smartServeDemo from "../assets/projects/smart-serve-dashboard.png";
-import portfolioProjectDisplay from "../assets/projects/portfolio-project-display.png";
-import helthofileDemo from "../assets/projects/Helthofile-demo.png";
+import { FaUniversity } from "react-icons/fa";
+import smartServeDemo from "../assets/projects/smart-serve-dashboard-16x9.png";
+import portfolioProjectDisplay from "../assets/projects/portfolio-homepage-demo-16x9.png";
+import industrialInspectionDemo from "../assets/projects/industrial-inspection-platform-demo.png";
+import documentQaAssistantDemo from "../assets/projects/document-qa-assistant-demo.png";
+import personalHealthRecordsDemo from "../assets/projects/personal-health-records-demo.png";
+import cloudFeedbackDashboardDemo from "../assets/projects/cloud-feedback-dashboard-demo.png";
+import cloudtrimLogo from "../assets/logos/cloudtrim-technologies-logo.png";
+import sitLogo from "../assets/logos/sit-logo.png";
+import mindscriptLogo from "../assets/logos/mindscript-logo.png";
+import awsLogo from "../assets/logos/aws-logo.png";
+import scalerLogo from "../assets/logos/scaler-logo.png";
+import udemyLogo from "../assets/logos/udemy-logo.png";
 
 export const navLinks = [
   { id: "hero", label: "Home" },
@@ -33,23 +45,31 @@ export const navLinks = [
 export const workExperience = [
   {
     title: "Software Engineer",
-    org: "Cloudtrim Technologies",
+    org: "CloudTrim Technologies",
     period: "Mar 2026 - Present",
     details:
-      "Contributing to full stack development tasks including REST API integration, UI improvements, AWS service usage, and ongoing product enhancements in a collaborative team environment.",
+      "Building full-stack and industrial software features across Java, Spring Boot, React, SQL, production and inspection workflows, PLC/OPC UA integrations, and AI-assisted development with tools like Cursor, Codex, and Claude.",
     icon: Award,
     iconClassName: "text-emerald-600",
     iconBadgeClassName: "bg-emerald-50 border-emerald-200 dark:bg-emerald-500/12",
+    logoImage: cloudtrimLogo,
+    logoAlt: "CloudTrim Technologies logo",
+    logoClassName: "text-emerald-700",
+    logoBadgeClassName: "bg-emerald-50 border-emerald-200 dark:bg-emerald-500/12",
   },
   {
     title: "Software Developer Intern",
-    org: "Cloudtrim Technologies",
+    org: "CloudTrim Technologies",
     period: "Sep 2025 - Feb 2026",
     details:
-      "Working on backend APIs, frontend features, bug fixing and deployment support while collaborating with the development team on real project tasks.",
+      "Completed a six-month internship contributing to Java, React, SQL, and AWS work, including REST APIs, frontend components, database interactions, bug fixing, and a serverless feedback platform.",
     icon: Award,
     iconClassName: "text-blue-600",
     iconBadgeClassName: "bg-blue-50 border-blue-200 dark:bg-blue-500/12",
+    logoImage: cloudtrimLogo,
+    logoAlt: "CloudTrim Technologies logo",
+    logoClassName: "text-blue-700",
+    logoBadgeClassName: "bg-blue-50 border-blue-200 dark:bg-blue-500/12",
   },
 ];
 
@@ -62,6 +82,10 @@ export const educationTimeline = [
     icon: GraduationCap,
     iconClassName: "text-indigo-600",
     iconBadgeClassName: "bg-indigo-50 border-indigo-200 dark:bg-indigo-500/12",
+    logoImage: sitLogo,
+    logoAlt: "Sharad Institute of Technology logo",
+    logoClassName: "text-indigo-700",
+    logoBadgeClassName: "bg-indigo-50 border-indigo-200 dark:bg-indigo-500/12",
   },
   {
     title: "Higher Secondary Education",
@@ -71,6 +95,10 @@ export const educationTimeline = [
     icon: GraduationCap,
     iconClassName: "text-violet-600",
     iconBadgeClassName: "bg-violet-50 border-violet-200 dark:bg-violet-500/12",
+    logoText: "MES",
+    logoIcon: FaUniversity,
+    logoClassName: "text-violet-700",
+    logoBadgeClassName: "bg-violet-50 border-violet-200 dark:bg-violet-500/12",
   },
 ];
 
@@ -83,24 +111,52 @@ export const experienceTimeline = [
     icon: Award,
     iconClassName: "text-violet-600",
     iconBadgeClassName: "bg-violet-50 border-violet-200 dark:bg-violet-500/12",
+    logoImage: awsLogo,
+    logoAlt: "AWS logo",
+    logoClassName: "text-[#ff9900]",
+    logoBadgeClassName: "bg-orange-50 border-orange-200 dark:bg-orange-500/12",
+  },
+  {
+    title: "Scaler Forward Deployed Engineer (FDE) Masterclass",
+    org: "Scaler",
+    period: "Aug 2026",
+    details: "Completed Masterclass / Certificate focused on forward deployed engineering concepts and practical software delivery.",
+    certificateUrl: "https://moonshot.scaler.com/s/sl/z_xW84RWlP",
+    icon: Award,
+    iconClassName: "text-amber-700",
+    iconBadgeClassName: "bg-amber-50 border-amber-200 dark:bg-amber-500/12",
+    logoImage: scalerLogo,
+    logoAlt: "Scaler logo",
+    logoClassName: "text-[#0052cc]",
+    logoBadgeClassName: "bg-blue-50 border-blue-200 dark:bg-blue-500/12",
   },
   {
     title: "Full Stack Development Course",
     org: "MindScript Tech, Pune",
     period: "Dec 2024 - Aug 2025",
     details: "Industry-focused training covering rigorous backend (Java, Spring Boot, MySQL) and frontend (HTML, CSS, JavaScript, React) development.",
+    certificateUrl: "https://drive.google.com/file/d/1FOoWTVCP5nS6nN-YmyGMDRlrFpN9-V_f/view?usp=drivesdk",
     icon: Award,
     iconClassName: "text-rose-600",
     iconBadgeClassName: "bg-rose-50 border-rose-200 dark:bg-rose-500/12",
+    logoImage: mindscriptLogo,
+    logoAlt: "MindScript Tech logo",
+    logoClassName: "text-rose-700",
+    logoBadgeClassName: "bg-rose-50 border-rose-200 dark:bg-rose-500/12",
   },
   {
     title: "Prompt Engineering Masterclass",
     org: "ChatGPT + Bing (Copilot)",
     period: "Completed",
     details: "Completed an online course focused on crafting effective prompts for AI tools to enhance productivity and problem-solving.",
+    certificateUrl: "https://www.udemy.com/certificate/UC-9ba9f505-40e9-4957-a843-83edac39c58f/",
     icon: Award,
     iconClassName: "text-cyan-700",
     iconBadgeClassName: "bg-cyan-50 border-cyan-200 dark:bg-cyan-500/12",
+    logoImage: udemyLogo,
+    logoAlt: "Udemy logo",
+    logoClassName: "text-[#a435f0]",
+    logoBadgeClassName: "bg-purple-50 border-purple-200 dark:bg-purple-500/12",
   },
 ];
 
@@ -112,13 +168,13 @@ export const skillCategories = [
         name: "Java Backend",
         icon: Coffee,
         accentIcon: Server,
-        subskills: ["Java", "Spring Boot", "REST APIs", "Clean Architecture"],
+        subskills: ["Java", "Spring Boot", "REST APIs", "JPA"],
       },
       {
         name: "Data Layer",
         icon: Database,
         accentIcon: Code2,
-        subskills: ["Hibernate / JPA", "MySQL", "Schema Design", "Query Optimization"],
+        subskills: ["MySQL", "SQL Server", "DynamoDB", "Data Validation"],
       },
     ]
   },
@@ -146,13 +202,30 @@ export const skillCategories = [
         name: "DevOps",
         icon: GitBranch,
         accentIcon: GitFork,
-        subskills: ["Docker", "Git", "GitHub", "Jira", "Collaboration Workflow"],
+        subskills: ["Git", "GitHub", "Postman", "Jira", "Docker"],
       },
       {
         name: "Cloud Foundations",
         icon: Cloud,
         accentIcon: Server,
-        subskills: ["AWS","IAM", "EC2", "RDS", "DynamoDB", "API Gateway", "S3"],
+        subskills: ["AWS", "AWS Lambda", "API Gateway", "DynamoDB", "S3", "EC2", "IAM", "Cognito", "Amplify"],
+      },
+    ]
+  },
+  {
+    category: "Industrial",
+    skills: [
+      {
+        name: "Industrial Systems",
+        icon: Factory,
+        accentIcon: Cpu,
+        subskills: ["PLC", "OPC UA", "Industrial Automation", "Production Systems"],
+      },
+      {
+        name: "Inspection Workflows",
+        icon: ClipboardCheck,
+        accentIcon: Database,
+        subskills: ["Inspection Systems", "Machine-Data Workflows", "SQL Server", "Data Validation"],
       },
     ]
   },
@@ -160,16 +233,16 @@ export const skillCategories = [
     category: "AI Tools",
     skills: [
       {
-        name: "AI Coding Assistants",
+        name: "AI-Assisted Development",
         icon: Bot,
         accentIcon: BrainCircuit,
-        subskills: ["Cursor", "Codex", "Copilot", "Claude"],
+        subskills: ["Cursor", "Codex", "Claude"],
       },
       {
-        name: "AI Workflow Stack",
+        name: "Local AI Workflows",
         icon: Sparkles,
         accentIcon: Bot,
-        subskills: ["ChatGPT", "Antigravity", "Prompt Design"],
+        subskills: ["Local/Offline LLMs", "Prompt Design", "Research Support"],
       },
     ]
   }
@@ -177,10 +250,52 @@ export const skillCategories = [
 
 export const projects = [
   {
-    title: "Healthofile",
-    category: "Web",
+    title: "Industrial Production & Inspection Platform",
+    category: "Industrial",
     projectType: "Company",
     featured: true,
+    problem: "Factory teams need reliable software to track production data, inspection results, machine communication, and validation workflows without losing context across disconnected systems.",
+    solution: "Contributed to an industrial application involving SQL Server workflows, production and inspection data, result/status handling, duplicate-data checks, PLC communication, OPC UA integration, and factory-site requirement gathering.",
+    summary: "An industrial software platform supporting production tracking, inspection workflows, machine-data communication, and practical factory operations.",
+    tech: ["Windows Forms", "SQL Server", "PLC", "OPC UA", "Industrial Automation"],
+    metrics: ["Production data", "Inspection results", "Machine workflows"],
+    outcomes: [
+      "Supports production and inspection data workflows",
+      "Improves validation through result/status handling and duplicate-data checks",
+      "Connects software workflows with industrial machine communication needs",
+    ],
+    preview: "Factory production and inspection workflows",
+    demoImage: industrialInspectionDemo,
+    demoImageAlt: "Anonymized industrial production and inspection platform dashboard preview",
+    github: "https://github.com/ShivamPisal",
+    demo: "#",
+  },
+  {
+    title: "Document Q&A Assistant",
+    category: "AI",
+    projectType: "Company",
+    featured: false,
+    problem: "Teams need a private way to ask questions across uploaded documents while keeping data inside their own environment.",
+    solution: "Built an offline RAG application with a React chat UI and Spring Boot REST backend, using document chunking, embeddings, PostgreSQL with pgvector, Ollama, and local Llama 3.1 8B responses grounded in retrieved source snippets.",
+    summary: "An offline RAG assistant that lets users upload documents, ask natural-language questions, and receive grounded answers with source references.",
+    tech: ["Spring Boot", "React", "PostgreSQL", "pgvector", "Ollama", "Llama 3.1 8B"],
+    metrics: ["Offline document Q&A", "Source-grounded answers", "Private local processing"],
+    outcomes: [
+      "Supports document upload, chunking, embeddings, and vector retrieval",
+      "Generates answers from retrieved document context with source references",
+      "Keeps client data inside the local environment",
+    ],
+    preview: "Private RAG document assistant",
+    demoImage: documentQaAssistantDemo,
+    demoImageAlt: "Anonymized Document Q&A Assistant RAG dashboard preview",
+    github: "https://github.com/ShivamPisal",
+    demo: "#",
+  },
+  {
+    title: "Patient Records Portal",
+    category: "Web",
+    projectType: "Company",
+    featured: false,
     problem: "Patients need one secure place to manage health records, documents, vitals, appointments, reminders, and shared family access without jumping across disconnected tools.",
     solution: "Built a patient-focused healthcare management portal with React, TypeScript, and Vite, including protected authentication, role-based admin routes, AWS API integration, document storage workflows, Google Calendar support, push-notification registration, premium feature gating, and an admin dashboard for APKs, customer media stats, and notifications.",
     summary: "A portfolio-version healthcare portal for secure health record management, medical document workflows, vitals tracking, reminders, appointments, and family data sharing.",
@@ -191,9 +306,9 @@ export const projects = [
       "Handles document upload, preview, share links, delete actions, OCR status, and AI summary display",
       "Includes admin routes for notifications, APK downloads, customers, and media statistics",
     ],
-    preview: "Patient healthcare portal",
-    demoImage: helthofileDemo,
-    demoImageAlt: "Healthofile healthcare management portal preview",
+    preview: "Personal health records hub",
+    demoImage: personalHealthRecordsDemo,
+    demoImageAlt: "Patient records healthcare management portal preview",
     github: "https://github.com/ShivamPisal",
     demo: "#",
   },
@@ -203,14 +318,14 @@ export const projects = [
     projectType: "Company",
     featured: false,
     problem: "Needed a lightweight and scalable way to collect user feedback without managing traditional backend infrastructure.",
-    solution: "Built a feedback collection workflow on AWS serverless architecture using Lambda, API Gateway, DynamoDB, and S3, with optional CloudFront delivery for fast edge distribution.",
-    summary: "A serverless feedback platform designed for scale, low maintenance, and fast feedback capture.",
+    solution: "Built a feedback collection workflow using React, AWS Lambda, API Gateway, DynamoDB, and S3, with managed serverless services to reduce backend maintenance.",
+    summary: "A serverless feedback platform designed for scalable feedback capture, API handling, and database-backed storage.",
     tech: ["AWS Lambda", "API Gateway", "DynamoDB", "S3", "CloudFront"],
     metrics: ["Collect user feedback", "Store data in DynamoDB", "Scalable serverless backend"],
     outcomes: ["Supports low-maintenance backend scaling", "Uses managed AWS services for faster deployment"],
     preview: "Cloud-native feedback collection",
-    demoImage: serverlessFeedbackDemo,
-    demoImageAlt: "Serverless Feedback Web App dashboard preview",
+    demoImage: cloudFeedbackDashboardDemo,
+    demoImageAlt: "Cloud-native feedback collection dashboard preview",
     github: "https://github.com/ShivamPisal/Serverless-Feedback-Form",
     demo: "https://shivampisal.github.io/Serverless-Feedback-Form/",
   },

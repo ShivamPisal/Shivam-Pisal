@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { navLinks } from "../data/portfolioData";
 import {
   BriefcaseBusiness,
@@ -29,6 +29,7 @@ const navIconMap = {
 function Navbar({ darkMode, onToggleTheme }) {
   const [activeSection, setActiveSection] = useState("hero");
   const [menuOpen, setMenuOpen] = useState(false);
+  const reduceMotion = useReducedMotion();
 
   const handleNavClick = (event, id) => {
     event.preventDefault();
@@ -112,12 +113,12 @@ function Navbar({ darkMode, onToggleTheme }) {
 
   return (
     <motion.header
-      initial={{ y: -60, opacity: 0 }}
+      initial={{ y: reduceMotion ? 0 : -28, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
-      transition={{ duration: 0.6 }}
-      className="sticky top-0 z-50"
+      transition={{ duration: reduceMotion ? 0.2 : 0.56, ease: [0.22, 1, 0.36, 1] }}
+      className="sticky top-0 z-50 px-0"
     >
-      <nav className="navbar-panel glass-panel flex w-full items-center justify-between gap-4 rounded-none px-4 py-3 md:px-6">
+      <nav className="navbar-panel glass-panel flex items-center justify-between gap-4 px-3 py-2.5 md:px-4">
         <a
           href="#hero"
           onClick={(event) => handleNavClick(event, "hero")}
@@ -142,7 +143,7 @@ function Navbar({ darkMode, onToggleTheme }) {
               key={link.id}
               href={`#${link.id}`}
               onClick={(event) => handleNavClick(event, link.id)}
-              className={`navbar-link group relative rounded-[15px] px-3 py-2 text-sm font-medium transition focus-ring ${
+            className={`navbar-link group relative rounded-[15px] px-3 py-2 text-sm font-medium transition duration-300 focus-ring ${
                 activeSection === link.id
                   ? "font-semibold text-vintage-dark dark:text-vintage-base"
                   : "text-vintage-dark/70 hover:text-vintage-dark dark:text-vintage-base/65 dark:hover:text-vintage-base"
@@ -176,7 +177,7 @@ function Navbar({ darkMode, onToggleTheme }) {
           <button
             type="button"
             onClick={onToggleTheme}
-            className="interactive-ring flex h-11 w-11 items-center justify-center rounded-[15px] border border-metallic-gold/25 bg-vintage-base/70 text-vintage-dark transition focus-ring dark:bg-vintage-dark/65 dark:text-vintage-base"
+            className="interactive-ring flex h-11 w-11 items-center justify-center rounded-full border border-metallic-gold/25 bg-vintage-base/70 text-vintage-dark transition focus-ring dark:bg-vintage-dark/65 dark:text-vintage-base"
             aria-label="Toggle theme"
           >
             {darkMode ? <Sun size={18} /> : <Moon size={18} />}
@@ -185,7 +186,7 @@ function Navbar({ darkMode, onToggleTheme }) {
           <button
             type="button"
             onClick={() => setMenuOpen((open) => !open)}
-            className="interactive-ring flex h-11 w-11 items-center justify-center rounded-[15px] border border-metallic-gold/25 bg-vintage-base/70 text-vintage-dark transition focus-ring dark:bg-vintage-dark/65 dark:text-vintage-base md:hidden"
+            className="interactive-ring flex h-11 w-11 items-center justify-center rounded-full border border-metallic-gold/25 bg-vintage-base/70 text-vintage-dark transition focus-ring dark:bg-vintage-dark/65 dark:text-vintage-base md:hidden"
             aria-label="Toggle menu"
             aria-expanded={menuOpen}
           >
@@ -197,16 +198,19 @@ function Navbar({ darkMode, onToggleTheme }) {
       <AnimatePresence>
         {menuOpen && (
           <motion.div
-            initial={{ opacity: 0, y: -18 }}
+            initial={{ opacity: 0, y: reduceMotion ? 0 : -12 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -18 }}
-            transition={{ duration: 0.28, ease: "easeOut" }}
+            exit={{ opacity: 0, y: reduceMotion ? 0 : -12 }}
+            transition={{ duration: reduceMotion ? 0.16 : 0.28, ease: [0.22, 1, 0.36, 1] }}
             className="md:hidden"
           >
-            <div className="glass-panel overflow-hidden rounded-none px-3 py-3">
-              {navLinks.map((link) => (
-                <a
+            <div className="glass-panel mx-2 mt-2 overflow-hidden rounded-lg px-3 py-3">
+              {navLinks.map((link, index) => (
+                <motion.a
                   key={link.id}
+                  initial={{ opacity: 0, y: reduceMotion ? 0 : 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.24, delay: reduceMotion ? 0 : index * 0.035, ease: [0.22, 1, 0.36, 1] }}
                   href={`#${link.id}`}
                   onClick={(event) => handleNavClick(event, link.id)}
                   className={`flex items-center justify-between rounded-[15px] px-4 py-3 text-sm font-medium transition focus-ring ${
@@ -225,7 +229,7 @@ function Navbar({ darkMode, onToggleTheme }) {
                   {activeSection === link.id && (
                     <span className="h-2 w-2 rounded-full bg-metallic-gold shadow-[0_0_18px_rgba(124,110,230,0.38)]" />
                   )}
-                </a>
+                </motion.a>
               ))}
             </div>
           </motion.div>

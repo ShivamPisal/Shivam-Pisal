@@ -9,12 +9,16 @@ import {
   Boxes,
   Brain,
   BriefcaseBusiness,
+  Cable,
   Cloud,
   CloudCog,
   Component,
+  ClipboardCheck,
+  Cpu,
   DatabaseZap,
   Download,
   ExternalLink,
+  Factory,
   FileSearch,
   Gauge,
   GitBranchPlus,
@@ -28,6 +32,7 @@ import {
   Send,
   ServerCog,
   ShieldCheck,
+  ScanSearch,
   TabletSmartphone,
   Waypoints,
   Workflow,
@@ -44,6 +49,7 @@ import {
   SiJira,
   SiJavascript,
   SiMysql,
+  SiPostgresql,
   SiReact,
   SiSpringboot,
   SiTailwindcss,
@@ -77,7 +83,6 @@ const heroSkillTickerItems = [
   "GitHub",
   "AWS",
   "DynamoDB",
-  "ChatGPT",
   "Codex",
 ];
 const journeyTabs = [
@@ -114,6 +119,16 @@ const subskillMeta = {
     icon: SiMysql,
     iconClassName: "text-[#00758f]",
     badgeClassName: "bg-cyan-50 border-cyan-200 dark:bg-cyan-500/10",
+  },
+  "SQL Server": {
+    icon: DatabaseZap,
+    iconClassName: "text-blue-700",
+    badgeClassName: "bg-blue-50 border-blue-200 dark:bg-blue-500/10",
+  },
+  "Data Validation": {
+    icon: ClipboardCheck,
+    iconClassName: "text-emerald-700",
+    badgeClassName: "bg-emerald-50 border-emerald-200 dark:bg-emerald-500/10",
   },
   "Schema Design": {
     icon: DatabaseZap,
@@ -225,6 +240,66 @@ const subskillMeta = {
     iconClassName: "text-green-600",
     badgeClassName: "bg-green-50 border-green-200 dark:bg-green-500/10",
   },
+  "AWS Lambda": {
+    icon: CloudCog,
+    iconClassName: "text-indigo-600",
+    badgeClassName: "bg-indigo-50 border-indigo-200 dark:bg-indigo-500/10",
+  },
+  IAM: {
+    icon: ShieldCheck,
+    iconClassName: "text-violet-600",
+    badgeClassName: "bg-violet-50 border-violet-200 dark:bg-violet-500/10",
+  },
+  Cognito: {
+    icon: ShieldCheck,
+    iconClassName: "text-purple-600",
+    badgeClassName: "bg-purple-50 border-purple-200 dark:bg-purple-500/10",
+  },
+  Amplify: {
+    icon: CloudCog,
+    iconClassName: "text-rose-600",
+    badgeClassName: "bg-rose-50 border-rose-200 dark:bg-rose-500/10",
+  },
+  Postman: {
+    icon: Route,
+    iconClassName: "text-orange-600",
+    badgeClassName: "bg-orange-50 border-orange-200 dark:bg-orange-500/10",
+  },
+  JPA: {
+    icon: SiHibernate,
+    iconClassName: "text-[#59666c]",
+    badgeClassName: "bg-slate-100 border-slate-300 dark:bg-slate-500/10",
+  },
+  PLC: {
+    icon: Cpu,
+    iconClassName: "text-amber-700",
+    badgeClassName: "bg-amber-50 border-amber-200 dark:bg-amber-500/10",
+  },
+  "OPC UA": {
+    icon: Cable,
+    iconClassName: "text-teal-700",
+    badgeClassName: "bg-teal-50 border-teal-200 dark:bg-teal-500/10",
+  },
+  "Industrial Automation": {
+    icon: Factory,
+    iconClassName: "text-slate-700 dark:text-slate-200",
+    badgeClassName: "bg-slate-100 border-slate-300 dark:bg-slate-500/10",
+  },
+  "Production Systems": {
+    icon: Workflow,
+    iconClassName: "text-indigo-700",
+    badgeClassName: "bg-indigo-50 border-indigo-200 dark:bg-indigo-500/10",
+  },
+  "Inspection Systems": {
+    icon: ScanSearch,
+    iconClassName: "text-cyan-700",
+    badgeClassName: "bg-cyan-50 border-cyan-200 dark:bg-cyan-500/10",
+  },
+  "Machine-Data Workflows": {
+    icon: Gauge,
+    iconClassName: "text-lime-700",
+    badgeClassName: "bg-lime-50 border-lime-200 dark:bg-lime-500/10",
+  },
   Cursor: {
     icon: BotMessageSquare,
     iconClassName: "text-slate-700 dark:text-slate-100",
@@ -244,11 +319,6 @@ const subskillMeta = {
     icon: SiClaude,
     iconClassName: "text-violet-600",
     badgeClassName: "bg-violet-50 border-violet-200 dark:bg-violet-500/10",
-  },
-  ChatGPT: {
-    icon: BotMessageSquare,
-    iconClassName: "text-[#10a37f]",
-    badgeClassName: "bg-emerald-50 border-emerald-200 dark:bg-emerald-500/10",
   },
   Antigravity: {
     icon: Brain,
@@ -299,11 +369,19 @@ const skillAccentMeta = {
     badgeClassName: "bg-indigo-50 border-indigo-200 dark:bg-indigo-500/10",
     iconClassName: "text-indigo-600",
   },
-  "AI Coding Assistants": {
+  "Industrial Systems": {
+    badgeClassName: "bg-amber-50 border-amber-200 dark:bg-amber-500/10",
+    iconClassName: "text-amber-700",
+  },
+  "Inspection Workflows": {
+    badgeClassName: "bg-cyan-50 border-cyan-200 dark:bg-cyan-500/10",
+    iconClassName: "text-cyan-700",
+  },
+  "AI-Assisted Development": {
     badgeClassName: "bg-emerald-50 border-emerald-200 dark:bg-emerald-500/10",
     iconClassName: "text-emerald-700",
   },
-  "AI Workflow Stack": {
+  "Local AI Workflows": {
     badgeClassName: "bg-violet-50 border-violet-200 dark:bg-violet-500/10",
     iconClassName: "text-violet-600",
   },
@@ -314,6 +392,8 @@ const projectFilterMeta = {
   "Full Stack": { icon: Layers3, iconClassName: "text-emerald-600" },
   Backend: { icon: ServerCog, iconClassName: "text-emerald-600" },
   Cloud: { icon: Cloud, iconClassName: "text-violet-600" },
+  Industrial: { icon: Factory, iconClassName: "text-amber-700" },
+  AI: { icon: Brain, iconClassName: "text-fuchsia-600" },
 };
 const projectTypeMeta = {
   Company: {
@@ -359,6 +439,26 @@ const projectTechMeta = {
     iconClassName: "text-sky-600",
     badgeClassName: "bg-sky-50 border-sky-200 dark:bg-sky-500/10",
   },
+  PostgreSQL: {
+    icon: SiPostgresql,
+    iconClassName: "text-[#336791]",
+    badgeClassName: "bg-sky-50 border-sky-200 dark:bg-sky-500/10",
+  },
+  pgvector: {
+    icon: DatabaseZap,
+    iconClassName: "text-cyan-700",
+    badgeClassName: "bg-cyan-50 border-cyan-200 dark:bg-cyan-500/10",
+  },
+  Ollama: {
+    icon: BotMessageSquare,
+    iconClassName: "text-slate-800 dark:text-slate-100",
+    badgeClassName: "bg-slate-100 border-slate-300 dark:bg-slate-500/10",
+  },
+  "Llama 3.1 8B": {
+    icon: Brain,
+    iconClassName: "text-fuchsia-600",
+    badgeClassName: "bg-fuchsia-50 border-fuchsia-200 dark:bg-fuchsia-500/10",
+  },
 };
 const contactItems = [
   {
@@ -401,6 +501,49 @@ function FloatingField({ as = "input", label, className = "", ...props }) {
   );
 }
 
+function ProjectActions({ project, compact = false }) {
+  const hasDemo = project.demo && project.demo !== "#";
+  const buttonClassName = compact
+    ? "interactive-ring animated-border btn-gradient-primary inline-flex w-full items-center justify-center gap-2 rounded-md px-5 py-3 text-sm font-semibold uppercase transition sm:w-auto"
+    : "interactive-ring btn-gradient-primary inline-flex w-full items-center justify-center gap-2 rounded-md px-5 py-3 text-sm font-semibold uppercase tracking-[0.16em] transition sm:w-auto";
+  const secondaryClassName = compact
+    ? "interactive-ring btn-soft-accent inline-flex w-full items-center justify-center gap-2 rounded-md border px-5 py-3 text-sm font-semibold uppercase transition sm:w-auto"
+    : "interactive-ring btn-soft-accent inline-flex w-full items-center justify-center gap-2 rounded-md border px-5 py-3 text-sm font-semibold uppercase tracking-[0.16em] transition sm:w-auto";
+
+  return (
+    <div className="mt-auto flex flex-wrap gap-3 pt-8">
+      {hasDemo ? (
+        <a
+          href={project.demo}
+          target="_blank"
+          rel="noreferrer"
+          className={buttonClassName}
+        >
+          <ExternalLink size={17} />
+          Live Demo
+        </a>
+      ) : (
+        <span
+          className="inline-flex w-full cursor-not-allowed items-center justify-center gap-2 rounded-md border border-metallic-gold/18 bg-white/45 px-5 py-3 text-sm font-semibold uppercase tracking-[0.16em] text-vintage-dark/52 dark:bg-white/[0.035] dark:text-vintage-base/48 sm:w-auto"
+          aria-disabled="true"
+        >
+          <ExternalLink size={17} />
+          Demo Unavailable
+        </span>
+      )}
+      <a
+        href={project.github}
+        target="_blank"
+        rel="noreferrer"
+        className={secondaryClassName}
+      >
+        <Github size={17} />
+        Source Code
+      </a>
+    </div>
+  );
+}
+
 function PortfolioPage() {
   const [activeTab, setActiveTab] = useState(0);
   const [projectFilter, setProjectFilter] = useState("All");
@@ -433,10 +576,10 @@ function PortfolioPage() {
   const featuredProject = projects.find((project) => project.featured);
 
   return (
-    <main className="mx-auto flex w-full max-w-7xl flex-col gap-6 px-4 pb-16 pt-2 sm:px-6 lg:gap-8 lg:px-12">
+    <main className="mx-auto flex w-full max-w-7xl flex-col gap-8 px-4 pb-20 pt-2 sm:px-6 lg:gap-10 lg:px-12">
       <section
         id="hero"
-        className="hero-section section-shell surface-soft animated-border relative isolate overflow-hidden rounded-lg px-4 pt-8 pb-10 sm:px-6 md:px-8 md:pt-10 md:pb-11 lg:px-10"
+        className="hero-section section-shell surface-soft animated-border relative isolate overflow-hidden rounded-lg px-4 py-6 sm:px-6 md:px-7 lg:px-9 xl:px-10"
       >
         <div className="section-aurora" />
         <div className="glass-panel absolute inset-0 -z-20 rounded-lg" />
@@ -447,16 +590,16 @@ function PortfolioPage() {
           <div className="absolute inset-0 bg-[linear-gradient(135deg,rgba(255,255,255,0.3),transparent_40%,rgba(124,110,230,0.08))] dark:bg-[linear-gradient(135deg,rgba(255,255,255,0.03),transparent_38%,rgba(124,110,230,0.08))]" />
         </div>
 
-        <div className="grid items-start gap-8 md:gap-10 lg:grid-cols-2">
+        <div className="grid items-center gap-7 md:gap-8 lg:grid-cols-[minmax(0,1.08fr)_minmax(20rem,0.92fr)]">
           <Reveal
             as="div"
             amount={0.15}
             eager
-            className="relative z-10 order-2 text-center lg:order-1 lg:text-left"
+            className="relative z-10 order-2 text-center lg:order-1 lg:-translate-y-4 lg:text-left xl:-translate-y-5"
           >
             <motion.h1
               variants={itemVariants}
-              className="font-heading text-4xl font-bold leading-[1.02] sm:text-5xl md:text-6xl lg:text-6xl xl:text-7xl"
+              className="font-heading text-[clamp(3.15rem,7.6vw,6.1rem)] font-extrabold leading-[0.94] text-balance sm:text-[clamp(3.8rem,6.8vw,6.25rem)] lg:text-[clamp(4.15rem,5.25vw,5.8rem)]"
             >
               <span className="text-vintage-dark dark:text-white">Shivam</span>{" "}
               <span className="text-metallic-gold">Pisal</span>
@@ -464,41 +607,43 @@ function PortfolioPage() {
 
             <motion.p
               variants={itemVariants}
-              className="mt-4 inline-flex items-center justify-center gap-2 rounded-full border border-metallic-gold/25 bg-white/60 px-4 py-2 text-xl font-semibold text-vintage-dark shadow-[0_14px_34px_rgba(30,20,12,0.08)] dark:bg-white/[0.05] dark:text-vintage-base sm:text-2xl md:text-2xl lg:justify-start xl:text-3xl"
+              className="mt-3 inline-flex items-center justify-center gap-2 rounded-full border border-metallic-gold/22 bg-white/68 px-4 py-2 text-base font-semibold text-vintage-dark shadow-[0_14px_34px_rgba(17,24,39,0.08)] dark:bg-white/[0.05] dark:text-vintage-base sm:text-lg lg:justify-start"
             >
               <ShieldCheck size={22} className="text-metallic-gold" />
-              Full Stack Developer
+              AI-Assisted Software Engineer
             </motion.p>
 
             <motion.div
               variants={itemVariants}
-              className="mt-4 flex justify-center lg:justify-start"
+              className="mt-3 flex justify-center lg:justify-start"
             >
-              <p className="rounded-md border border-metallic-gold/20 bg-white/55 px-4 py-2 text-sm font-semibold tracking-[0.16em] text-vintage-dark shadow-[0_8px_20px_rgba(30,20,12,0.06)] dark:bg-white/[0.04] dark:text-vintage-base sm:text-base">
-                Building scalable systems with clarity, performance, and
-                purpose.
+              <p className="max-w-xl text-pretty font-heading text-2xl font-semibold leading-tight text-vintage-dark dark:text-vintage-base sm:text-[1.65rem]">
+                Building clean, AI-assisted software for web, cloud, and
+                industry.
               </p>
             </motion.div>
 
             <motion.p
               variants={itemVariants}
-              className="mx-auto mt-5 max-w-2xl text-center text-sm leading-7 text-vintage-dark/85 dark:text-vintage-base/74 sm:text-base md:text-base md:leading-7 lg:mx-0 lg:text-left xl:text-lg xl:leading-8"
+              className="mx-auto mt-3 max-w-2xl text-center text-base leading-7 text-vintage-dark/78 dark:text-vintage-base/72 lg:mx-0 lg:text-left xl:text-[1.05rem] xl:leading-7"
             >
-              I design and build scalable applications across backend systems,
-              frontend interfaces, and AI-driven workflows with a focus on
-              performance and real-world impact.
+              Software Engineer with 1+ year of experience building full-stack,
+              cloud, and industrial software using Java, Spring Boot, React,
+              SQL, and AWS. I use AI-assisted tools like Cursor, Codex, and
+              Claude to improve development speed, debugging, and real-world
+              problem solving.
             </motion.p>
 
             <motion.div
               variants={itemVariants}
-              className="mt-5 flex justify-center lg:justify-start"
+              className="mt-3.5 flex justify-center lg:justify-start"
             >
               <div className="hero-divider" />
             </motion.div>
 
             <motion.div
               variants={itemVariants}
-              className="mt-4 flex flex-wrap justify-center gap-2 lg:justify-start"
+              className="mt-3 flex flex-wrap justify-center gap-2 lg:justify-start"
             >
               {heroTechItems.map((item) => {
                 const meta = heroPillMeta[item];
@@ -507,7 +652,7 @@ function PortfolioPage() {
                 return (
                   <span
                     key={item}
-                    className="inline-flex items-center gap-2 rounded-full border border-metallic-gold/22 bg-white/60 px-3 py-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-vintage-dark dark:bg-white/[0.04] dark:text-vintage-base"
+                    className="chip-soft-color inline-flex items-center gap-2 rounded-full border border-metallic-gold/18 bg-white/58 px-3 py-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-vintage-dark/78 transition hover:border-metallic-gold/36 hover:bg-white/78 dark:bg-white/[0.04] dark:text-vintage-base/78"
                   >
                     <span
                       className={`inline-flex h-5 w-5 items-center justify-center rounded-full border ${meta?.badgeClassName ?? "bg-metallic-gold/10 border-metallic-gold/20"}`}
@@ -525,11 +670,11 @@ function PortfolioPage() {
 
             <motion.div
               variants={itemVariants}
-              className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:justify-center lg:justify-start"
+              className="mt-3.5 flex flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:justify-center lg:justify-start"
             >
               <a
                 href="#projects"
-                className="interactive-ring animated-border inline-flex w-full items-center justify-center gap-2 rounded-md bg-vintage-dark px-6 py-4 text-sm font-semibold uppercase tracking-[0.18em] text-vintage-base transition duration-300 hover:-translate-y-1 hover:shadow-[0_18px_40px_rgba(26,24,23,0.28)] sm:w-auto dark:bg-vintage-base dark:text-vintage-dark"
+                className="interactive-ring animated-border btn-gradient-primary inline-flex w-full items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-semibold uppercase tracking-[0.16em] transition duration-300 sm:w-auto"
               >
                 View Projects
                 <ArrowRight size={18} />
@@ -537,7 +682,7 @@ function PortfolioPage() {
               <a
                 href={resumeFile}
                 download
-                className="interactive-ring inline-flex w-full items-center justify-center gap-2 rounded-md border border-metallic-gold/28 bg-metallic-gold/10 px-6 py-4 text-sm font-semibold uppercase tracking-[0.18em] text-vintage-dark transition duration-300 hover:-translate-y-1 hover:border-metallic-gold hover:bg-metallic-gold hover:text-vintage-base hover:shadow-[0_18px_40px_rgba(124,110,230,0.22)] sm:w-auto dark:text-vintage-base dark:hover:text-vintage-dark"
+                className="interactive-ring btn-soft-accent inline-flex w-full items-center justify-center gap-2 rounded-full border px-5 py-3 text-sm font-semibold uppercase tracking-[0.16em] transition duration-300 sm:w-auto"
               >
                 <Download size={18} />
                 Download Resume
@@ -546,21 +691,21 @@ function PortfolioPage() {
 
             <motion.div
               variants={itemVariants}
-              className="mt-6 grid gap-3 sm:grid-cols-3"
+              className="mt-4 grid gap-2 border-t border-metallic-gold/12 pt-3 sm:grid-cols-3"
             >
               {[
-                { label: "Focus", value: "Scalable Systems" },
-                { label: "Approach", value: "Clean UX + Architecture" },
-                { label: "Based In", value: "India" },
+                { label: "Focus", value: "Real-World Software" },
+                { label: "Approach", value: "AI-Assisted Engineering" },
+                { label: "Based In", value: "Pune, India" },
               ].map((item) => (
                 <div
                   key={item.label}
-                  className="premium-card rounded-lg border border-metallic-gold/24 bg-white/55 p-4 backdrop-blur-sm dark:bg-white/[0.03]"
+                  className="rounded-lg border border-metallic-gold/14 bg-white/42 px-3 py-2.5 dark:bg-white/[0.025]"
                 >
-                  <p className="text-[0.7rem] uppercase tracking-[0.26em] text-vintage-dark/65 dark:text-vintage-base/45">
+                  <p className="text-[0.66rem] uppercase tracking-[0.2em] text-vintage-dark/65 dark:text-vintage-base/45">
                     {item.label}
                   </p>
-                  <p className="mt-2 text-sm font-semibold text-vintage-dark dark:text-vintage-base md:text-base">
+                  <p className="mt-1.5 text-sm font-semibold leading-snug text-vintage-dark dark:text-vintage-base">
                     {item.value}
                   </p>
                 </div>
@@ -569,7 +714,7 @@ function PortfolioPage() {
 
             <motion.div
               variants={itemVariants}
-              className="premium-card mt-6 hidden overflow-hidden rounded-lg border border-metallic-gold/18 bg-white/52 p-3 shadow-[0_10px_28px_rgba(47,39,115,0.08)] backdrop-blur-sm dark:bg-white/[0.035] lg:block"
+              className="premium-card mt-3 hidden overflow-hidden rounded-lg border border-metallic-gold/18 bg-white/52 p-2 shadow-[0_10px_28px_rgba(47,39,115,0.08)] backdrop-blur-sm dark:bg-white/[0.035] lg:block"
             >
               <div className="flex items-center">
                 <div className="relative min-w-0 flex-1 overflow-hidden">
@@ -598,7 +743,7 @@ function PortfolioPage() {
                         return (
                           <span
                             key={`${skill}-${index}`}
-                            className="inline-flex h-10 min-w-10 items-center justify-center rounded-md border border-metallic-gold/18 bg-white/70 px-2 text-vintage-dark shadow-[0_8px_18px_rgba(47,39,115,0.08)] dark:bg-white/[0.055] dark:text-vintage-base"
+                            className="inline-flex h-9 min-w-9 items-center justify-center rounded-md border border-metallic-gold/18 bg-white/70 px-2 text-vintage-dark shadow-[0_8px_18px_rgba(47,39,115,0.08)] dark:bg-white/[0.055] dark:text-vintage-base"
                             title={skill}
                           >
                             <SkillIcon
@@ -624,7 +769,7 @@ function PortfolioPage() {
                     Profile Snapshot
                   </p>
                   <h3 className="mt-2 font-heading text-xl font-semibold text-vintage-dark dark:text-vintage-base sm:text-2xl">
-                    Full Stack Developer
+                    AI-Assisted Software Engineer
                   </h3>
                 </div>
                 <span className="rounded-md border border-metallic-gold/20 bg-metallic-gold/12 px-3 py-1 text-xs font-semibold uppercase tracking-[0.18em] text-metallic-gold">
@@ -638,15 +783,15 @@ function PortfolioPage() {
                 </div>
                 <div className="flex items-center gap-3">
                   <Layers3 size={16} className="text-metallic-gold" />
-                  Clean frontend delivery with React and motion
+                  React interfaces with practical UI states
                 </div>
                 <div className="flex items-center gap-3">
                   <Cloud size={16} className="text-metallic-gold" />
-                  Cloud-native development with AWS and AI integration
+                  AWS, SQL, and industrial software workflows
                 </div>
                 <div className="flex items-center gap-3">
                   <MapPin size={16} className="text-metallic-gold" />
-                  Maharashtra, India
+                  Pune, Maharashtra
                 </div>
               </div>
             </motion.div>
@@ -660,7 +805,7 @@ function PortfolioPage() {
           >
             <motion.div
               variants={itemVariants}
-              className="relative mx-auto flex max-w-[34rem] flex-col items-center gap-3 py-6 text-center"
+              className="relative mx-auto flex w-full max-w-[32rem] flex-col items-center justify-center py-2 text-center lg:max-w-[30rem] xl:max-w-[32rem]"
             >
               <div className="pointer-events-none absolute inset-x-0 top-2 z-0 hidden h-[19rem] sm:top-4 sm:h-[24rem]">
                 {heroTechItems.map((item, index) => {
@@ -702,15 +847,15 @@ function PortfolioPage() {
                 })}
               </div>
               <motion.div
-                className="hero-photo-frame relative z-10 mx-auto flex aspect-square w-full max-w-[20rem] items-end justify-center sm:max-w-[24rem] md:max-w-[27rem] lg:max-w-[29rem] xl:max-w-[31rem]"
+                className="hero-photo-frame relative z-10 mx-auto flex aspect-square w-full max-w-[20rem] items-end justify-center sm:max-w-[23rem] md:max-w-[26rem] lg:max-w-[27rem] xl:max-w-[29rem]"
                 initial={{ opacity: 0, scale: 0.94, y: -12 }}
                 animate={
                   reduceMotion
-                    ? { opacity: 1, scale: 1, y: -24 }
+                    ? { opacity: 1, scale: 1, y: -10 }
                     : {
                         opacity: 1,
                         scale: 1,
-                        y: [-24, -30, -24],
+                        y: [-10, -16, -10],
                       }
                 }
                 transition={
@@ -730,36 +875,36 @@ function PortfolioPage() {
                 />
               </motion.div>
 
-              <div className="premium-card glass-panel mt-0 hidden w-full rounded-lg p-4 text-left sm:p-5 lg:block">
+              <div className="premium-card glass-panel absolute -bottom-2 left-1/2 z-20 hidden w-[min(98%,29rem)] -translate-x-1/2 rounded-lg p-3 text-left shadow-[0_18px_44px_rgba(17,24,39,0.12)] sm:p-4 lg:block">
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <div>
-                    <p className="text-xs uppercase tracking-[0.28em] text-vintage-dark/68 dark:text-vintage-base/45">
+                    <p className="text-[0.68rem] uppercase tracking-[0.24em] text-vintage-dark/68 dark:text-vintage-base/45">
                       Profile Snapshot
                     </p>
-                    <h3 className="mt-2 font-heading text-xl font-semibold text-vintage-dark dark:text-vintage-base sm:text-2xl">
-                      Full Stack Developer
+                    <h3 className="mt-1.5 font-heading text-lg font-semibold text-vintage-dark dark:text-vintage-base sm:text-xl">
+                      AI-Assisted Software Engineer
                     </h3>
                   </div>
-                  <span className="rounded-md border border-metallic-gold/20 bg-metallic-gold/12 px-3 py-1 text-xs font-semibold uppercase tracking-[0.18em] text-metallic-gold">
+                  <span className="rounded-md border border-metallic-gold/20 bg-metallic-gold/12 px-3 py-1 text-[0.68rem] font-semibold uppercase tracking-[0.16em] text-metallic-gold">
                     Available
                   </span>
                 </div>
-                <div className="mt-4 grid gap-3 text-sm text-vintage-dark/86 dark:text-vintage-base/72">
+                <div className="mt-3 grid gap-2 text-xs leading-5 text-vintage-dark/86 dark:text-vintage-base/72 xl:text-sm">
                   <div className="flex items-center gap-3">
                     <BadgeCheck size={16} className="text-metallic-gold" />
                     Backend engineering with Java and Spring Boot
                   </div>
                   <div className="flex items-center gap-3">
                     <Layers3 size={16} className="text-metallic-gold" />
-                    Clean frontend delivery with React and motion
+                    React interfaces with practical UI states
                   </div>
                   <div className="flex items-center gap-3">
                     <Cloud size={16} className="text-metallic-gold" />
-                    Cloud-native development with AWS and AI integration
+                    AWS, SQL, and industrial software workflows
                   </div>
                   <div className="flex items-center gap-3">
                     <MapPin size={16} className="text-metallic-gold" />
-                    Maharashtra, India
+                    Pune, Maharashtra
                   </div>
                 </div>
               </div>
@@ -776,8 +921,8 @@ function PortfolioPage() {
         <div className="glass-panel absolute inset-0 -z-10 rounded-lg" />
         <SectionTitle
           eyebrow="Experience"
-          title="Professional experience will be added here"
-          subtitle="Hands-on full stack experience contributing to REST API integration, UI improvements, AWS service usage, bug fixing, deployment support, and ongoing product enhancements."
+          title="Building real-world software across full-stack, cloud, and industrial systems"
+          subtitle="Hands-on experience contributing to production applications, REST APIs, React interfaces, SQL workflows, AWS services, factory requirements, and AI-assisted development."
         />
 
         <TimelineSection
@@ -799,8 +944,8 @@ function PortfolioPage() {
         <div className="glass-panel absolute inset-0 -z-10 rounded-lg" />
         <SectionTitle
           eyebrow="Journey"
-          title="Education and certifications, separated with clarity"
-          subtitle="Switch between academic milestones and certifications to explore the foundations behind my development journey."
+          title="A practical path across software, cloud, and AI workflows"
+          subtitle="My learning and work experience focus on useful software systems, real operational problems, and modern AI-assisted development."
         />
 
         <motion.div
@@ -808,11 +953,11 @@ function PortfolioPage() {
           className="premium-card mx-auto mb-8 max-w-3xl rounded-lg border border-metallic-gold/18 bg-white/55 p-5 text-center shadow-[0_12px_28px_rgba(30,20,12,0.08)] dark:bg-white/[0.03]"
         >
           <p className="text-sm leading-7 text-vintage-dark/82 dark:text-vintage-base/74 md:text-base md:leading-8">
-            I’m a full stack developer who enjoys building backend-first
-            products with clean architecture, thoughtful interfaces, and
-            practical AI-assisted workflows. I’m looking for opportunities where
-            I can grow across product engineering, cloud systems, and modern
-            frontend delivery.
+            I’m an AI-assisted software engineer focused on practical web,
+            cloud, and industrial software. My work spans Java, Spring Boot,
+            React, SQL workflows, AWS services, and factory-focused applications.
+            I enjoy solving real-world problems with help from tools like
+            Cursor, Codex, and Claude.
           </p>
         </motion.div>
 
@@ -873,8 +1018,8 @@ function PortfolioPage() {
         <div className="glass-panel absolute inset-0 -z-10 rounded-lg" />
         <SectionTitle
           eyebrow="Skills"
-          title="Skills Tools and Technologies"
-          subtitle="A simple overview of the technologies and workflows I use most while building products."
+          title="Skills, Tools, and Technologies"
+          subtitle="A focused overview of the languages, frameworks, cloud services, databases, industrial tools, and AI-assisted workflows I use while building software."
         />
 
         <motion.div
@@ -994,8 +1139,8 @@ function PortfolioPage() {
         <div className="glass-panel absolute inset-0 -z-10 rounded-lg" />
         <SectionTitle
           eyebrow="Projects"
-          title="Selected work that blends craft, systems, and impact"
-          subtitle="A curated set of builds across product workflows, backend logic, and data-driven interfaces with a strong emphasis on clarity and execution."
+          title="Selected work across full-stack, cloud, industrial, and AI-assisted software"
+          subtitle="Projects that show practical software development across production workflows, serverless systems, web applications, databases, and modern AI-assisted engineering."
         />
 
         {featuredProject && (
@@ -1041,11 +1186,13 @@ function PortfolioPage() {
                   </p>
                   <div className="overflow-hidden rounded-lg border border-white/10 bg-white/[0.075] p-3 shadow-[0_22px_56px_rgba(0,0,0,0.32)] backdrop-blur-sm">
                     {featuredProject.demoImage ? (
-                      <img
-                        src={featuredProject.demoImage}
-                        alt={featuredProject.demoImageAlt ?? `${featuredProject.title} demo preview`}
-                        className="max-h-[11rem] w-full rounded-md object-contain transition duration-700 group-hover:scale-[1.025]"
-                      />
+                      <div className="flex aspect-video w-full items-center justify-center overflow-hidden rounded-md bg-white/90">
+                        <img
+                          src={featuredProject.demoImage}
+                          alt={featuredProject.demoImageAlt ?? `${featuredProject.title} demo preview`}
+                          className="h-full w-full object-contain transition duration-700 group-hover:scale-[1.025]"
+                        />
+                      </div>
                     ) : (
                       <div className="relative min-h-[10rem] overflow-hidden rounded-md border border-white/10 bg-[linear-gradient(135deg,rgba(255,255,255,0.08),rgba(255,255,255,0.025))] p-3">
                         <div className="mb-3 flex items-center justify-between border-b border-white/10 pb-2">
@@ -1154,26 +1301,7 @@ function PortfolioPage() {
                 })}
               </div>
 
-              <div className="mt-5 flex flex-wrap gap-3">
-                <a
-                  href={featuredProject.demo}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="interactive-ring animated-border inline-flex w-full items-center justify-center gap-2 rounded-md bg-vintage-dark px-5 py-3 text-sm font-semibold uppercase text-vintage-base transition hover:-translate-y-1 sm:w-auto dark:bg-vintage-base dark:text-vintage-dark"
-                >
-                  <ExternalLink size={17} />
-                  Live Demo
-                </a>
-                <a
-                  href={featuredProject.github}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="interactive-ring inline-flex w-full items-center justify-center gap-2 rounded-md border border-metallic-gold/22 px-5 py-3 text-sm font-semibold uppercase text-vintage-dark transition hover:-translate-y-1 hover:border-metallic-gold sm:w-auto dark:text-vintage-base"
-                >
-                  <Github size={17} />
-                  Source Code
-                </a>
-              </div>
+              <ProjectActions project={featuredProject} compact />
             </div>
           </motion.article>
         )}
@@ -1206,14 +1334,18 @@ function PortfolioPage() {
         </div>
 
         <div className="grid gap-8 lg:grid-cols-2">
-          {visibleProjects.map((project) => (
+          {visibleProjects.map((project, index) => (
             <motion.article
               key={project.title}
               initial={{ opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.32, ease: smoothEase }}
               whileHover={reduceMotion ? undefined : { y: -8 }}
-              className="group premium-card animated-border glass-panel flex h-full flex-col overflow-hidden rounded-lg border border-metallic-gold/20 shadow-[0_14px_34px_rgba(30,20,12,0.08)] transition-transform duration-300 lg:min-h-[44rem]"
+              className={`group premium-card animated-border glass-panel flex h-full flex-col overflow-hidden rounded-lg border border-metallic-gold/20 shadow-[0_14px_34px_rgba(30,20,12,0.08)] transition-transform duration-300 lg:min-h-[44rem] ${
+                visibleProjects.length % 2 === 1 && index === visibleProjects.length - 1
+                  ? "lg:col-span-2 lg:mx-auto lg:w-[calc(50%-1rem)]"
+                  : ""
+              }`}
             >
               {(() => {
                 const projectType = projectTypeMeta[project.projectType] ?? projectTypeMeta.Personal;
@@ -1257,7 +1389,7 @@ function PortfolioPage() {
                   </div>
                   <div className="grid flex-1 gap-3">
                     <div className="project-screenshot-card overflow-hidden rounded-lg">
-                      <div className="project-screenshot-stage relative flex aspect-[1900/870] items-center justify-center p-3 sm:p-4">
+                      <div className="project-screenshot-stage relative flex aspect-video items-center justify-center p-3 sm:p-4">
                         {project.demoImage ? (
                           <img
                             src={project.demoImage}
@@ -1379,26 +1511,7 @@ function PortfolioPage() {
                   })}
                 </div>
 
-                <div className="mt-auto flex flex-wrap gap-3 pt-8">
-                  <a
-                    href={project.demo}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="interactive-ring inline-flex w-full items-center justify-center gap-2 rounded-md bg-vintage-dark px-5 py-3 text-sm font-semibold uppercase tracking-[0.16em] text-vintage-base transition hover:-translate-y-1 sm:w-auto dark:bg-vintage-base dark:text-vintage-dark"
-                  >
-                    <ExternalLink size={17} />
-                    Live Demo
-                  </a>
-                  <a
-                    href={project.github}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="interactive-ring inline-flex w-full items-center justify-center gap-2 rounded-md border border-metallic-gold/22 px-5 py-3 text-sm font-semibold uppercase tracking-[0.16em] text-vintage-dark transition hover:-translate-y-1 hover:border-metallic-gold sm:w-auto dark:text-vintage-base"
-                  >
-                    <Github size={17} />
-                    Source Code
-                  </a>
-                </div>
+                <ProjectActions project={project} />
               </div>
                   </>
                 );
@@ -1416,8 +1529,8 @@ function PortfolioPage() {
         <div className="glass-panel absolute inset-0 -z-10 rounded-lg" />
         <SectionTitle
           eyebrow="Resume"
-          title="A focused snapshot of my experience and capabilities"
-          subtitle="Preview the document directly in the page or download the PDF for a full overview."
+          title="A focused overview of my projects, skills, and experience"
+          subtitle="Preview my resume directly on the page or download the PDF for a concise summary of my software engineering background."
         />
         <motion.div
           variants={itemVariants}
@@ -1435,7 +1548,7 @@ function PortfolioPage() {
             <a
               href={resumeFile}
               download
-              className="interactive-ring inline-flex w-full items-center justify-center gap-2 rounded-md bg-metallic-gold px-6 py-3 text-sm font-semibold uppercase tracking-[0.16em] text-vintage-base transition hover:-translate-y-1 hover:shadow-[0_18px_40px_rgba(124,110,230,0.22)] sm:w-auto dark:text-vintage-dark"
+              className="interactive-ring btn-gradient-primary inline-flex w-full items-center justify-center gap-2 rounded-md px-6 py-3 text-sm font-semibold uppercase tracking-[0.16em] transition sm:w-auto"
             >
               <Download size={18} />
               Download
@@ -1469,23 +1582,23 @@ function PortfolioPage() {
       <Reveal
         id="contact"
         amount={0.03}
-        className="section-shell surface-muted animated-border relative overflow-hidden rounded-lg px-4 py-6 sm:px-6 md:py-7 lg:px-8 lg:py-9"
+        className="section-shell surface-muted animated-border relative overflow-hidden rounded-lg px-4 py-10 sm:px-6 md:py-14 lg:px-10"
       >
         <div className="section-aurora" />
         <div className="glass-panel absolute inset-0 -z-10 rounded-lg" />
         <SectionTitle
           eyebrow="Contact"
-          title="Let's build something impactful together"
-          subtitle="Whether you are hiring, collaborating, or exploring an idea, I'm open to conversations around thoughtful digital products and engineering work."
-          className="mb-6 md:mb-7"
+          title="Let's talk about software engineering opportunities"
+          subtitle="I'm open to full-time software engineering roles, freelance builds, and product teams working on backend systems, cloud applications, industrial software, AI-assisted workflows, or full-stack web products."
+          className="mb-8 md:mb-10"
         />
 
-        <div className="grid gap-3.5 lg:grid-cols-[1.05fr_0.95fr]">
+        <div className="grid gap-4 lg:grid-cols-[1.05fr_0.95fr]">
           <motion.form
             variants={itemVariants}
             action="https://formspree.io/f/xykbbnll"
             method="POST"
-            className="premium-card animated-border glass-panel rounded-lg p-4 md:p-5"
+            className="premium-card animated-border glass-panel rounded-lg p-5 md:p-6"
           >
             <div className="mb-3.5">
               <p className="text-[0.68rem] uppercase tracking-[0.24em] text-metallic-gold">
@@ -1520,7 +1633,7 @@ function PortfolioPage() {
 
             <button
               type="submit"
-              className="interactive-ring animated-border mt-3.5 inline-flex w-full items-center justify-center gap-2 rounded-md bg-vintage-dark px-5 py-3 text-sm font-semibold uppercase tracking-[0.18em] text-vintage-base transition hover:-translate-y-1 hover:shadow-[0_18px_40px_rgba(26,24,23,0.24)] dark:bg-vintage-base dark:text-vintage-dark"
+              className="interactive-ring animated-border btn-gradient-primary mt-4 inline-flex w-full items-center justify-center gap-2 rounded-full px-5 py-3.5 text-sm font-semibold uppercase tracking-[0.18em] transition"
             >
               <Send size={18} />
               Send Message
@@ -1538,7 +1651,8 @@ function PortfolioPage() {
               </h3>
               <p className="mt-3 text-sm leading-7 text-vintage-dark/72 dark:text-vintage-base/72 md:text-base">
                 Reach out by email or connect through GitHub and LinkedIn. I'm
-                especially interested in full-time roles, freelance builds, and
+                especially interested in full-time roles, freelance builds,
+                backend systems, cloud applications, industrial software, and
                 developer-focused products.
               </p>
             </div>
@@ -1583,9 +1697,11 @@ function PortfolioPage() {
                 </span>
               </div>
               <p className="mt-3 text-sm leading-7 text-vintage-dark/72 dark:text-vintage-base/72 md:text-base">
-                I'm currently sharpening my backend and cloud depth while
-                creating polished frontend experiences. If your team values
-                thoughtful execution, I'd be glad to talk.
+                I'm interested in roles where I can contribute across backend
+                development, frontend implementation, cloud workflows, database
+                systems, industrial software, and AI-assisted engineering. If
+                your team values clean execution and practical problem-solving,
+                I'd be glad to connect.
               </p>
             </div>
           </motion.div>
@@ -1604,11 +1720,11 @@ function PortfolioPage() {
           Shivam Pisal
         </p>
         <p className="mt-2 text-sm uppercase tracking-[0.24em] text-metallic-gold dark:text-indigo-200">
-          Full Stack Developer
+          AI-Assisted Software Engineer
         </p>
         <p className="mt-3 text-sm text-vintage-dark/80 dark:text-vintage-base/72">
-          Building thoughtful web products with Java, React, AWS, and
-          AI-assisted workflows.
+          Building practical software with Java, React, AWS, SQL, industrial
+          systems, and AI-assisted workflows.
         </p>
         <div className="mt-4 flex flex-wrap justify-center gap-4 text-sm font-medium text-vintage-dark/82 dark:text-vintage-base/74">
           <a

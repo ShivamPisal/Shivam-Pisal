@@ -1,4 +1,4 @@
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 
 export const sectionVariants = {
   hidden: { opacity: 0, y: 36 },
@@ -22,6 +22,25 @@ export const itemVariants = {
   },
 };
 
+const reducedSectionVariants = {
+  hidden: { opacity: 0 },
+  visible: {
+    opacity: 1,
+    transition: {
+      duration: 0.2,
+      staggerChildren: 0.04,
+    },
+  },
+};
+
+const reducedItemVariants = {
+  hidden: { opacity: 0 },
+  visible: {
+    opacity: 1,
+    transition: { duration: 0.2 },
+  },
+};
+
 function Reveal({
   as = "section",
   id,
@@ -31,11 +50,12 @@ function Reveal({
   eager = false,
 }) {
   const Component = motion[as];
+  const reduceMotion = useReducedMotion();
 
   return (
     <Component
       id={id}
-      variants={sectionVariants}
+      variants={reduceMotion ? reducedSectionVariants : sectionVariants}
       initial="hidden"
       animate={eager ? "visible" : undefined}
       whileInView={eager ? undefined : "visible"}
@@ -48,3 +68,4 @@ function Reveal({
 }
 
 export default Reveal;
+export { reducedItemVariants };
