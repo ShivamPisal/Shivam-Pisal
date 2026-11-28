@@ -67,11 +67,25 @@ Create a production build.
 npm run build
 ```
 
-Preview the production build locally.
+The build has three steps:
+
+1. `vite build` builds the client bundle into `dist/`.
+2. `vite build --ssr src/entry-server.jsx` builds a server render of the app.
+3. `scripts/prerender.mjs` renders the full page to HTML, injects it into `dist/index.html` (the browser then hydrates it), stamps `sitemap.xml`, and **fails the build if an inline script isn't allowed by the Content-Security-Policy** in `vercel.json`.
+
+Preview the production build locally. It serves the same security headers as production.
 
 ```bash
 npm run preview
 ```
+
+## Security headers
+
+`vercel.json` sets a Content-Security-Policy, HSTS, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy` and immutable caching for `/assets`. If you change the inline theme script in `index.html`, the build prints the new hash to add to `script-src`.
+
+## Continuous integration
+
+`.github/workflows/ci.yml` runs on every pull request: lint, build, then Lighthouse CI (`lighthouserc.json`). It fails if performance drops below 85 or accessibility, best practices or SEO drop below 95. Dependabot (`.github/dependabot.yml`) opens weekly dependency update PRs.
 
 ## Deployment
 

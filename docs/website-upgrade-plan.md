@@ -1,5 +1,22 @@
 # Portfolio Upgrade Plan
 
+## Status: complete (2026-11-28)
+
+| Phase | PR | Result |
+|---|---|---|
+| 1 Performance | #3 | Page weight 10.4 MB → ~0.3 MB, WebP images, smaller bundle |
+| 2 Design system | #4 | Semantic tokens, no hard-coded colors in components, DESIGN.md |
+| 3 UI | #5 | Contact form states, honest project actions, layout fixes |
+| 4 Motion | #6 | Motion tokens, animated filter, theme reveal |
+| 5 SEO | #7 | Build-time prerender + hydration, LCP 3.0 → 2.7 s, llms.txt, 404 |
+| 6 Security | #8 | CSP and security headers, CSP build guard, Dependabot |
+| 7 Accessibility | #9 | Light-mode contrast (55 elements), skip link, ARIA, headings |
+| 8 CI and launch | #10 | Lint + build + Lighthouse CI on every PR |
+
+Lighthouse mobile (local, simulated throttling): Performance 92 · Accessibility 100 · Best Practices 100 · SEO 100. Live site before: LCP 10.5 s, 10.4 MB.
+
+The audit and plan below are the original document, kept for reference.
+
 Site: https://shivampisal.vercel.app — React 19 · Vite 8 · Tailwind 4 · Framer Motion 12, hosted on Vercel.
 
 ## Where the site stands today (audit, 2026-11-28)
