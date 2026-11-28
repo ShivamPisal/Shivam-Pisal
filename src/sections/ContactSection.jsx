@@ -80,7 +80,7 @@ function ContactSection() {
                 whileHover={reduceMotion ? undefined : { x: 6 }}
                 href={item.href}
                 target={item.href.startsWith("http") ? "_blank" : undefined}
-                rel={item.href.startsWith("http") ? "noreferrer" : undefined}
+                rel={item.href.startsWith("http") ? "noopener noreferrer" : undefined}
                 className="interactive-ring premium-card glass-panel flex items-center justify-between rounded-lg p-3.5 transition hover:-translate-y-1"
               >
                 <div className="flex items-center gap-3">
@@ -150,7 +150,7 @@ function ContactSection() {
           <a
             href="https://github.com/ShivamPisal"
             target="_blank"
-            rel="noreferrer"
+            rel="noopener noreferrer"
             className="inline-flex items-center gap-2 transition hover:text-accent dark:hover:text-indigo-200"
           >
             <SiGithub size={16} className="text-slate-900 dark:text-white" />
@@ -159,7 +159,7 @@ function ContactSection() {
           <a
             href="https://www.linkedin.com/in/shivam-pisal"
             target="_blank"
-            rel="noreferrer"
+            rel="noopener noreferrer"
             className="inline-flex items-center gap-2 transition hover:text-accent dark:hover:text-indigo-200"
           >
             <FaLinkedin size={16} className="text-brand-linkedin" />

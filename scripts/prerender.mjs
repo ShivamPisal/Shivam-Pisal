@@ -2,6 +2,7 @@
 // 1. Render the app to HTML and inject it into dist/index.html, so crawlers and
 //    no-JS visitors get the full content; the browser then hydrates it.
 // 2. Stamp sitemap.xml with the build date.
+import { createHash } from "node:crypto";
 import { readFile, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
@@ -19,6 +20,19 @@ const placeholder = '<div id="app"></div>';
 if (!page.includes(placeholder)) throw new Error("index.html has no empty #app placeholder");
 // (React 19 already emits <link rel="preload"> for the fetchPriority="high" hero photo.)
 page = page.replace(placeholder, `<div id="app">${appHtml}</div>`);
+
+// Every inline executable script must be allowed by hash in the CSP (vercel.json),
+// otherwise the browser blocks it in production. Fail the build instead.
+const csp = JSON.parse(await readFile(path.join(root, "vercel.json"), "utf8"))
+  .headers.flatMap((rule) => rule.headers)
+  .find((h) => h.key === "Content-Security-Policy").value;
+for (const [, attrs, body] of page.matchAll(/<script([^>]*)>([\s\S]*?)<\/script>/g)) {
+  if (/\bsrc=|application\/ld\+json/.test(attrs)) continue;
+  const hash = `'sha256-${createHash("sha256").update(body).digest("base64")}'`;
+  if (!csp.includes(hash)) {
+    throw new Error(`Inline script not allowed by the CSP in vercel.json. Add ${hash} to script-src.`);
+  }
+}
 await writeFile(indexPath, page);
 
 const today = new Date().toISOString().slice(0, 10);

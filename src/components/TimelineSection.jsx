@@ -120,7 +120,7 @@ function TimelineSection({ items, emptyState }) {
                     <a
                       href={item.certificateUrl}
                       target="_blank"
-                      rel="noreferrer"
+                      rel="noopener noreferrer"
                       className="interactive-ring btn-soft-accent mt-5 inline-flex items-center justify-center rounded-full border px-4 py-2 text-xs font-semibold uppercase tracking-label transition"
                     >
                       View Certificate
