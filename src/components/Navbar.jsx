@@ -146,6 +146,7 @@ function Navbar({ darkMode, onToggleTheme }) {
             <a
               key={link.id}
               href={`#${link.id}`}
+              aria-current={activeSection === link.id ? "location" : undefined}
               onClick={(event) => handleNavClick(event, link.id)}
             className={`navbar-link group relative rounded-sm px-3 py-2 text-sm font-medium transition duration-300 focus-ring ${
                 activeSection === link.id
@@ -182,7 +183,7 @@ function Navbar({ darkMode, onToggleTheme }) {
             type="button"
             onClick={onToggleTheme}
             className="interactive-ring flex h-11 w-11 items-center justify-center rounded-full border border-accent/25 bg-paper/70 text-ink transition focus-ring dark:bg-ink/65 dark:text-paper"
-            aria-label="Toggle theme"
+            aria-label={darkMode ? "Switch to light theme" : "Switch to dark theme"}
           >
             {darkMode ? <Sun size={18} /> : <Moon size={18} />}
           </button>
@@ -216,6 +217,7 @@ function Navbar({ darkMode, onToggleTheme }) {
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.24, delay: reduceMotion ? 0 : index * 0.035, ease: [0.22, 1, 0.36, 1] }}
                   href={`#${link.id}`}
+                  aria-current={activeSection === link.id ? "location" : undefined}
                   onClick={(event) => handleNavClick(event, link.id)}
                   className={`flex items-center justify-between rounded-sm px-4 py-3 text-sm font-medium transition focus-ring ${
                     activeSection === link.id

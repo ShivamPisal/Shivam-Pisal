@@ -12,7 +12,7 @@ import ContactSection from "../sections/ContactSection";
 // Together the sections are only ~11 KB gzipped.
 function PortfolioPage() {
   return (
-    <main className="mx-auto flex w-full max-w-7xl flex-col gap-8 px-4 pb-20 pt-2 sm:px-6 lg:gap-10 lg:px-12">
+    <main id="main" tabIndex={-1} className="mx-auto flex outline-none w-full max-w-7xl flex-col gap-8 px-4 pb-20 pt-2 sm:px-6 lg:gap-10 lg:px-12">
       <HeroSection />
       <ExperienceSection />
       <JourneySection />
