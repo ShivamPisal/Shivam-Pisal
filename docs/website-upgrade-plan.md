@@ -203,4 +203,17 @@ Motion should guide the eye, not decorate.
 | 6 | Security | ½ day |
 | 8 | Quality and launch | ½ day |
 
-Each phase is one branch and one PR, so you can review and ship them one at a time.
+## Branch workflow
+
+All upgrade work collects on the integration branch `website-upgrade`. The live site (production deploys from `main`) stays unchanged until the whole upgrade is done.
+
+```text
+main ──────────────────────────────────────────────●  final PR: website-upgrade → main
+  └─ website-upgrade ──●────────●────────●─────────┘
+                       ↑        ↑        ↑
+          phase-1-performance  phase-2-…  phase-3-…   (one branch + PR per phase)
+```
+
+1. Start each phase from the latest integration branch: `git switch website-upgrade`, `git pull`, then `git switch -c phase-N-<name>`.
+2. Open the phase PR with **base `website-upgrade`**, review its Vercel preview, and merge it.
+3. When every phase is merged, open one PR from `website-upgrade` into `main`, test its preview end to end, then merge it to go live.
