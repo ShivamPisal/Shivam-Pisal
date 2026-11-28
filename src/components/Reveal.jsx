@@ -23,6 +23,19 @@ export const itemVariants = {
   },
 };
 
+// Above-the-fold (eager) content must not start invisible: the prerendered HTML
+// should show it immediately, and opacity: 0 would delay LCP until JS loads.
+// So the hero only slides; it never fades.
+const eagerSectionVariants = {
+  hidden: {},
+  visible: { transition: { staggerChildren: stagger } },
+};
+
+export const heroItemVariants = {
+  hidden: { y: 18 },
+  visible: { y: 0, transition: { duration: duration.slow, ease: smoothEase } },
+};
+
 const reducedSectionVariants = {
   hidden: { opacity: 0 },
   visible: {
@@ -56,8 +69,8 @@ function Reveal({
   return (
     <Component
       id={id}
-      variants={reduceMotion ? reducedSectionVariants : sectionVariants}
-      initial="hidden"
+      variants={eager ? eagerSectionVariants : reduceMotion ? reducedSectionVariants : sectionVariants}
+      initial={eager && reduceMotion ? false : "hidden"}
       animate={eager ? "visible" : undefined}
       whileInView={eager ? undefined : "visible"}
       viewport={eager ? undefined : { once: true, amount }}

@@ -8,7 +8,7 @@ import "./index.css";
 const loadMotionFeatures = () =>
   import("./utils/motionFeatures").then((mod) => mod.default);
 
-ReactDOM.createRoot(document.getElementById("app")).render(
+const tree = (
   <React.StrictMode>
     {/* strict: throws if any file imports the full `motion` component by mistake */}
     <LazyMotion features={loadMotionFeatures} strict>
@@ -16,3 +16,12 @@ ReactDOM.createRoot(document.getElementById("app")).render(
     </LazyMotion>
   </React.StrictMode>
 );
+
+const container = document.getElementById("app");
+// Production builds ship prerendered HTML (scripts/prerender.mjs): hydrate it.
+// The dev server serves an empty #app: render from scratch.
+if (container.hasChildNodes()) {
+  ReactDOM.hydrateRoot(container, tree);
+} else {
+  ReactDOM.createRoot(container).render(tree);
+}

@@ -1,25 +1,13 @@
-import { useEffect, useLayoutEffect, useState } from "react";
-import { flushSync } from "react-dom";
+import { useEffect, useLayoutEffect, useSyncExternalStore } from "react";
 import Navbar from "./components/Navbar";
 import ScrollTopButton from "./components/ScrollTopButton";
 import AmbientMotion from "./components/AmbientMotion";
 import PortfolioPage from "./pages/PortfolioPage";
 import { scrollToSectionById } from "./utils/anchorScroll";
+import { getServerThemeSnapshot, getThemeSnapshot, setTheme, subscribeTheme } from "./utils/theme";
 
 function App() {
-  // index.html sets the initial class before paint; read it back so state matches.
-  const [darkMode, setDarkMode] = useState(() =>
-    document.documentElement.classList.contains("dark"),
-  );
-
-  useEffect(() => {
-    document.documentElement.classList.toggle("dark", darkMode);
-    try {
-      localStorage.setItem("theme", darkMode ? "dark" : "light");
-    } catch {
-      // Storage can be blocked (private mode); the theme still works for this visit.
-    }
-  }, [darkMode]);
+  const darkMode = useSyncExternalStore(subscribeTheme, getThemeSnapshot, getServerThemeSnapshot);
 
   // Theme switch with a circular reveal from the toggle button (View Transitions API).
   // Falls back to an instant switch without support or with reduced motion.
@@ -27,16 +15,13 @@ function App() {
     const next = !darkMode;
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (!document.startViewTransition || reduce) {
-      setDarkMode(next);
+      setTheme(next);
       return;
     }
     const x = event?.clientX ?? window.innerWidth - 40;
     const y = event?.clientY ?? 40;
     const radius = Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y));
-    const transition = document.startViewTransition(() => {
-      document.documentElement.classList.toggle("dark", next);
-      flushSync(() => setDarkMode(next));
-    });
+    const transition = document.startViewTransition(() => setTheme(next));
     transition.ready
       .then(() => {
         document.documentElement.animate(

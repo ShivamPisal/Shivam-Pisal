@@ -17,7 +17,7 @@ import {
   heroImage,
   resumeFile,
 } from "../data/sectionMeta";
-import Reveal, { itemVariants } from "../components/Reveal";
+import Reveal, { heroItemVariants } from "../components/Reveal";
 
 function HeroSection() {
   const reduceMotion = useReducedMotion();
@@ -57,7 +57,7 @@ function HeroSection() {
           className="relative z-10 order-2 text-center lg:order-1 lg:-translate-y-4 lg:text-left xl:-translate-y-5"
         >
           <motion.h1
-            variants={itemVariants}
+            variants={heroItemVariants}
             className="font-heading text-hero font-extrabold leading-[0.94] text-balance sm:text-hero-md lg:text-hero-lg"
           >
             <span className="text-ink dark:text-white">Shivam</span>{" "}
@@ -65,7 +65,7 @@ function HeroSection() {
           </motion.h1>
 
           <motion.p
-            variants={itemVariants}
+            variants={heroItemVariants}
             className="mt-3 inline-flex items-center justify-center gap-2 rounded-full border border-accent/22 bg-white/68 px-4 py-2 text-base font-semibold text-ink shadow-raised dark:bg-white/[0.05] dark:text-paper sm:text-lg lg:justify-start"
           >
             <ShieldCheck size={22} className="text-accent" />
@@ -73,7 +73,7 @@ function HeroSection() {
           </motion.p>
 
           <motion.div
-            variants={itemVariants}
+            variants={heroItemVariants}
             className="mt-3 flex justify-center lg:justify-start"
           >
             <p className="max-w-xl text-pretty font-heading text-2xl font-semibold leading-tight text-ink dark:text-paper sm:text-[1.65rem]">
@@ -83,7 +83,7 @@ function HeroSection() {
           </motion.div>
 
           <motion.p
-            variants={itemVariants}
+            variants={heroItemVariants}
             className="mx-auto mt-3 max-w-2xl text-center text-base leading-7 text-ink/78 dark:text-paper/72 lg:mx-0 lg:text-left xl:text-[1.05rem] xl:leading-7"
           >
             Software Engineer with 1+ year of experience building full-stack,
@@ -94,14 +94,14 @@ function HeroSection() {
           </motion.p>
 
           <motion.div
-            variants={itemVariants}
+            variants={heroItemVariants}
             className="mt-3.5 flex justify-center lg:justify-start"
           >
             <div className="hero-divider" />
           </motion.div>
 
           <motion.div
-            variants={itemVariants}
+            variants={heroItemVariants}
             className="mt-3 flex flex-wrap justify-center gap-2 lg:justify-start"
           >
             {heroTechItems.map((item) => {
@@ -128,7 +128,7 @@ function HeroSection() {
           </motion.div>
 
           <motion.div
-            variants={itemVariants}
+            variants={heroItemVariants}
             className="mt-3.5 flex flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:justify-center lg:justify-start"
           >
             <a
@@ -149,7 +149,7 @@ function HeroSection() {
           </motion.div>
 
           <motion.div
-            variants={itemVariants}
+            variants={heroItemVariants}
             className="mt-4 grid gap-2 border-t border-accent/12 pt-3 sm:grid-cols-3"
           >
             {[
@@ -172,7 +172,7 @@ function HeroSection() {
           </motion.div>
 
           <motion.div
-            variants={itemVariants}
+            variants={heroItemVariants}
             className="premium-card mt-3 hidden overflow-hidden rounded-lg border border-accent/18 bg-white/52 p-2 shadow-raised backdrop-blur-sm dark:bg-white/[0.035] lg:block"
           >
             <div className="flex items-center">
@@ -219,7 +219,7 @@ function HeroSection() {
           </motion.div>
 
           <motion.div
-            variants={itemVariants}
+            variants={heroItemVariants}
             className="premium-card glass-panel mt-8 w-full rounded-lg p-4 text-left sm:p-5 lg:hidden"
           >
             <div className="flex flex-wrap items-center justify-between gap-3">
@@ -263,7 +263,7 @@ function HeroSection() {
           className="relative z-10 order-1 lg:order-2"
         >
           <motion.div
-            variants={itemVariants}
+            variants={heroItemVariants}
             className="relative mx-auto flex w-full max-w-[32rem] flex-col items-center justify-center py-2 text-center lg:max-w-[30rem] xl:max-w-[32rem]"
           >
             <div className="pointer-events-none absolute inset-x-0 top-2 z-0 hidden h-[19rem] sm:top-4 sm:h-[24rem]">
@@ -307,21 +307,19 @@ function HeroSection() {
             </div>
             <motion.div
               className="hero-photo-frame relative z-10 mx-auto flex aspect-square w-full max-w-[20rem] items-end justify-center sm:max-w-[23rem] md:max-w-[26rem] lg:max-w-[27rem] xl:max-w-[29rem]"
-              initial={{ opacity: 0, scale: 0.94, y: -12 }}
+              initial={reduceMotion ? false : { scale: 0.96, y: -12 }}
               animate={
                 reduceMotion
-                  ? { opacity: 1, scale: 1, y: -10 }
+                  ? { scale: 1, y: -10 }
                   : {
-                      opacity: 1,
                       scale: 1,
                       y: [-10, -16, -10],
                     }
               }
               transition={
                 reduceMotion
-                  ? { duration: 0.45, delay: 0.1 }
+                  ? { duration: 0 }
                   : {
-                      opacity: { duration: 0.45, delay: 0.1 },
                       scale: { duration: 0.45, delay: 0.1 },
                       y: { duration: 4.8, repeat: Infinity, ease: "easeInOut" },
                     }

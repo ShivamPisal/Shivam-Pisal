@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex" />
+    <title>Page not found | Shivam Pisal</title>
+    <link rel="icon" type="image/png" sizes="192x192" href="/sp-logo-192.png" />
+    <style>
+      :root {
+        --accent: #7c6ee6;
+        --ink: #111827;
+        --paper: #f4f7fb;
+        --bg: #f6f8fc;
+        --muted: rgb(17 24 39 / 0.65);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #080b12;
+          --ink: #f4f7fb;
+          --muted: rgb(244 247 251 / 0.65);
+        }
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        padding: 24px 16px;
+        font-family: "Outfit", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+        color: var(--ink);
+        background:
+          radial-gradient(circle at 15% 10%, rgb(124 110 230 / 0.18), transparent 28rem),
+          var(--bg);
+        text-align: center;
+      }
+      main { max-width: 32rem; }
+      img { width: 64px; height: 64px; }
+      .code {
+        margin: 24px 0 4px;
+        font-size: 0.75rem;
+        font-weight: 600;
+        letter-spacing: 0.24em;
+        text-transform: uppercase;
+        color: var(--accent);
+      }
+      h1 { margin: 0; font-size: clamp(2rem, 7vw, 3rem); line-height: 1.1; }
+      p { margin: 16px 0 0; line-height: 1.7; color: var(--muted); }
+      a.button {
+        display: inline-block;
+        margin-top: 28px;
+        padding: 12px 24px;
+        border-radius: 999px;
+        background: var(--accent);
+        color: #fff;
+        font-weight: 600;
+        text-decoration: none;
+        letter-spacing: 0.04em;
+      }
+      a.button:hover { filter: brightness(1.08); }
+      a.button:focus-visible { outline: 3px solid rgb(124 110 230 / 0.5); outline-offset: 3px; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <img src="/sp-logo-192.png" alt="SP logo" />
+      <p class="code">Error 404</p>
+      <h1>This page doesn't exist</h1>
+      <p>The link may be broken or the page may have moved. Everything about my work is on the home page.</p>
+      <a class="button" href="/">Back to the portfolio</a>
+    </main>
+  </body>
+</html>
