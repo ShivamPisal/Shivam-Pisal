@@ -856,3 +856,10 @@ img {
     background-image: linear-gradient(180deg, rgb(22 31 48 / 0.88), rgb(12 18 30 / 0.84));
   }
 }
+
+/* Theme toggle circular reveal: let the JS clip-path animation drive the transition. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
