@@ -1,5 +1,4 @@
 import { useEffect, useLayoutEffect, useState } from "react";
-import { motion, useReducedMotion } from "framer-motion";
 import Navbar from "./components/Navbar";
 import ScrollTopButton from "./components/ScrollTopButton";
 import AmbientMotion from "./components/AmbientMotion";
@@ -7,14 +6,18 @@ import PortfolioPage from "./pages/PortfolioPage";
 import { scrollToSectionById } from "./utils/anchorScroll";
 
 function App() {
-  const reduceMotion = useReducedMotion();
-  const [darkMode, setDarkMode] = useState(() => {
-    return localStorage.getItem("theme") !== "light";
-  });
+  // index.html sets the initial class before paint; read it back so state matches.
+  const [darkMode, setDarkMode] = useState(() =>
+    document.documentElement.classList.contains("dark"),
+  );
 
   useEffect(() => {
     document.documentElement.classList.toggle("dark", darkMode);
-    localStorage.setItem("theme", darkMode ? "dark" : "light");
+    try {
+      localStorage.setItem("theme", darkMode ? "dark" : "light");
+    } catch {
+      // Storage can be blocked (private mode); the theme still works for this visit.
+    }
   }, [darkMode]);
 
   useLayoutEffect(() => {
@@ -39,22 +42,26 @@ function App() {
     }
 
     const hashId = window.location.hash.slice(1);
-    const syncHashScroll = () => {
-      if (hashId === "hero") {
-        forceTop();
+    // Sections below the hero load lazily, so wait for the target to exist,
+    // then scroll once more after images and fonts have settled the layout.
+    let rafId = 0;
+    let settleId = 0;
+    const startedAt = performance.now();
+    const waitForTarget = () => {
+      if (document.getElementById(hashId)) {
+        scrollToSectionById(hashId, "auto");
+        settleId = window.setTimeout(() => scrollToSectionById(hashId, "auto"), 250);
         return;
       }
-      scrollToSectionById(hashId, "auto");
+      if (performance.now() - startedAt < 4000) {
+        rafId = window.requestAnimationFrame(waitForTarget);
+      }
     };
-
-    const rafId = window.requestAnimationFrame(() => {
-      window.requestAnimationFrame(syncHashScroll);
-    });
-    const timeoutId = window.setTimeout(syncHashScroll, 160);
+    rafId = window.requestAnimationFrame(waitForTarget);
 
     return () => {
       window.cancelAnimationFrame(rafId);
-      window.clearTimeout(timeoutId);
+      window.clearTimeout(settleId);
       window.history.scrollRestoration = "auto";
     };
   }, []);
@@ -71,12 +78,9 @@ function App() {
   }, []);
 
   return (
-    <motion.div
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      transition={{ duration: reduceMotion ? 0.2 : 0.45 }}
-      className="relative min-h-screen overflow-x-clip bg-transparent text-vintage-dark transition-colors dark:text-vintage-base"
-    >
+    // No page-wide fade-in: it hid the hero (the LCP element) until JS loaded.
+    // The hero has its own entrance animation.
+    <div className="relative min-h-screen overflow-x-clip bg-transparent text-vintage-dark transition-colors dark:text-vintage-base">
       <div className="pointer-events-none fixed inset-0 z-10 opacity-[0.025] dark:opacity-[0.045] soft-grid" />
       <AmbientMotion />
       
@@ -86,7 +90,7 @@ function App() {
       />
       <PortfolioPage />
       <ScrollTopButton />
-    </motion.div>
+    </div>
   );
 }
 

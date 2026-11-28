@@ -19,18 +19,20 @@ import {
   BrainCircuit
 } from "lucide-react";
 import { FaUniversity } from "react-icons/fa";
-import smartServeDemo from "../assets/projects/smart-serve-dashboard-16x9.png";
-import portfolioProjectDisplay from "../assets/projects/portfolio-homepage-demo-16x9.png";
-import industrialInspectionDemo from "../assets/projects/industrial-inspection-platform-demo.png";
-import documentQaAssistantDemo from "../assets/projects/document-qa-assistant-demo.png";
-import personalHealthRecordsDemo from "../assets/projects/personal-health-records-demo.png";
-import cloudFeedbackDashboardDemo from "../assets/projects/cloud-feedback-dashboard-demo.png";
-import cloudtrimLogo from "../assets/logos/cloudtrim-technologies-logo.png";
-import sitLogo from "../assets/logos/sit-logo.png";
-import mindscriptLogo from "../assets/logos/mindscript-logo.png";
-import awsLogo from "../assets/logos/aws-logo.png";
-import scalerLogo from "../assets/logos/scaler-logo.png";
-import udemyLogo from "../assets/logos/udemy-logo.png";
+import { responsiveImage } from "../utils/responsiveImage";
+import cloudtrimLogo from "../assets/optimized/logo-cloudtrim-160.webp";
+import sitLogo from "../assets/optimized/logo-sit-160.webp";
+import mindscriptLogo from "../assets/optimized/logo-mindscript-160.webp";
+import awsLogo from "../assets/optimized/logo-aws-160.webp";
+import scalerLogo from "../assets/optimized/logo-scaler-160.webp";
+import udemyLogo from "../assets/optimized/logo-udemy-91.webp";
+
+const smartServeDemo = responsiveImage("smart-serve");
+const portfolioProjectDisplay = responsiveImage("portfolio-homepage");
+const industrialInspectionDemo = responsiveImage("industrial-inspection");
+const documentQaAssistantDemo = responsiveImage("document-qa");
+const personalHealthRecordsDemo = responsiveImage("health-records");
+const cloudFeedbackDashboardDemo = responsiveImage("cloud-feedback");
 
 export const navLinks = [
   { id: "hero", label: "Home" },

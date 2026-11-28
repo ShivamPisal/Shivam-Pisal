@@ -33,11 +33,16 @@ This portfolio is built as a premium single-page developer portfolio with smooth
 
 ```text
 src/
-  assets/          Project images, profile photo, resume, and static assets
+  assets/          Original images (sources) and optimized/ WebP output
   components/      Reusable UI components
-  data/            Portfolio content and project data
-  pages/           Main portfolio page
+  data/            Portfolio content (portfolioData.js) and display metadata (sectionMeta.js)
+  pages/           Page shell that composes the sections
+  sections/        One component per page section (Hero, Projects, Contact, ...)
   utils/           Helper utilities
+scripts/
+  optimize-images.mjs   Generates responsive WebP images
+public/
+  resume.pdf       Resume served at /resume.pdf
 ```
 
 ## Getting Started
@@ -90,6 +95,26 @@ src/data/portfolioData.js
 ```
 
 Update this file to modify navigation links, experience, education, certifications, skills, and project details.
+
+### Images
+
+Add or replace the original PNG in `src/assets/`, register it in `scripts/optimize-images.mjs`, then run:
+
+```bash
+npm run images
+```
+
+This writes resized WebP files to `src/assets/optimized/`. Reference them with `responsiveImage("<name>")` from `src/utils/responsiveImage.js`.
+
+### Resume
+
+Replace `public/resume.pdf`. It is served at a fixed URL (`/resume.pdf`), so links shared elsewhere keep working.
+
+### Code quality
+
+```bash
+npm run lint
+```
 
 ## Author
 
