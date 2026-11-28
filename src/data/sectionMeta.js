@@ -80,8 +80,8 @@ export const subskillMeta = {
   },
   "Spring Boot": {
     icon: SiSpringboot,
-    iconClassName: "text-[#6db33f]",
-    badgeClassName: "bg-[#edf8e6] border-[#b8df9b] dark:bg-[#6db33f]/15",
+    iconClassName: "text-brand-spring",
+    badgeClassName: "bg-brand-spring-tint border-brand-spring-line dark:bg-brand-spring/15",
   },
   "REST APIs": {
     icon: Route,
@@ -95,12 +95,12 @@ export const subskillMeta = {
   },
   "Hibernate / JPA": {
     icon: SiHibernate,
-    iconClassName: "text-[#59666c]",
+    iconClassName: "text-brand-hibernate",
     badgeClassName: "bg-slate-100 border-slate-300 dark:bg-slate-500/10",
   },
   MySQL: {
     icon: SiMysql,
-    iconClassName: "text-[#00758f]",
+    iconClassName: "text-brand-mysql",
     badgeClassName: "bg-cyan-50 border-cyan-200 dark:bg-cyan-500/10",
   },
   "SQL Server": {
@@ -125,12 +125,12 @@ export const subskillMeta = {
   },
   React: {
     icon: SiReact,
-    iconClassName: "text-[#61dafb]",
+    iconClassName: "text-brand-react",
     badgeClassName: "bg-cyan-50 border-cyan-200 dark:bg-cyan-400/10",
   },
   "Tailwind CSS": {
     icon: SiTailwindcss,
-    iconClassName: "text-[#38bdf8]",
+    iconClassName: "text-brand-tailwind",
     badgeClassName: "bg-sky-50 border-sky-200 dark:bg-sky-400/10",
   },
   JavaScript: {
@@ -165,7 +165,7 @@ export const subskillMeta = {
   },
   Docker: {
     icon: SiDocker,
-    iconClassName: "text-[#2496ed]",
+    iconClassName: "text-brand-docker",
     badgeClassName: "bg-sky-50 border-sky-200 dark:bg-sky-500/10",
   },
   Git: {
@@ -180,7 +180,7 @@ export const subskillMeta = {
   },
   Jira: {
     icon: SiJira,
-    iconClassName: "text-[#2684ff]",
+    iconClassName: "text-brand-jira",
     badgeClassName: "bg-blue-50 border-blue-200 dark:bg-blue-500/10",
   },
   Branching: {
@@ -250,7 +250,7 @@ export const subskillMeta = {
   },
   JPA: {
     icon: SiHibernate,
-    iconClassName: "text-[#59666c]",
+    iconClassName: "text-brand-hibernate",
     badgeClassName: "bg-slate-100 border-slate-300 dark:bg-slate-500/10",
   },
   PLC: {
@@ -295,7 +295,7 @@ export const subskillMeta = {
   },
   Copilot: {
     icon: SiGithubcopilot,
-    iconClassName: "text-[#0ea5e9]",
+    iconClassName: "text-brand-copilot",
     badgeClassName: "bg-sky-50 border-sky-200 dark:bg-sky-500/10",
   },
   Claude: {
@@ -338,7 +338,7 @@ export const skillAccentMeta = {
   },
   "Frontend UI": {
     badgeClassName: "bg-cyan-50 border-cyan-200 dark:bg-cyan-500/10",
-    iconClassName: "text-[#38bdf8]",
+    iconClassName: "text-brand-tailwind",
   },
   "Interface Craft": {
     badgeClassName: "bg-rose-50 border-rose-200 dark:bg-rose-500/10",
@@ -370,7 +370,7 @@ export const skillAccentMeta = {
   },
 };
 export const projectFilterMeta = {
-  All: { icon: Layers2, iconClassName: "text-metallic-gold" },
+  All: { icon: Layers2, iconClassName: "text-accent" },
   Web: { icon: MonitorSmartphone, iconClassName: "text-sky-600" },
   "Full Stack": { icon: Layers3, iconClassName: "text-emerald-600" },
   Backend: { icon: ServerCog, iconClassName: "text-emerald-600" },
@@ -382,12 +382,12 @@ export const projectTypeMeta = {
   Company: {
     icon: BriefcaseBusiness,
     label: "Company Project",
-    detailClassName: "border-emerald-300/50 bg-emerald-50 text-emerald-800 shadow-[0_8px_20px_rgba(5,150,105,0.12)] dark:border-emerald-300/30 dark:bg-emerald-400/12 dark:text-emerald-200",
+    detailClassName: "border-emerald-300/50 bg-emerald-50 text-emerald-800 shadow-raised-sm shadow-emerald-600/12 dark:border-emerald-300/30 dark:bg-emerald-400/12 dark:text-emerald-200",
   },
   Personal: {
     icon: Component,
     label: "Personal Project",
-    detailClassName: "border-sky-300/45 bg-sky-50 text-sky-800 shadow-[0_8px_20px_rgba(2,132,199,0.1)] dark:border-sky-300/25 dark:bg-sky-400/10 dark:text-sky-200",
+    detailClassName: "border-sky-300/45 bg-sky-50 text-sky-800 shadow-raised-sm shadow-sky-600/10 dark:border-sky-300/25 dark:bg-sky-400/10 dark:text-sky-200",
   },
 };
 export const projectTechMeta = {
@@ -414,7 +414,7 @@ export const projectTechMeta = {
   },
   JPA: {
     icon: SiHibernate,
-    iconClassName: "text-[#59666c]",
+    iconClassName: "text-brand-hibernate",
     badgeClassName: "bg-slate-100 border-slate-300 dark:bg-slate-500/10",
   },
   "REST API": {
@@ -424,7 +424,7 @@ export const projectTechMeta = {
   },
   PostgreSQL: {
     icon: SiPostgresql,
-    iconClassName: "text-[#336791]",
+    iconClassName: "text-brand-postgres",
     badgeClassName: "bg-sky-50 border-sky-200 dark:bg-sky-500/10",
   },
   pgvector: {
@@ -448,7 +448,7 @@ export const contactItems = [
     href: "mailto:shivampisal.866@gmail.com",
     label: "shivampisal.866@gmail.com",
     icon: SiGmail,
-    iconClassName: "text-[#ea4335]",
+    iconClassName: "text-brand-gmail",
     badgeClassName: "bg-red-50 border-red-200 dark:bg-red-500/10",
   },
   {
@@ -462,7 +462,7 @@ export const contactItems = [
     href: "https://www.linkedin.com/in/shivam-pisal",
     label: "LinkedIn",
     icon: FaLinkedin,
-    iconClassName: "text-[#0a66c2]",
+    iconClassName: "text-brand-linkedin",
     badgeClassName: "bg-blue-50 border-blue-200 dark:bg-blue-500/10",
   },
 ];

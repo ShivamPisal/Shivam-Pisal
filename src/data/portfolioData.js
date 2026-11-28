@@ -115,7 +115,7 @@ export const experienceTimeline = [
     iconBadgeClassName: "bg-violet-50 border-violet-200 dark:bg-violet-500/12",
     logoImage: awsLogo,
     logoAlt: "AWS logo",
-    logoClassName: "text-[#ff9900]",
+    logoClassName: "text-brand-aws",
     logoBadgeClassName: "bg-orange-50 border-orange-200 dark:bg-orange-500/12",
   },
   {
@@ -129,7 +129,7 @@ export const experienceTimeline = [
     iconBadgeClassName: "bg-amber-50 border-amber-200 dark:bg-amber-500/12",
     logoImage: scalerLogo,
     logoAlt: "Scaler logo",
-    logoClassName: "text-[#0052cc]",
+    logoClassName: "text-brand-scaler",
     logoBadgeClassName: "bg-blue-50 border-blue-200 dark:bg-blue-500/12",
   },
   {
@@ -157,7 +157,7 @@ export const experienceTimeline = [
     iconBadgeClassName: "bg-cyan-50 border-cyan-200 dark:bg-cyan-500/12",
     logoImage: udemyLogo,
     logoAlt: "Udemy logo",
-    logoClassName: "text-[#a435f0]",
+    logoClassName: "text-brand-udemy",
     logoBadgeClassName: "bg-purple-50 border-purple-200 dark:bg-purple-500/12",
   },
 ];

@@ -11,7 +11,7 @@ function ScrollProgress() {
 
   return (
     <motion.div
-      className="fixed left-0 top-0 z-[90] h-1 w-full origin-left bg-gradient-to-r from-slate-500 via-metallic-gold to-indigo-200 shadow-[0_0_18px_rgba(124,110,230,0.32)]"
+      className="fixed left-0 top-0 z-[90] h-1 w-full origin-left bg-gradient-to-r from-slate-500 via-accent to-indigo-200 shadow-glow"
       style={{ scaleX }}
       aria-hidden="true"
     />

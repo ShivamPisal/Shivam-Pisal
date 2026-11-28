@@ -26,9 +26,9 @@ function JourneySection() {
 
       <motion.div
         variants={itemVariants}
-        className="premium-card mx-auto mb-8 max-w-3xl rounded-lg border border-metallic-gold/18 bg-white/55 p-5 text-center shadow-[0_12px_28px_rgba(30,20,12,0.08)] dark:bg-white/[0.03]"
+        className="premium-card mx-auto mb-8 max-w-3xl rounded-lg border border-accent/18 bg-white/55 p-5 text-center shadow-raised dark:bg-white/[0.03]"
       >
-        <p className="text-sm leading-7 text-vintage-dark/82 dark:text-vintage-base/74 md:text-base md:leading-8">
+        <p className="text-sm leading-7 text-ink/82 dark:text-paper/74 md:text-base md:leading-8">
           I’m an AI-assisted software engineer focused on practical web,
           cloud, and industrial software. My work spans Java, Spring Boot,
           React, SQL workflows, AWS services, and factory-focused applications.
@@ -48,16 +48,16 @@ function JourneySection() {
             <button
               key={tab.id}
               onClick={() => setJourneyTab(tab.id)}
-              className={`interactive-ring relative min-w-[9rem] rounded-md border px-5 py-3 text-sm font-semibold uppercase tracking-[0.18em] transition ${
+              className={`interactive-ring relative min-w-[9rem] rounded-md border px-5 py-3 text-sm font-semibold uppercase tracking-caps transition ${
                 journeyTab === tab.id
-                  ? "border-metallic-gold bg-vintage-dark text-vintage-base dark:bg-vintage-base dark:text-vintage-dark"
-                  : "border-metallic-gold/20 bg-white/45 text-vintage-dark hover:border-metallic-gold/45 dark:bg-white/[0.03] dark:text-vintage-base"
+                  ? "border-accent bg-ink text-paper dark:bg-paper dark:text-ink"
+                  : "border-accent/20 bg-white/45 text-ink hover:border-accent/45 dark:bg-white/[0.03] dark:text-paper"
               }`}
             >
               {journeyTab === tab.id && (
                 <motion.span
                   layoutId="journey-tab"
-                  className="absolute inset-0 -z-10 rounded-md bg-vintage-dark dark:bg-vintage-base"
+                  className="absolute inset-0 -z-10 rounded-md bg-ink dark:bg-paper"
                   transition={{ type: "spring", stiffness: 380, damping: 34 }}
                 />
               )}

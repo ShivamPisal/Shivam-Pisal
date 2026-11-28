@@ -31,10 +31,10 @@ function SkillsSection() {
           <button
             key={cat.category}
             onClick={() => setActiveTab(idx)}
-            className={`interactive-ring relative overflow-hidden rounded-md border px-5 py-3 text-sm font-semibold uppercase tracking-[0.18em] transition focus-ring md:text-base ${
+            className={`interactive-ring relative overflow-hidden rounded-md border px-5 py-3 text-sm font-semibold uppercase tracking-caps transition focus-ring md:text-base ${
               activeTab === idx
-                ? "border-metallic-gold bg-vintage-dark text-vintage-base dark:bg-vintage-base dark:text-vintage-dark"
-                : "border-metallic-gold/20 bg-white/35 text-vintage-dark hover:border-metallic-gold/45 dark:bg-white/[0.03] dark:text-vintage-base"
+                ? "border-accent bg-ink text-paper dark:bg-paper dark:text-ink"
+                : "border-accent/20 bg-white/35 text-ink hover:border-accent/45 dark:bg-white/[0.03] dark:text-paper"
             }`}
           >
             {cat.category}
@@ -68,7 +68,7 @@ function SkillsSection() {
               >
                 {AccentIcon && (
                   <motion.div
-                    className="pointer-events-none absolute -right-3 -top-4 text-metallic-gold/10 transition group-hover:text-metallic-gold/16 dark:text-metallic-champagne/8"
+                    className="pointer-events-none absolute -right-3 -top-4 text-accent/10 transition group-hover:text-accent/16 dark:text-accent-soft/8"
                     animate={
                       reduceMotion
                         ? undefined
@@ -84,22 +84,22 @@ function SkillsSection() {
                 )}
                 <div className="flex items-start gap-4">
                   <div
-                    className={`flex h-14 w-14 items-center justify-center rounded-lg border transition duration-300 group-hover:shadow-[0_0_20px_rgba(124,110,230,0.18)] ${
+                    className={`flex h-14 w-14 items-center justify-center rounded-lg border transition duration-300 group-hover:shadow-glow-soft ${
                       accentMeta?.badgeClassName ??
-                      "border-metallic-gold/22 bg-metallic-gold/10"
+                      "border-accent/22 bg-accent/10"
                     }`}
                   >
                     <PrimaryIcon
                       size={26}
                       strokeWidth={1.8}
-                      className={accentMeta?.iconClassName ?? "text-metallic-gold"}
+                      className={accentMeta?.iconClassName ?? "text-accent"}
                     />
                   </div>
                   <div className="flex-1">
-                    <p className="font-heading text-xl font-semibold text-vintage-dark dark:text-vintage-base md:text-2xl">
+                    <p className="font-heading text-xl font-semibold text-ink dark:text-paper md:text-2xl">
                       {skill.name}
                     </p>
-                    <div className="mt-4 flex flex-wrap gap-2 border-t border-metallic-gold/12 pt-4">
+                    <div className="mt-4 flex flex-wrap gap-2 border-t border-accent/12 pt-4">
                       {skill.subskills.map((subskill) => {
                         const meta = subskillMeta[subskill];
                         const SubskillIcon = meta?.icon ?? BadgeCheck;
@@ -107,14 +107,14 @@ function SkillsSection() {
                         return (
                           <span
                             key={subskill}
-                            className="inline-flex items-center gap-2 rounded-md border border-metallic-gold/16 bg-white/68 px-3 py-2 text-xs font-semibold tracking-[0.08em] text-vintage-dark transition hover:-translate-y-0.5 hover:border-metallic-gold/35 dark:bg-white/[0.04] dark:text-vintage-base"
+                            className="inline-flex items-center gap-2 rounded-md border border-accent/16 bg-white/68 px-3 py-2 text-xs font-semibold tracking-tag text-ink transition hover:-translate-y-0.5 hover:border-accent/35 dark:bg-white/[0.04] dark:text-paper"
                           >
                             <span
-                              className={`inline-flex h-6 w-6 items-center justify-center rounded-md border ${meta?.badgeClassName ?? "bg-metallic-gold/10 border-metallic-gold/20"}`}
+                              className={`inline-flex h-6 w-6 items-center justify-center rounded-md border ${meta?.badgeClassName ?? "bg-accent/10 border-accent/20"}`}
                             >
                               <SubskillIcon
                                 size={13}
-                                className={meta?.iconClassName ?? "text-metallic-gold"}
+                                className={meta?.iconClassName ?? "text-accent"}
                               />
                             </span>
                             {subskill}

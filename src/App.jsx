@@ -80,7 +80,7 @@ function App() {
   return (
     // No page-wide fade-in: it hid the hero (the LCP element) until JS loaded.
     // The hero has its own entrance animation.
-    <div className="relative min-h-screen overflow-x-clip bg-transparent text-vintage-dark transition-colors dark:text-vintage-base">
+    <div className="relative min-h-screen overflow-x-clip bg-transparent text-ink transition-colors dark:text-paper">
       <div className="pointer-events-none fixed inset-0 z-10 opacity-[0.025] dark:opacity-[0.045] soft-grid" />
       <AmbientMotion />
       
