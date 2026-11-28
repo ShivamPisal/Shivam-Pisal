@@ -85,7 +85,7 @@ npm run preview
 
 ## Continuous integration
 
-`.github/workflows/ci.yml` runs on every pull request: lint, build, then Lighthouse CI (`lighthouserc.json`). It fails if performance drops below 85 or accessibility, best practices or SEO drop below 95. Dependabot (`.github/dependabot.yml`) opens weekly dependency update PRs.
+`.github/workflows/ci.yml` runs on every pull request: lint, build, then Lighthouse CI (`lighthouserc.json`). It fails if performance drops below 85 or accessibility, best practices or SEO drop below 95.
 
 ## Deployment
 
