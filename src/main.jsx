@@ -1,6 +1,6 @@
 import React from "react";
 import ReactDOM from "react-dom/client";
-import { LazyMotion } from "framer-motion";
+import { LazyMotion, MotionConfig } from "framer-motion";
 import App from "./App";
 import "@fontsource-variable/outfit";
 import "./index.css";
@@ -12,7 +12,11 @@ const tree = (
   <React.StrictMode>
     {/* strict: throws if any file imports the full `motion` component by mistake */}
     <LazyMotion features={loadMotionFeatures} strict>
-      <App />
+      {/* "user": transform animations become instant for reduced-motion users.
+          Server and client render the same markup, so hydration matches. */}
+      <MotionConfig reducedMotion="user">
+        <App />
+      </MotionConfig>
     </LazyMotion>
   </React.StrictMode>
 );

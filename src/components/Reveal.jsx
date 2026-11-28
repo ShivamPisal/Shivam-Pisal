@@ -70,7 +70,7 @@ function Reveal({
     <Component
       id={id}
       variants={eager ? eagerSectionVariants : reduceMotion ? reducedSectionVariants : sectionVariants}
-      initial={eager && reduceMotion ? false : "hidden"}
+      initial="hidden"
       animate={eager ? "visible" : undefined}
       whileInView={eager ? undefined : "visible"}
       viewport={eager ? undefined : { once: true, amount }}

@@ -307,7 +307,7 @@ function HeroSection() {
             </div>
             <motion.div
               className="hero-photo-frame relative z-10 mx-auto flex aspect-square w-full max-w-[20rem] items-end justify-center sm:max-w-[23rem] md:max-w-[26rem] lg:max-w-[27rem] xl:max-w-[29rem]"
-              initial={reduceMotion ? false : { scale: 0.96, y: -12 }}
+              initial={{ scale: 0.96, y: -12 }}
               animate={
                 reduceMotion
                   ? { scale: 1, y: -10 }
