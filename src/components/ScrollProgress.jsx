@@ -1,4 +1,4 @@
-import { motion, useReducedMotion, useScroll, useSpring } from "framer-motion";
+import { m as motion, useReducedMotion, useScroll, useSpring } from "framer-motion";
 
 function ScrollProgress() {
   const reduceMotion = useReducedMotion();

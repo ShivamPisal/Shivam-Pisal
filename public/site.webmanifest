@@ -8,11 +8,7 @@
   "background_color": "#f6f8fc",
   "theme_color": "#0d1014",
   "icons": [
-    {
-      "src": "/sp-logo-violet.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "any maskable"
-    }
+    { "src": "/sp-logo-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/sp-logo-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
   ]
 }

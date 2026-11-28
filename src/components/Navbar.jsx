@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, m as motion, useReducedMotion } from "framer-motion";
 import { navLinks } from "../data/portfolioData";
 import {
   BriefcaseBusiness,
@@ -51,6 +51,7 @@ function Navbar({ darkMode, onToggleTheme }) {
   useEffect(() => {
     const ids = navLinks.map((link) => link.id);
     let ticking = false;
+    let lastSection = null;
 
     const updateActiveSection = () => {
       const viewportAnchor = window.innerHeight * 0.28;
@@ -85,6 +86,11 @@ function Navbar({ darkMode, onToggleTheme }) {
         }
       });
 
+      // Close the mobile menu once the visitor scrolls into a different section.
+      if (currentSection !== lastSection) {
+        lastSection = currentSection;
+        setMenuOpen(false);
+      }
       setActiveSection(currentSection);
     };
 
@@ -107,10 +113,6 @@ function Navbar({ darkMode, onToggleTheme }) {
     };
   }, []);
 
-  useEffect(() => {
-    setMenuOpen(false);
-  }, [activeSection]);
-
   return (
     <motion.header
       initial={{ y: reduceMotion ? 0 : -28, opacity: 0 }}
@@ -125,7 +127,9 @@ function Navbar({ darkMode, onToggleTheme }) {
           className="navbar-brand group flex items-center gap-3 rounded-[15px] focus-ring"
         >
           <img
-            src="/sp-logo-violet.png"
+            src="/sp-logo-112.webp"
+            width="56"
+            height="56"
             alt="SP Logo"
             className="h-10 w-10 object-contain transition-transform duration-300 group-hover:rotate-3 group-hover:scale-105 sm:w-14"
           />

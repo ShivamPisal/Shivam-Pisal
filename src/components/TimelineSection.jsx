@@ -1,4 +1,4 @@
-import { motion, useReducedMotion } from "framer-motion";
+import { m as motion, useReducedMotion } from "framer-motion";
 
 function TimelineSection({ items, emptyState }) {
   const reduceMotion = useReducedMotion();
@@ -92,6 +92,8 @@ function TimelineSection({ items, emptyState }) {
                           <img
                             src={LogoImage}
                             alt={item.logoAlt ?? `${item.org} logo`}
+                            loading="lazy"
+                            decoding="async"
                             className="h-5 w-14 object-contain"
                           />
                         ) : LogoIcon ? (

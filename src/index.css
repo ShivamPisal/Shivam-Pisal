@@ -12,7 +12,7 @@
   --color-vintage-muted: #6b7280;
   --color-vintage-panel: rgba(255, 255, 255, 0.78);
   --color-vintage-panel-dark: rgba(17, 24, 39, 0.72);
-  --font-heading: Outfit, ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+  --font-heading: "Outfit Variable", Outfit, ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
 }
 
 :root {
@@ -67,7 +67,7 @@ body,
 
 body {
   margin: 0;
-  font-family: Outfit, ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+  font-family: "Outfit Variable", Outfit, ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
   font-weight: 400;
   color: var(--foreground);
   background:
