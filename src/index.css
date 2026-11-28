@@ -7,6 +7,7 @@
   /* Core palette */
   --color-accent: #7c6ee6; /* brand violet: links, CTAs, highlights */
   --color-accent-soft: #c7d2fe; /* accent on dark backgrounds */
+  --color-accent-ink: #5b4dd0; /* accent for text on light surfaces (5.7:1, WCAG AA) */
   --color-ink: #111827; /* primary text (light) / page surface tone */
   --color-ink-soft: #374151; /* secondary text */
   --color-ink-muted: #6b7280; /* captions, meta */
@@ -862,4 +863,11 @@ img {
 ::view-transition-new(root) {
   animation: none;
   mix-blend-mode: normal;
+}
+
+/* Accessibility: brand violet (#7c6ee6) is only 3.8:1 on light surfaces, below
+   WCAG AA (4.5:1) for small text. In light mode, violet *text* uses the deeper
+   accent-ink; backgrounds, borders and dark mode keep the brand violet. */
+html:not(.dark) .text-accent {
+  color: var(--color-accent-ink);
 }

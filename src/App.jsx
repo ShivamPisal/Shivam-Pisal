@@ -96,6 +96,12 @@ function App() {
       <div className="pointer-events-none fixed inset-0 z-10 opacity-[0.025] dark:opacity-[0.045] soft-grid" />
       <AmbientMotion />
       
+      <a
+        href="#main"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-accent focus:px-5 focus:py-3 focus:text-sm focus:font-semibold focus:text-white focus:shadow-glow"
+      >
+        Skip to content
+      </a>
       <Navbar
         darkMode={darkMode}
         onToggleTheme={toggleTheme}

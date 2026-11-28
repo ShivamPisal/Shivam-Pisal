@@ -23,7 +23,7 @@ function ResumeSection() {
       >
         <div className="mb-5 flex flex-wrap items-center justify-between gap-4">
           <div>
-            <p className="text-eyebrow uppercase tracking-eyebrow text-accent">
+            <p className="text-eyebrow uppercase tracking-eyebrow text-accent dark:text-accent-soft">
               Document preview
             </p>
             <h3 className="mt-2 font-heading text-2xl font-semibold text-ink dark:text-paper">

@@ -227,9 +227,9 @@ function HeroSection() {
                 <p className="text-xs uppercase tracking-eyebrow-wide text-ink/68 dark:text-paper/45">
                   Profile Snapshot
                 </p>
-                <h3 className="mt-2 font-heading text-xl font-semibold text-ink dark:text-paper sm:text-2xl">
+                <p className="mt-2 font-heading text-xl font-semibold text-ink dark:text-paper sm:text-2xl">
                   AI-Assisted Software Engineer
-                </h3>
+                </p>
               </div>
               <span className="rounded-md border border-accent/20 bg-accent/12 px-3 py-1 text-xs font-semibold uppercase tracking-caps text-accent">
                 Available
@@ -344,9 +344,9 @@ function HeroSection() {
                   <p className="text-eyebrow uppercase tracking-eyebrow text-ink/68 dark:text-paper/45">
                     Profile Snapshot
                   </p>
-                  <h3 className="mt-1.5 font-heading text-lg font-semibold text-ink dark:text-paper sm:text-xl">
+                  <p className="mt-1.5 font-heading text-lg font-semibold text-ink dark:text-paper sm:text-xl">
                     AI-Assisted Software Engineer
-                  </h3>
+                  </p>
                 </div>
                 <span className="rounded-md border border-accent/20 bg-accent/12 px-3 py-1 text-eyebrow font-semibold uppercase tracking-label text-accent">
                   Available
