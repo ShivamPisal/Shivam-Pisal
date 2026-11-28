@@ -44,9 +44,9 @@ function HeroSection() {
       <div className="glass-panel absolute inset-0 -z-20 rounded-lg" />
       <div className="absolute inset-0 -z-10 overflow-hidden rounded-lg">
         <div className="absolute inset-0 soft-grid opacity-45 dark:opacity-30" />
-        <div className="absolute left-0 top-0 h-full w-24 bg-gradient-to-r from-metallic-gold/14 to-transparent" />
-        <div className="absolute bottom-0 right-0 h-24 w-full bg-gradient-to-t from-metallic-copper/12 to-transparent" />
-        <div className="absolute inset-0 bg-[linear-gradient(135deg,rgba(255,255,255,0.3),transparent_40%,rgba(124,110,230,0.08))] dark:bg-[linear-gradient(135deg,rgba(255,255,255,0.03),transparent_38%,rgba(124,110,230,0.08))]" />
+        <div className="absolute left-0 top-0 h-full w-24 bg-gradient-to-r from-accent/14 to-transparent" />
+        <div className="absolute bottom-0 right-0 h-24 w-full bg-gradient-to-t from-steel/12 to-transparent" />
+        <div className="absolute inset-0 bg-sheen-hero" />
       </div>
 
       <div className="grid items-center gap-7 md:gap-8 lg:grid-cols-[minmax(0,1.08fr)_minmax(20rem,0.92fr)]">
@@ -58,17 +58,17 @@ function HeroSection() {
         >
           <motion.h1
             variants={itemVariants}
-            className="font-heading text-[clamp(3.15rem,7.6vw,6.1rem)] font-extrabold leading-[0.94] text-balance sm:text-[clamp(3.8rem,6.8vw,6.25rem)] lg:text-[clamp(4.15rem,5.25vw,5.8rem)]"
+            className="font-heading text-hero font-extrabold leading-[0.94] text-balance sm:text-hero-md lg:text-hero-lg"
           >
-            <span className="text-vintage-dark dark:text-white">Shivam</span>{" "}
-            <span className="text-metallic-gold">Pisal</span>
+            <span className="text-ink dark:text-white">Shivam</span>{" "}
+            <span className="text-accent">Pisal</span>
           </motion.h1>
 
           <motion.p
             variants={itemVariants}
-            className="mt-3 inline-flex items-center justify-center gap-2 rounded-full border border-metallic-gold/22 bg-white/68 px-4 py-2 text-base font-semibold text-vintage-dark shadow-[0_14px_34px_rgba(17,24,39,0.08)] dark:bg-white/[0.05] dark:text-vintage-base sm:text-lg lg:justify-start"
+            className="mt-3 inline-flex items-center justify-center gap-2 rounded-full border border-accent/22 bg-white/68 px-4 py-2 text-base font-semibold text-ink shadow-raised dark:bg-white/[0.05] dark:text-paper sm:text-lg lg:justify-start"
           >
-            <ShieldCheck size={22} className="text-metallic-gold" />
+            <ShieldCheck size={22} className="text-accent" />
             AI-Assisted Software Engineer
           </motion.p>
 
@@ -76,7 +76,7 @@ function HeroSection() {
             variants={itemVariants}
             className="mt-3 flex justify-center lg:justify-start"
           >
-            <p className="max-w-xl text-pretty font-heading text-2xl font-semibold leading-tight text-vintage-dark dark:text-vintage-base sm:text-[1.65rem]">
+            <p className="max-w-xl text-pretty font-heading text-2xl font-semibold leading-tight text-ink dark:text-paper sm:text-[1.65rem]">
               Building clean, AI-assisted software for web, cloud, and
               industry.
             </p>
@@ -84,7 +84,7 @@ function HeroSection() {
 
           <motion.p
             variants={itemVariants}
-            className="mx-auto mt-3 max-w-2xl text-center text-base leading-7 text-vintage-dark/78 dark:text-vintage-base/72 lg:mx-0 lg:text-left xl:text-[1.05rem] xl:leading-7"
+            className="mx-auto mt-3 max-w-2xl text-center text-base leading-7 text-ink/78 dark:text-paper/72 lg:mx-0 lg:text-left xl:text-[1.05rem] xl:leading-7"
           >
             Software Engineer with 1+ year of experience building full-stack,
             cloud, and industrial software using Java, Spring Boot, React,
@@ -111,14 +111,14 @@ function HeroSection() {
               return (
                 <span
                   key={item}
-                  className="chip-soft-color inline-flex items-center gap-2 rounded-full border border-metallic-gold/18 bg-white/58 px-3 py-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-vintage-dark/78 transition hover:border-metallic-gold/36 hover:bg-white/78 dark:bg-white/[0.04] dark:text-vintage-base/78"
+                  className="chip-soft-color inline-flex items-center gap-2 rounded-full border border-accent/18 bg-white/58 px-3 py-1.5 text-xs font-semibold uppercase tracking-label text-ink/78 transition hover:border-accent/36 hover:bg-white/78 dark:bg-white/[0.04] dark:text-paper/78"
                 >
                   <span
-                    className={`inline-flex h-5 w-5 items-center justify-center rounded-full border ${meta?.badgeClassName ?? "bg-metallic-gold/10 border-metallic-gold/20"}`}
+                    className={`inline-flex h-5 w-5 items-center justify-center rounded-full border ${meta?.badgeClassName ?? "bg-accent/10 border-accent/20"}`}
                   >
                     <ItemIcon
                       size={11}
-                      className={meta?.iconClassName ?? "text-metallic-gold"}
+                      className={meta?.iconClassName ?? "text-accent"}
                     />
                   </span>
                   {item}
@@ -133,7 +133,7 @@ function HeroSection() {
           >
             <a
               href="#projects"
-              className="interactive-ring animated-border btn-gradient-primary inline-flex w-full items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-semibold uppercase tracking-[0.16em] transition duration-300 sm:w-auto"
+              className="interactive-ring animated-border btn-gradient-primary inline-flex w-full items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-semibold uppercase tracking-label transition duration-300 sm:w-auto"
             >
               View Projects
               <ArrowRight size={18} />
@@ -141,7 +141,7 @@ function HeroSection() {
             <a
               href={resumeFile}
               download="Shivam-Pisal-Resume.pdf"
-              className="interactive-ring btn-soft-accent inline-flex w-full items-center justify-center gap-2 rounded-full border px-5 py-3 text-sm font-semibold uppercase tracking-[0.16em] transition duration-300 sm:w-auto"
+              className="interactive-ring btn-soft-accent inline-flex w-full items-center justify-center gap-2 rounded-full border px-5 py-3 text-sm font-semibold uppercase tracking-label transition duration-300 sm:w-auto"
             >
               <Download size={18} />
               Download Resume
@@ -150,7 +150,7 @@ function HeroSection() {
 
           <motion.div
             variants={itemVariants}
-            className="mt-4 grid gap-2 border-t border-metallic-gold/12 pt-3 sm:grid-cols-3"
+            className="mt-4 grid gap-2 border-t border-accent/12 pt-3 sm:grid-cols-3"
           >
             {[
               { label: "Focus", value: "Real-World Software" },
@@ -159,12 +159,12 @@ function HeroSection() {
             ].map((item) => (
               <div
                 key={item.label}
-                className="rounded-lg border border-metallic-gold/14 bg-white/42 px-3 py-2.5 dark:bg-white/[0.025]"
+                className="rounded-lg border border-accent/14 bg-white/42 px-3 py-2.5 dark:bg-white/[0.025]"
               >
-                <p className="text-[0.66rem] uppercase tracking-[0.2em] text-vintage-dark/65 dark:text-vintage-base/45">
+                <p className="text-micro uppercase tracking-caps text-ink/65 dark:text-paper/45">
                   {item.label}
                 </p>
-                <p className="mt-1.5 text-sm font-semibold leading-snug text-vintage-dark dark:text-vintage-base">
+                <p className="mt-1.5 text-sm font-semibold leading-snug text-ink dark:text-paper">
                   {item.value}
                 </p>
               </div>
@@ -173,12 +173,12 @@ function HeroSection() {
 
           <motion.div
             variants={itemVariants}
-            className="premium-card mt-3 hidden overflow-hidden rounded-lg border border-metallic-gold/18 bg-white/52 p-2 shadow-[0_10px_28px_rgba(47,39,115,0.08)] backdrop-blur-sm dark:bg-white/[0.035] lg:block"
+            className="premium-card mt-3 hidden overflow-hidden rounded-lg border border-accent/18 bg-white/52 p-2 shadow-raised backdrop-blur-sm dark:bg-white/[0.035] lg:block"
           >
             <div className="flex items-center">
               <div className="relative min-w-0 flex-1 overflow-hidden">
-                <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-8 bg-gradient-to-r from-white/80 to-transparent dark:from-[#121a2a]/80" />
-                <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-8 bg-gradient-to-l from-white/80 to-transparent dark:from-[#121a2a]/80" />
+                <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-8 bg-gradient-to-r from-white/80 to-transparent dark:from-night/80" />
+                <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-8 bg-gradient-to-l from-white/80 to-transparent dark:from-night/80" />
                 <motion.div
                   className="flex w-max items-center gap-3"
                   animate={
@@ -202,12 +202,12 @@ function HeroSection() {
                       return (
                         <span
                           key={`${skill}-${index}`}
-                          className="inline-flex h-9 min-w-9 items-center justify-center rounded-md border border-metallic-gold/18 bg-white/70 px-2 text-vintage-dark shadow-[0_8px_18px_rgba(47,39,115,0.08)] dark:bg-white/[0.055] dark:text-vintage-base"
+                          className="inline-flex h-9 min-w-9 items-center justify-center rounded-md border border-accent/18 bg-white/70 px-2 text-ink shadow-raised-sm dark:bg-white/[0.055] dark:text-paper"
                           title={skill}
                         >
                           <SkillIcon
                             size={18}
-                            className={meta?.iconClassName ?? "text-metallic-gold"}
+                            className={meta?.iconClassName ?? "text-accent"}
                           />
                         </span>
                       );
@@ -224,32 +224,32 @@ function HeroSection() {
           >
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div>
-                <p className="text-xs uppercase tracking-[0.28em] text-vintage-dark/68 dark:text-vintage-base/45">
+                <p className="text-xs uppercase tracking-eyebrow-wide text-ink/68 dark:text-paper/45">
                   Profile Snapshot
                 </p>
-                <h3 className="mt-2 font-heading text-xl font-semibold text-vintage-dark dark:text-vintage-base sm:text-2xl">
+                <h3 className="mt-2 font-heading text-xl font-semibold text-ink dark:text-paper sm:text-2xl">
                   AI-Assisted Software Engineer
                 </h3>
               </div>
-              <span className="rounded-md border border-metallic-gold/20 bg-metallic-gold/12 px-3 py-1 text-xs font-semibold uppercase tracking-[0.18em] text-metallic-gold">
+              <span className="rounded-md border border-accent/20 bg-accent/12 px-3 py-1 text-xs font-semibold uppercase tracking-caps text-accent">
                 Available
               </span>
             </div>
-            <div className="mt-4 grid gap-3 text-sm text-vintage-dark/86 dark:text-vintage-base/72">
+            <div className="mt-4 grid gap-3 text-sm text-ink/86 dark:text-paper/72">
               <div className="flex items-center gap-3">
-                <BadgeCheck size={16} className="text-metallic-gold" />
+                <BadgeCheck size={16} className="text-accent" />
                 Backend engineering with Java and Spring Boot
               </div>
               <div className="flex items-center gap-3">
-                <Layers3 size={16} className="text-metallic-gold" />
+                <Layers3 size={16} className="text-accent" />
                 React interfaces with practical UI states
               </div>
               <div className="flex items-center gap-3">
-                <Cloud size={16} className="text-metallic-gold" />
+                <Cloud size={16} className="text-accent" />
                 AWS, SQL, and industrial software workflows
               </div>
               <div className="flex items-center gap-3">
-                <MapPin size={16} className="text-metallic-gold" />
+                <MapPin size={16} className="text-accent" />
                 Pune, Maharashtra
               </div>
             </div>
@@ -281,7 +281,7 @@ function HeroSection() {
                 return (
                   <motion.span
                     key={item}
-                    className={`hero-floating-badge absolute ${positions[index]} inline-flex h-9 w-9 items-center justify-center rounded-lg border border-metallic-gold/18 bg-white/75 text-metallic-gold shadow-[0_12px_28px_rgba(30,20,12,0.1)] dark:bg-black/35 sm:h-11 sm:w-11 sm:bg-white/70 sm:dark:bg-white/[0.06] ${shouldDisableHeroBlur ? "" : "backdrop-blur-md"}`}
+                    className={`hero-floating-badge absolute ${positions[index]} inline-flex h-9 w-9 items-center justify-center rounded-lg border border-accent/18 bg-white/75 text-accent shadow-raised dark:bg-black/35 sm:h-11 sm:w-11 sm:bg-white/70 sm:dark:bg-white/[0.06] ${shouldDisableHeroBlur ? "" : "backdrop-blur-md"}`}
                     animate={
                       reduceMotion
                         ? undefined
@@ -299,7 +299,7 @@ function HeroSection() {
                   >
                     <FloatingIcon
                       size={16}
-                      className={meta?.iconClassName ?? "text-metallic-gold"}
+                      className={meta?.iconClassName ?? "text-accent"}
                     />
                   </motion.span>
                 );
@@ -336,39 +336,39 @@ function HeroSection() {
                 fetchPriority="high"
                 decoding="async"
                 alt="Shivam Pisal"
-                className="relative z-10 h-full w-full object-contain object-bottom opacity-95 drop-shadow-[0_18px_24px_rgba(15,23,42,0.2)]"
+                className="relative z-10 h-full w-full object-contain object-bottom opacity-95 drop-shadow-photo"
               />
             </motion.div>
 
-            <div className="premium-card glass-panel absolute -bottom-2 left-1/2 z-20 hidden w-[min(98%,29rem)] -translate-x-1/2 rounded-lg p-3 text-left shadow-[0_18px_44px_rgba(17,24,39,0.12)] sm:p-4 lg:block">
+            <div className="premium-card glass-panel absolute -bottom-2 left-1/2 z-20 hidden w-[min(98%,29rem)] -translate-x-1/2 rounded-lg p-3 text-left shadow-float sm:p-4 lg:block">
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div>
-                  <p className="text-[0.68rem] uppercase tracking-[0.24em] text-vintage-dark/68 dark:text-vintage-base/45">
+                  <p className="text-eyebrow uppercase tracking-eyebrow text-ink/68 dark:text-paper/45">
                     Profile Snapshot
                   </p>
-                  <h3 className="mt-1.5 font-heading text-lg font-semibold text-vintage-dark dark:text-vintage-base sm:text-xl">
+                  <h3 className="mt-1.5 font-heading text-lg font-semibold text-ink dark:text-paper sm:text-xl">
                     AI-Assisted Software Engineer
                   </h3>
                 </div>
-                <span className="rounded-md border border-metallic-gold/20 bg-metallic-gold/12 px-3 py-1 text-[0.68rem] font-semibold uppercase tracking-[0.16em] text-metallic-gold">
+                <span className="rounded-md border border-accent/20 bg-accent/12 px-3 py-1 text-eyebrow font-semibold uppercase tracking-label text-accent">
                   Available
                 </span>
               </div>
-              <div className="mt-3 grid gap-2 text-xs leading-5 text-vintage-dark/86 dark:text-vintage-base/72 xl:text-sm">
+              <div className="mt-3 grid gap-2 text-xs leading-5 text-ink/86 dark:text-paper/72 xl:text-sm">
                 <div className="flex items-center gap-3">
-                  <BadgeCheck size={16} className="text-metallic-gold" />
+                  <BadgeCheck size={16} className="text-accent" />
                   Backend engineering with Java and Spring Boot
                 </div>
                 <div className="flex items-center gap-3">
-                  <Layers3 size={16} className="text-metallic-gold" />
+                  <Layers3 size={16} className="text-accent" />
                   React interfaces with practical UI states
                 </div>
                 <div className="flex items-center gap-3">
-                  <Cloud size={16} className="text-metallic-gold" />
+                  <Cloud size={16} className="text-accent" />
                   AWS, SQL, and industrial software workflows
                 </div>
                 <div className="flex items-center gap-3">
-                  <MapPin size={16} className="text-metallic-gold" />
+                  <MapPin size={16} className="text-accent" />
                   Pune, Maharashtra
                 </div>
               </div>

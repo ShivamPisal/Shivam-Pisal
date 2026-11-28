@@ -24,10 +24,10 @@ function ProjectActions({ project, compact = false }) {
   const hasDemo = project.demo && project.demo !== "#";
   const buttonClassName = compact
     ? "interactive-ring animated-border btn-gradient-primary inline-flex w-full items-center justify-center gap-2 rounded-md px-5 py-3 text-sm font-semibold uppercase transition sm:w-auto"
-    : "interactive-ring btn-gradient-primary inline-flex w-full items-center justify-center gap-2 rounded-md px-5 py-3 text-sm font-semibold uppercase tracking-[0.16em] transition sm:w-auto";
+    : "interactive-ring btn-gradient-primary inline-flex w-full items-center justify-center gap-2 rounded-md px-5 py-3 text-sm font-semibold uppercase tracking-label transition sm:w-auto";
   const secondaryClassName = compact
     ? "interactive-ring btn-soft-accent inline-flex w-full items-center justify-center gap-2 rounded-md border px-5 py-3 text-sm font-semibold uppercase transition sm:w-auto"
-    : "interactive-ring btn-soft-accent inline-flex w-full items-center justify-center gap-2 rounded-md border px-5 py-3 text-sm font-semibold uppercase tracking-[0.16em] transition sm:w-auto";
+    : "interactive-ring btn-soft-accent inline-flex w-full items-center justify-center gap-2 rounded-md border px-5 py-3 text-sm font-semibold uppercase tracking-label transition sm:w-auto";
 
   return (
     <div className="mt-auto flex flex-wrap gap-3 pt-8">
@@ -43,7 +43,7 @@ function ProjectActions({ project, compact = false }) {
         </a>
       ) : (
         <span
-          className="inline-flex w-full cursor-not-allowed items-center justify-center gap-2 rounded-md border border-metallic-gold/18 bg-white/45 px-5 py-3 text-sm font-semibold uppercase tracking-[0.16em] text-vintage-dark/52 dark:bg-white/[0.035] dark:text-vintage-base/48 sm:w-auto"
+          className="inline-flex w-full cursor-not-allowed items-center justify-center gap-2 rounded-md border border-accent/18 bg-white/45 px-5 py-3 text-sm font-semibold uppercase tracking-label text-ink/52 dark:bg-white/[0.035] dark:text-paper/48 sm:w-auto"
           aria-disabled="true"
         >
           <ExternalLink size={17} />
@@ -94,19 +94,19 @@ function ProjectsSection() {
         <motion.article
           variants={itemVariants}
           whileHover={reduceMotion ? undefined : { y: -6 }}
-          className="group premium-card animated-border glass-panel mb-8 grid overflow-hidden rounded-lg border border-metallic-gold/20 shadow-[0_22px_60px_rgba(30,20,12,0.12)] lg:grid-cols-[0.82fr_1.18fr]"
+          className="group premium-card animated-border glass-panel mb-8 grid overflow-hidden rounded-lg border border-accent/20 shadow-float lg:grid-cols-[0.82fr_1.18fr]"
         >
-          <div className="project-preview-panel relative min-h-[15rem] overflow-hidden p-4 text-vintage-dark dark:text-vintage-base sm:p-5">
+          <div className="project-preview-panel relative min-h-[15rem] overflow-hidden p-4 text-ink dark:text-paper sm:p-5">
             <div className="absolute inset-0 soft-grid opacity-20" />
-            <div className="absolute inset-0 bg-[linear-gradient(135deg,rgba(124,110,230,0.2),transparent_42%),radial-gradient(circle_at_top_right,rgba(199,210,254,0.18),transparent_34%),linear-gradient(180deg,transparent,rgba(0,0,0,0.18))]" />
+            <div className="absolute inset-0 bg-sheen-featured" />
             <motion.div
-              className="absolute -left-20 top-12 h-40 w-40 rounded-full border border-metallic-gold/20"
+              className="absolute -left-20 top-12 h-40 w-40 rounded-full border border-accent/20"
               animate={reduceMotion ? undefined : { rotate: 360 }}
               transition={{ duration: 22, repeat: Infinity, ease: "linear" }}
             />
             <div className="relative flex h-full flex-col">
               <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
-                <span className="inline-flex items-center gap-2 rounded-full border border-metallic-gold/25 bg-metallic-gold/18 px-3 py-1 text-xs font-semibold uppercase text-metallic-champagne">
+                <span className="inline-flex items-center gap-2 rounded-full border border-accent/25 bg-accent/18 px-3 py-1 text-xs font-semibold uppercase text-accent-soft">
                   <Award size={14} />
                   Featured Project
                 </span>
@@ -131,7 +131,7 @@ function ProjectsSection() {
                 <p className="mb-3 max-w-xl font-heading text-xl font-semibold leading-tight text-white sm:text-2xl">
                   {featuredProject.preview}
                 </p>
-                <div className="overflow-hidden rounded-lg border border-white/10 bg-white/[0.075] p-3 shadow-[0_22px_56px_rgba(0,0,0,0.32)] backdrop-blur-sm">
+                <div className="overflow-hidden rounded-lg border border-white/10 bg-white/[0.075] p-3 shadow-deep backdrop-blur-sm">
                   {featuredProject.demoImage ? (
                     <div className="flex aspect-video w-full items-center justify-center overflow-hidden rounded-md bg-white/90">
                       <img
@@ -147,22 +147,22 @@ function ProjectsSection() {
                       />
                     </div>
                   ) : (
-                    <div className="relative min-h-[10rem] overflow-hidden rounded-md border border-white/10 bg-[linear-gradient(135deg,rgba(255,255,255,0.08),rgba(255,255,255,0.025))] p-3">
+                    <div className="relative min-h-[10rem] overflow-hidden rounded-md border border-white/10 bg-glass-tile p-3">
                       <div className="mb-3 flex items-center justify-between border-b border-white/10 pb-2">
                         <div className="flex items-center gap-2">
                           <span className="h-2.5 w-2.5 rounded-full bg-red-400/80" />
                           <span className="h-2.5 w-2.5 rounded-full bg-slate-300/80" />
                           <span className="h-2.5 w-2.5 rounded-full bg-emerald-400/80" />
                         </div>
-                        <span className="rounded-full border border-metallic-gold/20 bg-metallic-gold/10 px-3 py-1 text-[0.65rem] font-semibold uppercase text-metallic-champagne">
+                        <span className="rounded-full border border-accent/20 bg-accent/10 px-3 py-1 text-micro font-semibold uppercase text-accent-soft">
                           {featuredProject.title}
                         </span>
                       </div>
 
                       <div className="grid gap-3 sm:grid-cols-[0.8fr_1.2fr]">
                         <div className="rounded-lg border border-white/10 bg-black/18 p-3">
-                          <div className="mb-3 flex h-10 w-10 items-center justify-center rounded-lg border border-metallic-gold/20 bg-metallic-gold/12">
-                            <ShieldCheck size={18} className="text-metallic-gold" />
+                          <div className="mb-3 flex h-10 w-10 items-center justify-center rounded-lg border border-accent/20 bg-accent/12">
+                            <ShieldCheck size={18} className="text-accent" />
                           </div>
                           <p className="font-heading text-xl font-semibold text-white">
                             {featuredProject.category}
@@ -178,7 +178,7 @@ function ProjectsSection() {
                               key={metric}
                               className="flex items-center gap-3 rounded-lg border border-white/10 bg-white/[0.055] px-3 py-2 text-sm font-semibold text-white/78"
                             >
-                              <BadgeCheck size={15} className="text-metallic-gold" />
+                              <BadgeCheck size={15} className="text-accent" />
                               {metric}
                             </div>
                           ))}
@@ -189,7 +189,7 @@ function ProjectsSection() {
                         {featuredProject.tech.slice(0, 4).map((tech) => (
                           <span
                             key={tech}
-                            className="rounded-full border border-white/10 bg-white/[0.06] px-3 py-1 text-[0.65rem] font-semibold uppercase text-white/58"
+                            className="rounded-full border border-white/10 bg-white/[0.06] px-3 py-1 text-micro font-semibold uppercase text-white/58"
                           >
                             {tech}
                           </span>
@@ -205,20 +205,20 @@ function ProjectsSection() {
           <div className="relative p-5 md:p-6">
             <div className="flex flex-wrap items-start justify-between gap-4">
               <div>
-                <p className="text-[0.68rem] font-bold uppercase text-metallic-gold">
+                <p className="text-eyebrow font-bold uppercase text-accent">
                   Priority project
                 </p>
-                <h3 className="mt-2 font-heading text-3xl font-semibold text-vintage-dark dark:text-vintage-base md:text-4xl">
+                <h3 className="mt-2 font-heading text-3xl font-semibold text-ink dark:text-paper md:text-4xl">
                   {featuredProject.title}
                 </h3>
               </div>
-              <span className="inline-flex items-center gap-2 rounded-full border border-metallic-gold/20 bg-metallic-gold/10 px-3 py-1.5 text-xs font-semibold uppercase text-metallic-gold">
+              <span className="inline-flex items-center gap-2 rounded-full border border-accent/20 bg-accent/10 px-3 py-1.5 text-xs font-semibold uppercase text-accent">
                 <ShieldCheck size={14} />
                 Case Study
               </span>
             </div>
 
-            <p className="mt-4 max-w-3xl text-sm leading-6 text-vintage-dark/72 dark:text-vintage-base/74 md:text-base md:leading-7">
+            <p className="mt-4 max-w-3xl text-sm leading-6 text-ink/72 dark:text-paper/74 md:text-base md:leading-7">
               {featuredProject.summary}
             </p>
 
@@ -226,9 +226,9 @@ function ProjectsSection() {
               {featuredProject.metrics.map((metric) => (
                 <div
                   key={metric}
-                  className="premium-card rounded-lg border border-metallic-gold/16 bg-white/55 p-2.5 text-xs font-semibold text-vintage-dark/78 dark:bg-white/[0.04] dark:text-vintage-base/76"
+                  className="premium-card rounded-lg border border-accent/16 bg-white/55 p-2.5 text-xs font-semibold text-ink/78 dark:bg-white/[0.04] dark:text-paper/76"
                 >
-                  <BadgeCheck size={13} className="mb-1.5 text-metallic-gold" />
+                  <BadgeCheck size={13} className="mb-1.5 text-accent" />
                   {metric}
                 </div>
               ))}
@@ -242,11 +242,11 @@ function ProjectsSection() {
                 return (
                   <span
                     key={tech}
-                    className="inline-flex items-center gap-2 rounded-full border border-metallic-gold/20 bg-metallic-gold/10 px-3 py-1.5 text-xs font-semibold uppercase text-metallic-gold"
+                    className="inline-flex items-center gap-2 rounded-full border border-accent/20 bg-accent/10 px-3 py-1.5 text-xs font-semibold uppercase text-accent"
                   >
                     <TechIcon
                       size={13}
-                      className={meta?.iconClassName ?? "text-metallic-gold"}
+                      className={meta?.iconClassName ?? "text-accent"}
                     />
                     {tech}
                   </span>
@@ -268,10 +268,10 @@ function ProjectsSection() {
             <button
               key={filter}
               onClick={() => setProjectFilter(filter)}
-              className={`interactive-ring rounded-md border px-5 py-3 text-sm font-semibold uppercase tracking-[0.18em] transition focus-ring ${
+              className={`interactive-ring rounded-md border px-5 py-3 text-sm font-semibold uppercase tracking-caps transition focus-ring ${
                 projectFilter === filter
-                  ? "border-metallic-gold bg-vintage-dark text-vintage-base dark:bg-vintage-base dark:text-vintage-dark"
-                  : "border-metallic-gold/20 bg-white/35 text-vintage-dark hover:border-metallic-gold/45 dark:bg-white/[0.03] dark:text-vintage-base"
+                  ? "border-accent bg-ink text-paper dark:bg-paper dark:text-ink"
+                  : "border-accent/20 bg-white/35 text-ink hover:border-accent/45 dark:bg-white/[0.03] dark:text-paper"
               }`}
             >
               <span className="inline-flex items-center gap-2">
@@ -294,7 +294,7 @@ function ProjectsSection() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.32, ease: smoothEase }}
             whileHover={reduceMotion ? undefined : { y: -8 }}
-            className={`group premium-card animated-border glass-panel flex h-full flex-col overflow-hidden rounded-lg border border-metallic-gold/20 shadow-[0_14px_34px_rgba(30,20,12,0.08)] transition-transform duration-300 lg:min-h-[44rem] ${
+            className={`group premium-card animated-border glass-panel flex h-full flex-col overflow-hidden rounded-lg border border-accent/20 shadow-raised transition-transform duration-300 lg:min-h-[44rem] ${
               visibleProjects.length % 2 === 1 && index === visibleProjects.length - 1
                 ? "lg:col-span-2 lg:mx-auto lg:w-[calc(50%-1rem)]"
                 : ""
@@ -306,17 +306,17 @@ function ProjectsSection() {
 
               return (
                 <>
-            <div className="relative overflow-hidden border-b border-metallic-gold/12 p-6">
-              <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(124,110,230,0.14),transparent_35%),linear-gradient(135deg,rgba(255,255,255,0.18),transparent_60%)] dark:bg-[radial-gradient(circle_at_top_left,rgba(124,110,230,0.12),transparent_35%),linear-gradient(135deg,rgba(255,255,255,0.04),transparent_60%)]" />
-              <div className="project-preview-panel relative flex min-h-[20rem] flex-1 flex-col rounded-lg p-4 text-vintage-dark dark:text-vintage-base">
+            <div className="relative overflow-hidden border-b border-accent/12 p-6">
+              <div className="absolute inset-0 bg-sheen-card" />
+              <div className="project-preview-panel relative flex min-h-[20rem] flex-1 flex-col rounded-lg p-4 text-ink dark:text-paper">
                 <div className="mb-5 flex items-center justify-between">
                   <div className="flex flex-wrap items-center gap-2">
                     {project.featured && (
-                      <span className="rounded-full border border-metallic-gold/25 bg-metallic-gold/18 px-3 py-1 text-[0.68rem] font-semibold uppercase tracking-[0.2em] text-metallic-champagne">
+                      <span className="rounded-full border border-accent/25 bg-accent/18 px-3 py-1 text-eyebrow font-semibold uppercase tracking-caps text-accent-soft">
                         Featured
                       </span>
                     )}
-                    <span className="rounded-full border border-white/10 bg-white/10 px-3 py-1 text-[0.68rem] font-semibold uppercase tracking-[0.2em] text-metallic-champagne">
+                    <span className="rounded-full border border-white/10 bg-white/10 px-3 py-1 text-eyebrow font-semibold uppercase tracking-caps text-accent-soft">
                       <span className="inline-flex items-center gap-1.5">
                         {(() => {
                           const CategoryIcon =
@@ -327,7 +327,7 @@ function ProjectsSection() {
                               size={12}
                               className={
                                 projectFilterMeta[project.category]?.iconClassName ??
-                                "text-metallic-champagne"
+                                "text-accent-soft"
                               }
                             />
                           );
@@ -336,7 +336,7 @@ function ProjectsSection() {
                       </span>
                     </span>
                   </div>
-                  <span className="text-xs uppercase tracking-[0.22em] text-white/45">
+                  <span className="text-xs uppercase tracking-eyebrow text-white/45">
                     Preview
                   </span>
                 </div>
@@ -356,13 +356,13 @@ function ProjectsSection() {
                           className="block h-full w-full rounded-md object-cover object-top transition duration-500 group-hover:scale-[1.01]"
                         />
                       ) : (
-                        <div className="flex h-full items-center justify-center text-sm uppercase tracking-[0.24em] text-white/38">
+                        <div className="flex h-full items-center justify-center text-sm uppercase tracking-eyebrow text-white/38">
                           Demo Preview
                         </div>
                       )}
                     </div>
                     <div className="p-3.5">
-                      <p className="text-xs uppercase tracking-[0.2em] text-white/45">
+                      <p className="text-xs uppercase tracking-caps text-white/45">
                         Concept
                       </p>
                       <p className="mt-3 font-heading text-2xl font-semibold text-white">
@@ -390,16 +390,16 @@ function ProjectsSection() {
             <div className="flex flex-1 flex-col p-6 md:p-7">
               <div className="flex items-start justify-between gap-4">
                 <div>
-                  <p className="text-[0.68rem] uppercase tracking-[0.24em] text-metallic-gold">
+                  <p className="text-eyebrow uppercase tracking-eyebrow text-accent">
                     {project.featured
                       ? "Priority project"
                       : "Selected project"}
                   </p>
-                  <h3 className="mt-3 font-heading text-3xl font-semibold text-vintage-dark dark:text-vintage-base">
+                  <h3 className="mt-3 font-heading text-3xl font-semibold text-ink dark:text-paper">
                     {project.title}
                   </h3>
                 </div>
-                <div className="rounded-full border border-metallic-gold/20 bg-metallic-gold/10 px-3 py-1 text-[0.68rem] font-semibold uppercase tracking-[0.18em] text-metallic-gold">
+                <div className="rounded-full border border-accent/20 bg-accent/10 px-3 py-1 text-eyebrow font-semibold uppercase tracking-caps text-accent">
                   <span className="inline-flex items-center gap-1.5">
                     {(() => {
                       const CategoryIcon =
@@ -410,7 +410,7 @@ function ProjectsSection() {
                           size={13}
                           className={
                             projectFilterMeta[project.category]?.iconClassName ??
-                            "text-metallic-gold"
+                            "text-accent"
                           }
                         />
                       );
@@ -419,30 +419,30 @@ function ProjectsSection() {
                   </span>
                 </div>
               </div>
-              <div className={`mt-4 inline-flex w-fit items-center gap-2 rounded-full border px-3 py-1.5 text-[0.68rem] font-bold uppercase tracking-[0.18em] ${projectType.detailClassName}`}>
+              <div className={`mt-4 inline-flex w-fit items-center gap-2 rounded-full border px-3 py-1.5 text-eyebrow font-bold uppercase tracking-caps ${projectType.detailClassName}`}>
                 <ProjectTypeIcon size={13} />
                 {projectType.label}
               </div>
 
-              <p className="mt-5 text-sm leading-7 text-vintage-dark/70 dark:text-vintage-base/72 md:text-base">
+              <p className="mt-5 text-sm leading-7 text-ink/70 dark:text-paper/72 md:text-base">
                 {project.problem}
               </p>
-              <p className="mt-4 text-sm leading-7 text-vintage-dark/72 dark:text-vintage-base/74 md:text-base">
-                <span className="font-semibold text-vintage-dark dark:text-vintage-base">
+              <p className="mt-4 text-sm leading-7 text-ink/72 dark:text-paper/74 md:text-base">
+                <span className="font-semibold text-ink dark:text-paper">
                   Solution:
                 </span>{" "}
                 {project.solution}
               </p>
 
-              <div className="mt-5 rounded-lg border border-metallic-gold/16 bg-white/55 p-4 dark:bg-white/[0.03]">
-                <p className="text-[0.68rem] font-bold uppercase tracking-[0.22em] text-metallic-copper dark:text-metallic-gold">
+              <div className="mt-5 rounded-lg border border-accent/16 bg-white/55 p-4 dark:bg-white/[0.03]">
+                <p className="text-eyebrow font-bold uppercase tracking-eyebrow text-steel dark:text-accent">
                   Outcomes
                 </p>
                 <div className="mt-3 space-y-2">
                   {project.outcomes.map((outcome) => (
                     <p
                       key={outcome}
-                      className="text-sm leading-6 text-vintage-dark/82 dark:text-vintage-base/74"
+                      className="text-sm leading-6 text-ink/82 dark:text-paper/74"
                     >
                       {outcome}
                     </p>
@@ -458,11 +458,11 @@ function ProjectsSection() {
                   return (
                     <span
                       key={tech}
-                      className="inline-flex items-center gap-2 rounded-full border border-metallic-gold/20 bg-metallic-gold/10 px-3 py-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-metallic-gold transition hover:-translate-y-0.5 hover:border-metallic-gold/40"
+                      className="inline-flex items-center gap-2 rounded-full border border-accent/20 bg-accent/10 px-3 py-1.5 text-xs font-semibold uppercase tracking-label text-accent transition hover:-translate-y-0.5 hover:border-accent/40"
                     >
                       <TechIcon
                         size={13}
-                        className={meta?.iconClassName ?? "text-metallic-gold"}
+                        className={meta?.iconClassName ?? "text-accent"}
                       />
                       {tech}
                     </span>

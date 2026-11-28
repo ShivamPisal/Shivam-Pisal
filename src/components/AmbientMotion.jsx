@@ -14,7 +14,7 @@ function AmbientMotion() {
       {bands.map((className, index) => (
         <motion.div
           key={className}
-          className={`absolute h-px bg-gradient-to-r from-transparent via-metallic-gold/24 to-transparent ${className}`}
+          className={`absolute h-px bg-gradient-to-r from-transparent via-accent/24 to-transparent ${className}`}
           animate={
             reduceMotion
               ? undefined
