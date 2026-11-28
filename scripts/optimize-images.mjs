@@ -34,6 +34,8 @@ const publicJobs = [
   { out: "public/sp-logo-512.png", src: "public/sp-logo-violet.png", width: 512, format: "png" },
   { out: "public/sp-logo-112.webp", src: "public/sp-logo-violet.png", width: 112, format: "webp" },
   { out: "public/linkedin-thumbnail.jpg", src: "public/linkedin-thumbnail.png", width: 1200, format: "jpeg" },
+  // Profile photo for structured data (schema.org Person.image).
+  { out: "public/shivam-pisal.jpg", src: "src/assets/profile-photo-cutout-cropped.png", width: 600, format: "jpeg" },
 ];
 
 await rm(outDir, { recursive: true, force: true });
