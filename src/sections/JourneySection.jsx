@@ -1,89 +1,70 @@
-import { useState } from "react";
-import { AnimatePresence, m as motion } from "framer-motion";
-import { educationTimeline, experienceTimeline } from "../data/portfolioData";
-import { smoothEase, journeyTabs } from "../data/sectionMeta";
-import SectionTitle from "../components/SectionTitle";
-import TimelineSection from "../components/TimelineSection";
+import { m as motion } from "framer-motion";
+import { ArrowUpRight } from "lucide-react";
 import Reveal, { itemVariants } from "../components/Reveal";
+import SectionHeader from "../components/SectionHeader";
+import { TimelineRow } from "./ExperienceSection";
+import { educationTimeline, experienceTimeline } from "../data/portfolioData";
 
+const dash = (period) => period.replace(" - ", " — ");
+
+function CertificateLink({ href }) {
+  return (
+    <a
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="group/link mt-4 inline-flex items-center gap-1.5 text-sm font-medium"
+    >
+      <span className="link-underline">View certificate</span>
+      <ArrowUpRight
+        size={15}
+        aria-hidden="true"
+        className="transition-transform group-hover/link:-translate-y-0.5 group-hover/link:translate-x-0.5"
+      />
+    </a>
+  );
+}
+
+// "about" id kept so existing links (/#about) still work.
 function JourneySection() {
-  const [journeyTab, setJourneyTab] = useState("experience");
-  const activeJourney =
-    journeyTab === "education" ? educationTimeline : experienceTimeline;
-
   return (
     <Reveal
+      as="section"
       id="about"
-      className="section-shell surface-muted animated-border relative overflow-hidden rounded-lg px-4 py-10 sm:px-6 md:py-16 lg:px-10"
+      amount={0.05}
+      className="mx-auto max-w-[90rem] px-5 py-16 sm:px-8 md:py-24 lg:px-12"
     >
-      <div className="section-aurora" />
-      <div className="glass-panel absolute inset-0 -z-10 rounded-lg" />
-      <SectionTitle
-        eyebrow="Journey"
-        title="A practical path across software, cloud, and AI workflows"
-        subtitle="My learning and work experience focus on useful software systems, real operational problems, and modern AI-assisted development."
+      <SectionHeader
+        number="04"
+        label="Education & certifications"
+        title="A practical path across software, cloud, and AI workflows."
       />
 
-      <motion.div
-        variants={itemVariants}
-        className="premium-card mx-auto mb-8 max-w-3xl rounded-lg border border-accent/18 bg-white/55 p-5 text-center shadow-raised dark:bg-white/[0.03]"
-      >
-        <p className="text-sm leading-7 text-ink/82 dark:text-paper/74 md:text-base md:leading-8">
-          I’m an AI-assisted software engineer focused on practical web,
-          cloud, and industrial software. My work spans Java, Spring Boot,
-          React, SQL workflows, AWS services, and factory-focused applications.
-          I enjoy solving real-world problems with help from tools like
-          Cursor, Codex, and Claude.
-        </p>
-      </motion.div>
+      <motion.h3 variants={itemVariants} className="label mt-14 text-muted md:mt-20">
+        Education
+      </motion.h3>
+      <ol className="mt-4">
+        {educationTimeline.map((item) => (
+          <TimelineRow key={item.title} headingLevel={4} period={dash(item.period)} title={item.title} org={item.org} details={item.details} />
+        ))}
+      </ol>
 
-      <motion.div
-        variants={itemVariants}
-        className="mx-auto mb-8 flex max-w-md flex-wrap justify-center gap-3"
-      >
-        {journeyTabs.map((tab) => {
-          const TabIcon = tab.icon;
-
-          return (
-            <button
-              key={tab.id}
-              onClick={() => setJourneyTab(tab.id)}
-              className={`interactive-ring relative min-w-[9rem] rounded-md border px-5 py-3 text-sm font-semibold uppercase tracking-caps transition ${
-                journeyTab === tab.id
-                  ? "border-accent bg-ink text-paper dark:bg-paper dark:text-ink"
-                  : "border-accent/20 bg-white/45 text-ink hover:border-accent/45 dark:bg-white/[0.03] dark:text-paper"
-              }`}
-            >
-              {journeyTab === tab.id && (
-                <motion.span
-                  layoutId="journey-tab"
-                  className="absolute inset-0 -z-10 rounded-md bg-ink dark:bg-paper"
-                  transition={{ type: "spring", stiffness: 380, damping: 34 }}
-                />
-              )}
-              <span className="relative z-10 inline-flex items-center gap-2">
-                <TabIcon
-                  size={16}
-                  className={journeyTab === tab.id ? "" : tab.iconClassName}
-                />
-                {tab.label}
-              </span>
-            </button>
-          );
-        })}
-      </motion.div>
-
-      <AnimatePresence mode="wait">
-        <motion.div
-          key={journeyTab}
-          initial={{ opacity: 0, y: 18 }}
-          animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0, y: -18 }}
-          transition={{ duration: 0.35, ease: smoothEase }}
-        >
-          <TimelineSection items={activeJourney} emptyState={null} />
-        </motion.div>
-      </AnimatePresence>
+      <motion.h3 variants={itemVariants} className="label mt-14 text-muted md:mt-20">
+        Certifications & courses
+      </motion.h3>
+      <ol className="mt-4">
+        {experienceTimeline.map((item) => (
+          <TimelineRow
+            key={item.title}
+            headingLevel={4}
+            period={dash(item.period)}
+            title={item.title}
+            org={item.org}
+            details={item.details}
+            link={item.certificateUrl ? <CertificateLink href={item.certificateUrl} /> : null}
+          />
+        ))}
+      </ol>
     </Reveal>
   );
 }

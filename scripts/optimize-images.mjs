@@ -20,12 +20,6 @@ const jobs = [
   { name: "document-qa", src: "src/assets/projects/document-qa-assistant-demo.png", widths: [640, 1024, 1600] },
   { name: "health-records", src: "src/assets/projects/personal-health-records-demo.png", widths: [640, 1024, 1600] },
   { name: "cloud-feedback", src: "src/assets/projects/cloud-feedback-dashboard-demo.png", widths: [640, 1024, 1600] },
-  { name: "logo-cloudtrim", src: "src/assets/logos/cloudtrim-technologies-logo.png", widths: [160], quality: 90 },
-  { name: "logo-sit", src: "src/assets/logos/sit-logo.png", widths: [160], quality: 90 },
-  { name: "logo-mindscript", src: "src/assets/logos/mindscript-logo.png", widths: [160], quality: 90 },
-  { name: "logo-aws", src: "src/assets/logos/aws-logo.png", widths: [160], quality: 90 },
-  { name: "logo-scaler", src: "src/assets/logos/scaler-logo.png", widths: [160], quality: 90 },
-  { name: "logo-udemy", src: "src/assets/logos/udemy-logo.png", widths: [91], quality: 90 },
 ];
 
 // Public files are served at fixed URLs (favicon, manifest, OG image).

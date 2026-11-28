@@ -1,31 +1,4 @@
-import {
-  GraduationCap,
-  Award,
-  Coffee,
-  Cpu,
-  Server,
-  Database,
-  Factory,
-  ClipboardCheck,
-  Atom,
-  AppWindow,
-  GitBranch,
-  Cloud,
-  Bot,
-  Sparkles,
-  Code2,
-  Globe,
-  GitFork,
-  BrainCircuit
-} from "lucide-react";
-import { FaUniversity } from "react-icons/fa";
 import { responsiveImage } from "../utils/responsiveImage";
-import cloudtrimLogo from "../assets/optimized/logo-cloudtrim-160.webp";
-import sitLogo from "../assets/optimized/logo-sit-160.webp";
-import mindscriptLogo from "../assets/optimized/logo-mindscript-160.webp";
-import awsLogo from "../assets/optimized/logo-aws-160.webp";
-import scalerLogo from "../assets/optimized/logo-scaler-160.webp";
-import udemyLogo from "../assets/optimized/logo-udemy-91.webp";
 
 const smartServeDemo = responsiveImage("smart-serve");
 const portfolioProjectDisplay = responsiveImage("portfolio-homepage");
@@ -34,13 +7,14 @@ const documentQaAssistantDemo = responsiveImage("document-qa");
 const personalHealthRecordsDemo = responsiveImage("health-records");
 const cloudFeedbackDashboardDemo = responsiveImage("cloud-feedback");
 
+// Order matches the page: work first, because that's what visitors come for.
 export const navLinks = [
   { id: "hero", label: "Home" },
+  { id: "projects", label: "Work" },
   { id: "experience", label: "Experience" },
-  { id: "about", label: "Journey" },
   { id: "skills", label: "Skills" },
-  { id: "projects", label: "Projects" },
-  { id: "resume", label: "Resume" },
+  { id: "about", label: "Education" },
+  { id: "resume", label: "Résumé" },
   { id: "contact", label: "Contact" },
 ];
 
@@ -51,13 +25,6 @@ export const workExperience = [
     period: "Mar 2026 - Present",
     details:
       "Building full-stack and industrial software features across Java, Spring Boot, React, SQL, production and inspection workflows, PLC/OPC UA integrations, and AI-assisted development with tools like Cursor, Codex, and Claude.",
-    icon: Award,
-    iconClassName: "text-emerald-600",
-    iconBadgeClassName: "bg-emerald-50 border-emerald-200 dark:bg-emerald-500/12",
-    logoImage: cloudtrimLogo,
-    logoAlt: "CloudTrim Technologies logo",
-    logoClassName: "text-emerald-700",
-    logoBadgeClassName: "bg-emerald-50 border-emerald-200 dark:bg-emerald-500/12",
   },
   {
     title: "Software Developer Intern",
@@ -65,13 +32,6 @@ export const workExperience = [
     period: "Sep 2025 - Feb 2026",
     details:
       "Completed a six-month internship contributing to Java, React, SQL, and AWS work, including REST APIs, frontend components, database interactions, bug fixing, and a serverless feedback platform.",
-    icon: Award,
-    iconClassName: "text-blue-600",
-    iconBadgeClassName: "bg-blue-50 border-blue-200 dark:bg-blue-500/12",
-    logoImage: cloudtrimLogo,
-    logoAlt: "CloudTrim Technologies logo",
-    logoClassName: "text-blue-700",
-    logoBadgeClassName: "bg-blue-50 border-blue-200 dark:bg-blue-500/12",
   },
 ];
 
@@ -81,26 +41,12 @@ export const educationTimeline = [
     org: "Sharad Institute of Technology College of Engineering, Yadrav (Ichalkaranji)",
     period: "Dec 2021 - Jun 2025",
     details: "Focusing on core software engineering principles and full-stack development.",
-    icon: GraduationCap,
-    iconClassName: "text-indigo-600",
-    iconBadgeClassName: "bg-indigo-50 border-indigo-200 dark:bg-indigo-500/12",
-    logoImage: sitLogo,
-    logoAlt: "Sharad Institute of Technology logo",
-    logoClassName: "text-indigo-700",
-    logoBadgeClassName: "bg-indigo-50 border-indigo-200 dark:bg-indigo-500/12",
   },
   {
     title: "Higher Secondary Education",
     org: "Modern Education Society, Vita",
     period: "June 2020 - Mar 2021",
     details: "Completed with a focus on science and foundational mathematics.",
-    icon: GraduationCap,
-    iconClassName: "text-violet-600",
-    iconBadgeClassName: "bg-violet-50 border-violet-200 dark:bg-violet-500/12",
-    logoText: "MES",
-    logoIcon: FaUniversity,
-    logoClassName: "text-violet-700",
-    logoBadgeClassName: "bg-violet-50 border-violet-200 dark:bg-violet-500/12",
   },
 ];
 
@@ -110,13 +56,6 @@ export const experienceTimeline = [
     org: "Amazon Web Services",
     period: "Ongoing",
     details: "Currently preparing for an AWS developer-focused certification covering serverless systems, cloud services, and deployment workflows.",
-    icon: Award,
-    iconClassName: "text-violet-600",
-    iconBadgeClassName: "bg-violet-50 border-violet-200 dark:bg-violet-500/12",
-    logoImage: awsLogo,
-    logoAlt: "AWS logo",
-    logoClassName: "text-brand-aws",
-    logoBadgeClassName: "bg-orange-50 border-orange-200 dark:bg-orange-500/12",
   },
   {
     title: "Scaler Forward Deployed Engineer (FDE) Masterclass",
@@ -124,13 +63,6 @@ export const experienceTimeline = [
     period: "Aug 2026",
     details: "Completed Masterclass / Certificate focused on forward deployed engineering concepts and practical software delivery.",
     certificateUrl: "https://moonshot.scaler.com/s/sl/z_xW84RWlP",
-    icon: Award,
-    iconClassName: "text-amber-700",
-    iconBadgeClassName: "bg-amber-50 border-amber-200 dark:bg-amber-500/12",
-    logoImage: scalerLogo,
-    logoAlt: "Scaler logo",
-    logoClassName: "text-brand-scaler",
-    logoBadgeClassName: "bg-blue-50 border-blue-200 dark:bg-blue-500/12",
   },
   {
     title: "Full Stack Development Course",
@@ -138,13 +70,6 @@ export const experienceTimeline = [
     period: "Dec 2024 - Aug 2025",
     details: "Industry-focused training covering rigorous backend (Java, Spring Boot, MySQL) and frontend (HTML, CSS, JavaScript, React) development.",
     certificateUrl: "https://drive.google.com/file/d/1FOoWTVCP5nS6nN-YmyGMDRlrFpN9-V_f/view?usp=drivesdk",
-    icon: Award,
-    iconClassName: "text-rose-600",
-    iconBadgeClassName: "bg-rose-50 border-rose-200 dark:bg-rose-500/12",
-    logoImage: mindscriptLogo,
-    logoAlt: "MindScript Tech logo",
-    logoClassName: "text-rose-700",
-    logoBadgeClassName: "bg-rose-50 border-rose-200 dark:bg-rose-500/12",
   },
   {
     title: "Prompt Engineering Masterclass",
@@ -152,13 +77,6 @@ export const experienceTimeline = [
     period: "Completed",
     details: "Completed an online course focused on crafting effective prompts for AI tools to enhance productivity and problem-solving.",
     certificateUrl: "https://www.udemy.com/certificate/UC-9ba9f505-40e9-4957-a843-83edac39c58f/",
-    icon: Award,
-    iconClassName: "text-cyan-700",
-    iconBadgeClassName: "bg-cyan-50 border-cyan-200 dark:bg-cyan-500/12",
-    logoImage: udemyLogo,
-    logoAlt: "Udemy logo",
-    logoClassName: "text-brand-udemy",
-    logoBadgeClassName: "bg-purple-50 border-purple-200 dark:bg-purple-500/12",
   },
 ];
 
@@ -168,14 +86,10 @@ export const skillCategories = [
     skills: [
       {
         name: "Java Backend",
-        icon: Coffee,
-        accentIcon: Server,
         subskills: ["Java", "Spring Boot", "REST APIs", "JPA"],
       },
       {
         name: "Data Layer",
-        icon: Database,
-        accentIcon: Code2,
         subskills: ["MySQL", "SQL Server", "DynamoDB", "Data Validation"],
       },
     ]
@@ -185,14 +99,10 @@ export const skillCategories = [
     skills: [
       {
         name: "Frontend UI",
-        icon: Atom,
-        accentIcon: Globe,
         subskills: ["React", "Tailwind CSS", "JavaScript", "Responsive Design"],
       },
       {
         name: "Interface Craft",
-        icon: AppWindow,
-        accentIcon: Sparkles,
         subskills: ["Component Design", "UI States", "Motion Polish"],
       },
     ]
@@ -202,14 +112,10 @@ export const skillCategories = [
     skills: [
       {
         name: "DevOps",
-        icon: GitBranch,
-        accentIcon: GitFork,
         subskills: ["Git", "GitHub", "Postman", "Jira", "Docker"],
       },
       {
         name: "Cloud Foundations",
-        icon: Cloud,
-        accentIcon: Server,
         subskills: ["AWS", "AWS Lambda", "API Gateway", "DynamoDB", "S3", "EC2", "IAM", "Cognito", "Amplify"],
       },
     ]
@@ -219,14 +125,10 @@ export const skillCategories = [
     skills: [
       {
         name: "Industrial Systems",
-        icon: Factory,
-        accentIcon: Cpu,
         subskills: ["PLC", "OPC UA", "Industrial Automation", "Production Systems"],
       },
       {
         name: "Inspection Workflows",
-        icon: ClipboardCheck,
-        accentIcon: Database,
         subskills: ["Inspection Systems", "Machine-Data Workflows", "SQL Server", "Data Validation"],
       },
     ]
@@ -236,14 +138,10 @@ export const skillCategories = [
     skills: [
       {
         name: "AI-Assisted Development",
-        icon: Bot,
-        accentIcon: BrainCircuit,
         subskills: ["Cursor", "Codex", "Claude"],
       },
       {
         name: "Local AI Workflows",
-        icon: Sparkles,
-        accentIcon: Bot,
         subskills: ["Local/Offline LLMs", "Prompt Design", "Research Support"],
       },
     ]

@@ -1,247 +1,191 @@
 import { useEffect, useState } from "react";
-import { AnimatePresence, m as motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, m as motion } from "framer-motion";
+import { Menu, Moon, Sun, X } from "lucide-react";
 import { navLinks } from "../data/portfolioData";
-import {
-  BriefcaseBusiness,
-  Code2,
-  FileText,
-  Home,
-  Layers3,
-  Menu,
-  Moon,
-  Route,
-  Send,
-  Sun,
-  X,
-} from "lucide-react";
 import { scrollToSectionById } from "../utils/anchorScroll";
+import { smoothEase } from "../utils/motion";
 
-const navIconMap = {
-  hero: Home,
-  experience: BriefcaseBusiness,
-  about: Route,
-  skills: Code2,
-  projects: Layers3,
-  resume: FileText,
-  contact: Send,
-};
+const sectionLinks = navLinks.filter((link) => link.id !== "hero");
 
 function Navbar({ darkMode, onToggleTheme }) {
   const [activeSection, setActiveSection] = useState("hero");
   const [menuOpen, setMenuOpen] = useState(false);
-  const reduceMotion = useReducedMotion();
+  const [scrolled, setScrolled] = useState(false);
 
   const handleNavClick = (event, id) => {
     event.preventDefault();
     window.history.pushState(null, "", id === "hero" ? window.location.pathname : `#${id}`);
-
+    setMenuOpen(false);
     if (id === "hero") {
       window.scrollTo({ top: 0, left: 0, behavior: "smooth" });
-      document.documentElement.scrollTop = 0;
-      document.body.scrollTop = 0;
       setActiveSection("hero");
-      setMenuOpen(false);
       return;
     }
-
     scrollToSectionById(id, "smooth");
-    setMenuOpen(false);
   };
 
+  // Track which section is under the top third of the viewport.
   useEffect(() => {
     const ids = navLinks.map((link) => link.id);
     let ticking = false;
-    let lastSection = null;
 
-    const updateActiveSection = () => {
-      const viewportAnchor = window.innerHeight * 0.28;
-      let currentSection = ids[0];
-      let closestDistance = Number.POSITIVE_INFINITY;
-
-      ids.forEach((id, index) => {
+    const update = () => {
+      setScrolled(window.scrollY > 8);
+      const anchor = window.innerHeight * 0.3;
+      let current = ids[0];
+      for (const id of ids) {
         const element = document.getElementById(id);
-        if (!element) return;
-
-        const rect = element.getBoundingClientRect();
-        const distance = Math.abs(rect.top - viewportAnchor);
-        const sectionInView =
-          rect.top <= viewportAnchor && rect.bottom >= viewportAnchor;
-
-        if (sectionInView) {
-          currentSection = id;
-          closestDistance = -1;
-          return;
-        }
-
-        if (closestDistance !== -1 && distance < closestDistance) {
-          closestDistance = distance;
-          currentSection = id;
-        }
-
-        if (
-          index === ids.length - 1 &&
-          window.innerHeight + window.scrollY >= document.body.offsetHeight - 16
-        ) {
-          currentSection = ids[ids.length - 1];
-        }
-      });
-
-      // Close the mobile menu once the visitor scrolls into a different section.
-      if (currentSection !== lastSection) {
-        lastSection = currentSection;
-        setMenuOpen(false);
+        if (element && element.getBoundingClientRect().top <= anchor) current = id;
       }
-      setActiveSection(currentSection);
+      if (window.innerHeight + window.scrollY >= document.body.offsetHeight - 16) {
+        current = ids[ids.length - 1];
+      }
+      setActiveSection(current);
     };
 
     const onScroll = () => {
       if (ticking) return;
       ticking = true;
       window.requestAnimationFrame(() => {
-        updateActiveSection();
+        update();
         ticking = false;
       });
     };
 
-    updateActiveSection();
+    update();
     window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", updateActiveSection);
-
+    window.addEventListener("resize", update);
     return () => {
       window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", updateActiveSection);
+      window.removeEventListener("resize", update);
     };
   }, []);
 
+  // Full-screen mobile menu: lock page scroll and close on Escape.
+  useEffect(() => {
+    if (!menuOpen) return undefined;
+    const onKey = (event) => event.key === "Escape" && setMenuOpen(false);
+    document.documentElement.style.overflow = "hidden";
+    window.addEventListener("keydown", onKey);
+    return () => {
+      document.documentElement.style.overflow = "";
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [menuOpen]);
+
+  const themeLabel = darkMode ? "Switch to light theme" : "Switch to dark theme";
+
   return (
-    <motion.header
-      initial={{ y: reduceMotion ? 0 : -28, opacity: 0 }}
-      animate={{ y: 0, opacity: 1 }}
-      transition={{ duration: reduceMotion ? 0.2 : 0.56, ease: [0.22, 1, 0.36, 1] }}
-      className="sticky top-0 z-50 px-0"
-    >
-      <nav className="navbar-panel glass-panel flex items-center justify-between gap-4 px-3 py-2.5 md:px-4">
-        <a
-          href="#hero"
-          onClick={(event) => handleNavClick(event, "hero")}
-          className="navbar-brand group flex items-center gap-3 rounded-sm focus-ring"
+    <>
+      <header
+        data-site-header
+        className={`fixed inset-x-0 top-0 z-50 transition-colors duration-300 ${
+          scrolled || menuOpen
+            ? "border-b border-line bg-bg/85 backdrop-blur-md"
+            : "border-b border-transparent"
+        }`}
+      >
+        <nav
+          aria-label="Main"
+          className="mx-auto flex h-16 max-w-[90rem] items-center justify-between gap-6 px-5 sm:px-8 lg:px-12"
         >
-          <img
-            src="/sp-logo-112.webp"
-            width="56"
-            height="56"
-            alt="SP Logo"
-            className="h-10 w-10 object-contain transition-transform duration-300 group-hover:rotate-3 group-hover:scale-105 sm:w-14"
-          />
-          <span className="navbar-brand-name hidden font-heading text-lg font-semibold text-ink dark:text-paper sm:block">
-            Shivam <span className="text-accent">Pisal</span>
-          </span>
-        </a>
+          <a
+            href="#hero"
+            onClick={(event) => handleNavClick(event, "hero")}
+            className="text-base font-semibold tracking-tight"
+          >
+            Shivam Pisal<span className="text-brand">.</span>
+          </a>
 
-        <div className="navbar-links hidden items-center gap-2 md:flex">
-          {navLinks.map((link) => {
-            const NavIcon = navIconMap[link.id] ?? Home;
+          <ul className="hidden items-center gap-7 md:flex">
+            {sectionLinks.map((link) => {
+              const active = activeSection === link.id;
+              return (
+                <li key={link.id}>
+                  <a
+                    href={`#${link.id}`}
+                    aria-current={active ? "location" : undefined}
+                    onClick={(event) => handleNavClick(event, link.id)}
+                    className={`link-underline py-1 text-sm transition-colors ${
+                      active ? "text-fg" : "text-muted hover:text-fg"
+                    }`}
+                  >
+                    {link.label}
+                  </a>
+                </li>
+              );
+            })}
+          </ul>
 
-            return (
-            <a
-              key={link.id}
-              href={`#${link.id}`}
-              aria-current={activeSection === link.id ? "location" : undefined}
-              onClick={(event) => handleNavClick(event, link.id)}
-            className={`navbar-link group relative rounded-sm px-3 py-2 text-sm font-medium transition duration-300 focus-ring ${
-                activeSection === link.id
-                  ? "font-semibold text-ink dark:text-paper"
-                  : "text-ink/70 hover:text-ink dark:text-paper/65 dark:hover:text-paper"
-              }`}
+          <div className="flex items-center gap-1">
+            <button
+              type="button"
+              onClick={onToggleTheme}
+              aria-label={themeLabel}
+              title={themeLabel}
+              className="grid size-10 place-items-center rounded-full text-muted transition-colors hover:bg-fg/6 hover:text-fg"
             >
-              {activeSection === link.id && (
-                <motion.span
-                  layoutId="nav-active-pill"
-                  className="absolute inset-0 rounded-sm bg-accent/12 inset-shadow-ring-accent"
-                  transition={{ type: "spring", stiffness: 360, damping: 32 }}
-                />
+              {darkMode ? (
+                <Sun size={18} aria-hidden="true" />
+              ) : (
+                <Moon size={18} aria-hidden="true" />
               )}
-              <span className="navbar-link-content relative z-10 inline-flex items-center gap-2">
-                <NavIcon size={15} strokeWidth={1.8} className={`navbar-link-icon ${activeSection === link.id ? "text-accent" : "text-current/65"}`} />
-                {link.label}
-              </span>
-              <span className="absolute left-4 right-4 bottom-1 h-px origin-left scale-x-0 bg-gradient-to-r from-accent via-accent-soft to-accent transition-transform duration-300 group-hover:scale-x-100" />
-              {activeSection === link.id && (
-                <motion.span
-                  layoutId="nav-underline"
-                  className="absolute left-4 right-4 bottom-1 h-px bg-gradient-to-r from-accent via-accent-soft to-steel"
-                  transition={{ type: "spring", stiffness: 380, damping: 34 }}
-                />
+            </button>
+            <button
+              type="button"
+              onClick={() => setMenuOpen((open) => !open)}
+              aria-label={menuOpen ? "Close menu" : "Open menu"}
+              aria-expanded={menuOpen}
+              aria-controls="mobile-menu"
+              className="grid size-10 place-items-center rounded-full transition-colors hover:bg-fg/6 md:hidden"
+            >
+              {menuOpen ? (
+                <X size={20} aria-hidden="true" />
+              ) : (
+                <Menu size={20} aria-hidden="true" />
               )}
-            </a>
-            );
-          })}
-        </div>
+            </button>
+          </div>
+        </nav>
+      </header>
 
-        <div className="flex items-center gap-2">
-          <button
-            type="button"
-            onClick={onToggleTheme}
-            className="interactive-ring flex h-11 w-11 items-center justify-center rounded-full border border-accent/25 bg-paper/70 text-ink transition focus-ring dark:bg-ink/65 dark:text-paper"
-            aria-label={darkMode ? "Switch to light theme" : "Switch to dark theme"}
-          >
-            {darkMode ? <Sun size={18} /> : <Moon size={18} />}
-          </button>
-
-          <button
-            type="button"
-            onClick={() => setMenuOpen((open) => !open)}
-            className="interactive-ring flex h-11 w-11 items-center justify-center rounded-full border border-accent/25 bg-paper/70 text-ink transition focus-ring dark:bg-ink/65 dark:text-paper md:hidden"
-            aria-label="Toggle menu"
-            aria-expanded={menuOpen}
-          >
-            {menuOpen ? <X size={18} /> : <Menu size={18} />}
-          </button>
-        </div>
-      </nav>
-
+      {/* Sibling of <header>, not a child: the header's backdrop-blur would make it the
+        containing block for this fixed overlay and clip it to 64px. */}
       <AnimatePresence>
         {menuOpen && (
           <motion.div
-            initial={{ opacity: 0, y: reduceMotion ? 0 : -12 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: reduceMotion ? 0 : -12 }}
-            transition={{ duration: reduceMotion ? 0.16 : 0.28, ease: [0.22, 1, 0.36, 1] }}
-            className="md:hidden"
+            id="mobile-menu"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.2 }}
+            className="fixed inset-x-0 bottom-0 top-16 z-40 overflow-y-auto bg-bg px-5 pb-10 pt-6 sm:px-8 md:hidden"
           >
-            <div className="glass-panel mx-2 mt-2 overflow-hidden rounded-lg px-3 py-3">
-              {navLinks.map((link, index) => (
-                <motion.a
+            <ul className="flex flex-col">
+              {sectionLinks.map((link, index) => (
+                <motion.li
                   key={link.id}
-                  initial={{ opacity: 0, y: reduceMotion ? 0 : 10 }}
+                  initial={{ opacity: 0, y: 16 }}
                   animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.24, delay: reduceMotion ? 0 : index * 0.035, ease: [0.22, 1, 0.36, 1] }}
-                  href={`#${link.id}`}
-                  aria-current={activeSection === link.id ? "location" : undefined}
-                  onClick={(event) => handleNavClick(event, link.id)}
-                  className={`flex items-center justify-between rounded-sm px-4 py-3 text-sm font-medium transition focus-ring ${
-                    activeSection === link.id
-                      ? "bg-accent/12 text-ink dark:text-paper"
-                      : "text-ink/70 hover:bg-white/40 dark:text-paper/72 dark:hover:bg-white/5"
-                  }`}
+                  transition={{ duration: 0.35, delay: index * 0.04, ease: smoothEase }}
+                  className="border-b border-line"
                 >
-                  <span className="inline-flex items-center gap-3">
-                    {(() => {
-                      const NavIcon = navIconMap[link.id] ?? Home;
-                      return <NavIcon size={16} className={activeSection === link.id ? "text-accent" : "text-current/65"} />;
-                    })()}
+                  <a
+                    href={`#${link.id}`}
+                    aria-current={activeSection === link.id ? "location" : undefined}
+                    onClick={(event) => handleNavClick(event, link.id)}
+                    className="flex items-baseline justify-between py-4 text-4xl font-semibold tracking-headline"
+                  >
                     {link.label}
-                  </span>
-                  {activeSection === link.id && (
-                    <span className="h-2 w-2 rounded-full bg-accent shadow-glow" />
-                  )}
-                </motion.a>
+                    <span className="label text-muted tabular-nums">0{index + 1}</span>
+                  </a>
+                </motion.li>
               ))}
-            </div>
+            </ul>
           </motion.div>
         )}
       </AnimatePresence>
-    </motion.header>
+    </>
   );
 }
 

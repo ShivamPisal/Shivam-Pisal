@@ -1,380 +1,127 @@
-import { useEffect, useState } from "react";
-import { m as motion, useReducedMotion } from "framer-motion";
-import {
-  ArrowRight,
-  BadgeCheck,
-  Cloud,
-  Download,
-  Layers3,
-  MapPin,
-  ShieldCheck,
-} from "lucide-react";
-import {
-  heroTechItems,
-  heroSkillTickerItems,
-  subskillMeta,
-  heroPillMeta,
-  heroImage,
-  resumeFile,
-} from "../data/sectionMeta";
+import { m as motion } from "framer-motion";
+import { ArrowDown, ArrowUpRight } from "lucide-react";
 import Reveal, { heroItemVariants } from "../components/Reveal";
+import { heroImage, resumeFile } from "../data/sectionMeta";
+
+const facts = [
+  { term: "Now", detail: "Software Engineer at CloudTrim Technologies, since Mar 2026" },
+  { term: "Focus", detail: "Backend systems, cloud workflows, industrial software" },
+  {
+    term: "Stack",
+    detail: "Java · Spring Boot · React · AWS · SQL Server · Docker · PLC / OPC UA",
+  },
+];
 
 function HeroSection() {
-  const reduceMotion = useReducedMotion();
-  const [stableMobileHero, setStableMobileHero] = useState(false);
-
-  useEffect(() => {
-    const mediaQuery = window.matchMedia("(max-width: 767px), (pointer: coarse)");
-    const updateStableHero = () => setStableMobileHero(mediaQuery.matches);
-
-    updateStableHero();
-    mediaQuery.addEventListener("change", updateStableHero);
-
-    return () => mediaQuery.removeEventListener("change", updateStableHero);
-  }, []);
-
-  const shouldDisableHeroBlur = stableMobileHero;
-
   return (
-    <section
+    <Reveal
+      as="section"
       id="hero"
-      className="hero-section section-shell surface-soft animated-border relative isolate overflow-hidden rounded-lg px-4 py-6 sm:px-6 md:px-7 lg:px-9 xl:px-10"
+      eager
+      className="mx-auto max-w-[90rem] px-5 pb-16 pt-24 sm:px-8 md:pt-28 lg:px-12 lg:pb-24"
     >
-      <div className="section-aurora" />
-      <div className="glass-panel absolute inset-0 -z-20 rounded-lg" />
-      <div className="absolute inset-0 -z-10 overflow-hidden rounded-lg">
-        <div className="absolute inset-0 soft-grid opacity-45 dark:opacity-30" />
-        <div className="absolute left-0 top-0 h-full w-24 bg-gradient-to-r from-accent/14 to-transparent" />
-        <div className="absolute bottom-0 right-0 h-24 w-full bg-gradient-to-t from-steel/12 to-transparent" />
-        <div className="absolute inset-0 bg-sheen-hero" />
+      {/* Status row */}
+      <motion.div
+        variants={heroItemVariants}
+        className="label flex flex-wrap items-center gap-x-8 gap-y-2 text-muted"
+      >
+        <span>Software Engineer — CloudTrim Technologies</span>
+        <span>Pune, India</span>
+        <span className="inline-flex items-center gap-2 text-fg">
+          <span className="relative flex size-2">
+            <span className="absolute inline-flex size-full animate-ping rounded-full bg-emerald-500 opacity-60 motion-reduce:hidden" />
+            <span className="relative inline-flex size-2 rounded-full bg-emerald-500" />
+          </span>
+          Open to opportunities
+        </span>
+      </motion.div>
+
+      {/* Name, with the photo beside it on desktop */}
+      <div className="mt-8 md:mt-10 lg:grid lg:grid-cols-12 lg:items-end lg:gap-8">
+        <motion.h1
+          variants={heroItemVariants}
+          className="text-display font-bold tracking-display lg:col-span-8"
+        >
+          Shivam
+          <br />
+          Pisal<span className="text-brand">.</span>
+        </motion.h1>
+        <motion.figure
+          variants={heroItemVariants}
+          className="relative mt-10 w-full max-w-[15rem] overflow-hidden rounded-lg bg-surface sm:max-w-xs lg:col-span-4 lg:mt-0 lg:max-w-none lg:justify-self-end"
+        >
+          <img
+            src={heroImage.src}
+            srcSet={heroImage.srcSet}
+            sizes="(min-width: 1440px) 400px, (min-width: 1024px) 28vw, (min-width: 640px) 448px, 90vw"
+            width="896"
+            height="1243"
+            fetchPriority="high"
+            decoding="async"
+            alt="Shivam Pisal"
+            className="mx-auto block aspect-[4/5] h-auto w-full object-contain object-bottom"
+          />
+        </motion.figure>
       </div>
 
-      <div className="grid items-center gap-7 md:gap-8 lg:grid-cols-[minmax(0,1.08fr)_minmax(20rem,0.92fr)]">
-        <Reveal
-          as="div"
-          amount={0.15}
-          eager
-          className="relative z-10 order-2 text-center lg:order-1 lg:-translate-y-4 lg:text-left xl:-translate-y-5"
-        >
-          <motion.h1
-            variants={heroItemVariants}
-            className="font-heading text-hero font-extrabold leading-[0.94] text-balance sm:text-hero-md lg:text-hero-lg"
-          >
-            <span className="text-ink dark:text-white">Shivam</span>{" "}
-            <span className="text-accent">Pisal</span>
-          </motion.h1>
-
+      <div className="mt-10 grid gap-10 border-t border-line pt-8 md:mt-14 lg:grid-cols-12 lg:gap-8">
+        <div className="lg:col-span-7">
           <motion.p
             variants={heroItemVariants}
-            className="mt-3 inline-flex items-center justify-center gap-2 rounded-full border border-accent/22 bg-white/68 px-4 py-2 text-base font-semibold text-ink shadow-raised dark:bg-white/[0.05] dark:text-paper sm:text-lg lg:justify-start"
+            className="max-w-2xl text-lead font-medium tracking-tight text-balance"
           >
-            <ShieldCheck size={22} className="text-accent" />
-            AI-Assisted Software Engineer
+            AI-assisted software engineer building clean software for{" "}
+            <span className="text-brand">web, cloud, and industry</span>.
           </motion.p>
-
-          <motion.div
-            variants={heroItemVariants}
-            className="mt-3 flex justify-center lg:justify-start"
-          >
-            <p className="max-w-xl text-pretty font-heading text-2xl font-semibold leading-tight text-ink dark:text-paper sm:text-[1.65rem]">
-              Building clean, AI-assisted software for web, cloud, and
-              industry.
-            </p>
-          </motion.div>
-
           <motion.p
             variants={heroItemVariants}
-            className="mx-auto mt-3 max-w-2xl text-center text-base leading-7 text-ink/78 dark:text-paper/72 lg:mx-0 lg:text-left xl:text-[1.05rem] xl:leading-7"
+            className="mt-5 max-w-xl text-base leading-7 text-muted"
           >
-            Software Engineer with 1+ year of experience building full-stack,
-            cloud, and industrial software using Java, Spring Boot, React,
-            SQL, and AWS. I use AI-assisted tools like Cursor, Codex, and
-            Claude to improve development speed, debugging, and real-world
-            problem solving.
+            1+ year building full-stack, cloud, and industrial software with Java, Spring Boot,
+            React, SQL, and AWS. I use AI-assisted tools like Cursor, Codex, and Claude to move
+            faster on development, debugging, and real-world problem solving.
           </motion.p>
 
-          <motion.div
-            variants={heroItemVariants}
-            className="mt-3.5 flex justify-center lg:justify-start"
-          >
-            <div className="hero-divider" />
-          </motion.div>
-
-          <motion.div
-            variants={heroItemVariants}
-            className="mt-3 flex flex-wrap justify-center gap-2 lg:justify-start"
-          >
-            {heroTechItems.map((item) => {
-              const meta = heroPillMeta[item];
-              const ItemIcon = meta?.icon ?? BadgeCheck;
-
-              return (
-                <span
-                  key={item}
-                  className="chip-soft-color inline-flex items-center gap-2 rounded-full border border-accent/18 bg-white/58 px-3 py-1.5 text-xs font-semibold uppercase tracking-label text-ink/78 transition hover:border-accent/36 hover:bg-white/78 dark:bg-white/[0.04] dark:text-paper/78"
-                >
-                  <span
-                    className={`inline-flex h-5 w-5 items-center justify-center rounded-full border ${meta?.badgeClassName ?? "bg-accent/10 border-accent/20"}`}
-                  >
-                    <ItemIcon
-                      size={11}
-                      className={meta?.iconClassName ?? "text-accent"}
-                    />
-                  </span>
-                  {item}
-                </span>
-              );
-            })}
-          </motion.div>
-
-          <motion.div
-            variants={heroItemVariants}
-            className="mt-3.5 flex flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:justify-center lg:justify-start"
-          >
+          <motion.div variants={heroItemVariants} className="mt-8 flex flex-wrap gap-3">
             <a
               href="#projects"
-              className="interactive-ring animated-border btn-gradient-primary inline-flex w-full items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-semibold uppercase tracking-label transition duration-300 sm:w-auto"
+              className="group inline-flex items-center gap-2 rounded-full bg-fg px-6 py-3.5 text-sm font-medium text-bg transition-transform hover:-translate-y-0.5"
             >
-              View Projects
-              <ArrowRight size={18} />
+              Selected work
+              <ArrowDown
+                size={16}
+                aria-hidden="true"
+                className="transition-transform group-hover:translate-y-0.5"
+              />
             </a>
             <a
               href={resumeFile}
               download="Shivam-Pisal-Resume.pdf"
-              className="interactive-ring btn-soft-accent inline-flex w-full items-center justify-center gap-2 rounded-full border px-5 py-3 text-sm font-semibold uppercase tracking-label transition duration-300 sm:w-auto"
+              className="group inline-flex items-center gap-2 rounded-full border border-line px-6 py-3.5 text-sm font-medium transition-colors hover:border-fg"
             >
-              <Download size={18} />
-              Download Resume
+              Download résumé
+              <ArrowUpRight
+                size={16}
+                aria-hidden="true"
+                className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+              />
             </a>
           </motion.div>
+        </div>
 
-          <motion.div
-            variants={heroItemVariants}
-            className="mt-4 grid gap-2 border-t border-accent/12 pt-3 sm:grid-cols-3"
-          >
-            {[
-              { label: "Focus", value: "Real-World Software" },
-              { label: "Approach", value: "AI-Assisted Engineering" },
-              { label: "Based In", value: "Pune, India" },
-            ].map((item) => (
-              <div
-                key={item.label}
-                className="rounded-lg border border-accent/14 bg-white/42 px-3 py-2.5 dark:bg-white/[0.025]"
-              >
-                <p className="text-micro uppercase tracking-caps text-ink/65 dark:text-paper/45">
-                  {item.label}
-                </p>
-                <p className="mt-1.5 text-sm font-semibold leading-snug text-ink dark:text-paper">
-                  {item.value}
-                </p>
-              </div>
-            ))}
-          </motion.div>
-
-          <motion.div
-            variants={heroItemVariants}
-            className="premium-card mt-3 hidden overflow-hidden rounded-lg border border-accent/18 bg-white/52 p-2 shadow-raised backdrop-blur-sm dark:bg-white/[0.035] lg:block"
-          >
-            <div className="flex items-center">
-              <div className="relative min-w-0 flex-1 overflow-hidden">
-                <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-8 bg-gradient-to-r from-white/80 to-transparent dark:from-night/80" />
-                <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-8 bg-gradient-to-l from-white/80 to-transparent dark:from-night/80" />
-                <motion.div
-                  className="flex w-max items-center gap-3"
-                  animate={
-                    reduceMotion
-                      ? undefined
-                      : {
-                          x: ["0%", "-50%"],
-                        }
-                  }
-                  transition={{
-                    duration: 22,
-                    repeat: Infinity,
-                    ease: "linear",
-                  }}
-                >
-                  {[...heroSkillTickerItems, ...heroSkillTickerItems].map(
-                    (skill, index) => {
-                      const meta = subskillMeta[skill];
-                      const SkillIcon = meta?.icon ?? BadgeCheck;
-
-                      return (
-                        <span
-                          key={`${skill}-${index}`}
-                          className="inline-flex h-9 min-w-9 items-center justify-center rounded-md border border-accent/18 bg-white/70 px-2 text-ink shadow-raised-sm dark:bg-white/[0.055] dark:text-paper"
-                          title={skill}
-                        >
-                          <SkillIcon
-                            size={18}
-                            className={meta?.iconClassName ?? "text-accent"}
-                          />
-                        </span>
-                      );
-                    },
-                  )}
-                </motion.div>
-              </div>
-            </div>
-          </motion.div>
-
-          <motion.div
-            variants={heroItemVariants}
-            className="premium-card glass-panel mt-8 w-full rounded-lg p-4 text-left sm:p-5 lg:hidden"
-          >
-            <div className="flex flex-wrap items-center justify-between gap-3">
-              <div>
-                <p className="text-xs uppercase tracking-eyebrow-wide text-ink/68 dark:text-paper/45">
-                  Profile Snapshot
-                </p>
-                <p className="mt-2 font-heading text-xl font-semibold text-ink dark:text-paper sm:text-2xl">
-                  AI-Assisted Software Engineer
-                </p>
-              </div>
-              <span className="rounded-md border border-accent/20 bg-accent/12 px-3 py-1 text-xs font-semibold uppercase tracking-caps text-accent">
-                Available
-              </span>
-            </div>
-            <div className="mt-4 grid gap-3 text-sm text-ink/86 dark:text-paper/72">
-              <div className="flex items-center gap-3">
-                <BadgeCheck size={16} className="text-accent" />
-                Backend engineering with Java and Spring Boot
-              </div>
-              <div className="flex items-center gap-3">
-                <Layers3 size={16} className="text-accent" />
-                React interfaces with practical UI states
-              </div>
-              <div className="flex items-center gap-3">
-                <Cloud size={16} className="text-accent" />
-                AWS, SQL, and industrial software workflows
-              </div>
-              <div className="flex items-center gap-3">
-                <MapPin size={16} className="text-accent" />
-                Pune, Maharashtra
-              </div>
-            </div>
-          </motion.div>
-        </Reveal>
-
-        <Reveal
-          as="div"
-          amount={0.15}
-          eager
-          className="relative z-10 order-1 lg:order-2"
+        <motion.dl
+          variants={heroItemVariants}
+          className="grid gap-6 text-sm sm:grid-cols-3 lg:col-span-4 lg:col-start-9 lg:grid-cols-1 lg:gap-5"
         >
-          <motion.div
-            variants={heroItemVariants}
-            className="relative mx-auto flex w-full max-w-[32rem] flex-col items-center justify-center py-2 text-center lg:max-w-[30rem] xl:max-w-[32rem]"
-          >
-            <div className="pointer-events-none absolute inset-x-0 top-2 z-0 hidden h-[19rem] sm:top-4 sm:h-[24rem]">
-              {heroTechItems.map((item, index) => {
-                const meta = heroPillMeta[item];
-                const FloatingIcon = meta?.icon ?? BadgeCheck;
-                const positions = [
-                  "-left-1 top-10 sm:left-2 sm:top-10",
-                  "-right-1 top-16 sm:right-4 sm:top-20",
-                  "left-1 bottom-14 sm:left-0 sm:bottom-24",
-                  "right-2 bottom-10 sm:right-8 sm:bottom-14",
-                  "left-1/2 top-1 -translate-x-1/2",
-                ];
-
-                return (
-                  <motion.span
-                    key={item}
-                    className={`hero-floating-badge absolute ${positions[index]} inline-flex h-9 w-9 items-center justify-center rounded-lg border border-accent/18 bg-white/75 text-accent shadow-raised dark:bg-black/35 sm:h-11 sm:w-11 sm:bg-white/70 sm:dark:bg-white/[0.06] ${shouldDisableHeroBlur ? "" : "backdrop-blur-md"}`}
-                    animate={
-                      reduceMotion
-                        ? undefined
-                        : {
-                            y: [0, index % 2 === 0 ? -8 : 8, 0],
-                            rotate: [0, index % 2 === 0 ? 3 : -3, 0],
-                          }
-                    }
-                    transition={{
-                      duration: 4.2 + index * 0.35,
-                      repeat: Infinity,
-                      ease: "easeInOut",
-                    }}
-                    whileHover={reduceMotion ? undefined : { y: -4, rotate: 2 }}
-                  >
-                    <FloatingIcon
-                      size={16}
-                      className={meta?.iconClassName ?? "text-accent"}
-                    />
-                  </motion.span>
-                );
-              })}
+          {facts.map(({ term, detail }) => (
+            <div key={term} className="border-t border-line pt-3">
+              <dt className="label text-muted">{term}</dt>
+              <dd className="mt-1.5 leading-6">{detail}</dd>
             </div>
-            <motion.div
-              className="hero-photo-frame relative z-10 mx-auto flex aspect-square w-full max-w-[20rem] items-end justify-center sm:max-w-[23rem] md:max-w-[26rem] lg:max-w-[27rem] xl:max-w-[29rem]"
-              initial={{ scale: 0.96, y: -12 }}
-              animate={
-                reduceMotion
-                  ? { scale: 1, y: -10 }
-                  : {
-                      scale: 1,
-                      y: [-10, -16, -10],
-                    }
-              }
-              transition={
-                reduceMotion
-                  ? { duration: 0 }
-                  : {
-                      scale: { duration: 0.45, delay: 0.1 },
-                      y: { duration: 4.8, repeat: Infinity, ease: "easeInOut" },
-                    }
-              }
-            >
-              <img
-                src={heroImage.src}
-                srcSet={heroImage.srcSet}
-                sizes="(min-width: 1024px) 448px, 80vw"
-                width="896"
-                height="1243"
-                fetchPriority="high"
-                decoding="async"
-                alt="Shivam Pisal"
-                className="relative z-10 h-full w-full object-contain object-bottom opacity-95 drop-shadow-photo"
-              />
-            </motion.div>
-
-            <div className="premium-card glass-panel absolute -bottom-2 left-1/2 z-20 hidden w-[min(98%,29rem)] -translate-x-1/2 rounded-lg p-3 text-left shadow-float sm:p-4 lg:block">
-              <div className="flex flex-wrap items-center justify-between gap-3">
-                <div>
-                  <p className="text-eyebrow uppercase tracking-eyebrow text-ink/68 dark:text-paper/45">
-                    Profile Snapshot
-                  </p>
-                  <p className="mt-1.5 font-heading text-lg font-semibold text-ink dark:text-paper sm:text-xl">
-                    AI-Assisted Software Engineer
-                  </p>
-                </div>
-                <span className="rounded-md border border-accent/20 bg-accent/12 px-3 py-1 text-eyebrow font-semibold uppercase tracking-label text-accent">
-                  Available
-                </span>
-              </div>
-              <div className="mt-3 grid gap-2 text-xs leading-5 text-ink/86 dark:text-paper/72 xl:text-sm">
-                <div className="flex items-center gap-3">
-                  <BadgeCheck size={16} className="text-accent" />
-                  Backend engineering with Java and Spring Boot
-                </div>
-                <div className="flex items-center gap-3">
-                  <Layers3 size={16} className="text-accent" />
-                  React interfaces with practical UI states
-                </div>
-                <div className="flex items-center gap-3">
-                  <Cloud size={16} className="text-accent" />
-                  AWS, SQL, and industrial software workflows
-                </div>
-                <div className="flex items-center gap-3">
-                  <MapPin size={16} className="text-accent" />
-                  Pune, Maharashtra
-                </div>
-              </div>
-            </div>
-          </motion.div>
-        </Reveal>
+          ))}
+        </motion.dl>
       </div>
-    </section>
+    </Reveal>
   );
 }
 

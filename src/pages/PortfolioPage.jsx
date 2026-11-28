@@ -1,23 +1,22 @@
 import HeroSection from "../sections/HeroSection";
-import ExperienceSection from "../sections/ExperienceSection";
-import JourneySection from "../sections/JourneySection";
-import SkillsSection from "../sections/SkillsSection";
 import ProjectsSection from "../sections/ProjectsSection";
+import ExperienceSection from "../sections/ExperienceSection";
+import SkillsSection from "../sections/SkillsSection";
+import JourneySection from "../sections/JourneySection";
 import ResumeSection from "../sections/ResumeSection";
 import ContactSection from "../sections/ContactSection";
 
 // Sections are imported directly (not React.lazy): the page is prerendered at
-// build time, and lazy sections inside a Suspense boundary hydrate late, which
-// left buttons and the contact form unresponsive for several seconds.
-// Together the sections are only ~11 KB gzipped.
+// build time, and lazy sections inside a Suspense boundary hydrate late.
+// Order: work first, because that's what visitors come for.
 function PortfolioPage() {
   return (
-    <main id="main" tabIndex={-1} className="mx-auto flex outline-none w-full max-w-7xl flex-col gap-8 px-4 pb-20 pt-2 sm:px-6 lg:gap-10 lg:px-12">
+    <main id="main" tabIndex={-1} className="outline-none">
       <HeroSection />
-      <ExperienceSection />
-      <JourneySection />
-      <SkillsSection />
       <ProjectsSection />
+      <ExperienceSection />
+      <SkillsSection />
+      <JourneySection />
       <ResumeSection />
       <ContactSection />
     </main>

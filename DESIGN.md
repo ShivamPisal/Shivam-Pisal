@@ -1,112 +1,69 @@
-# Design System
+# Design System — Bold Editorial
 
-The single source of truth for colors, type, elevation and radii is the `@theme` block at the top of [`src/index.css`](src/index.css). Every token there becomes a Tailwind utility automatically (`--color-accent` → `text-accent`, `bg-accent/10`, `border-accent/20` …).
+Big confident type, warm paper and ink, one violet accent, hairline rules instead of boxes. The tokens live in the `@theme` blocks at the top of [`src/index.css`](src/index.css), and every token becomes a Tailwind utility.
 
-**Rule:** components use tokens, never raw values. No `#hex`, `rgba()` or `[...]` arbitrary colors in JSX/JS. If a new color, shadow or size is needed, add a token first.
+**Rules**
+- Components use tokens, never raw colors.
+- Hierarchy comes from **size and space**, not from cards, shadows or gradients.
+- Use the accent sparingly: links, numbers, the period after the name.
 
 ## Color
 
-### Core palette
+The theme-switching tokens are defined once in `:root` (light) and `.dark`, so a component writes `text-fg` and both themes work. You never need `dark:` pairs for these.
 
-| Token | Value | Use |
-|---|---|---|
-| `accent` | `#7c6ee6` | Brand violet: CTAs, links, active states, highlights, focus |
-| `accent-soft` | `#c7d2fe` | Accent on dark backgrounds |
-| `ink` | `#111827` | Primary text in light mode; base tone for shadows and borders |
-| `ink-soft` | `#374151` | Secondary text |
-| `ink-muted` | `#6b7280` | Captions, meta text |
-| `paper` | `#f4f7fb` | Primary text in dark mode; light surfaces |
-| `steel` | `#5b6473` | Neutral secondary accent |
-| `night` | `#121a2a` | Raised surface in dark mode |
+| Utility | Light | Dark | Use |
+|---|---|---|---|
+| `bg-bg` | `#f4f2ee` paper | `#0e0e10` | Page background |
+| `bg-surface` | `#e9e6e0` | `#18181b` | Image frames, quiet panels |
+| `text-fg` | `#141414` ink | `#efede8` | Primary text, solid buttons (`bg-fg text-bg`) |
+| `text-muted` | `#5c5a55` (6.1:1) | `#a3a19b` (7.6:1) | Secondary text, labels |
+| `border-line` | ink 14% | paper 14% | Hairline rules and borders |
+| `text-brand` | `#5b4dd0` (6.0:1) | `#a69cf6` (7.2:1) | The accent: links, numbers, highlights |
 
-Text pairs follow one pattern: `text-ink dark:text-paper`, with opacity for hierarchy (`text-ink/70 dark:text-paper/60`).
-
-Tints come from opacity modifiers, not new colors: `bg-accent/10`, `border-accent/18`.
-
-### Category colors
-
-Skill and project badges use Tailwind's own palette (`violet`, `sky`, `emerald`, `amber`, `rose`, `cyan`, `indigo`, `blue`) in a fixed recipe:
-
-```
-bg-{c}-50 border-{c}-200 dark:bg-{c}-500/10   + icon text-{c}-600
-```
-
-### Brand marks
-
-`brand-*` tokens (`brand-aws`, `brand-spring`, `brand-linkedin`, …) are **only** for third-party logos and tech icons, which must keep their official colors. Never use them for UI.
+All text pairs meet WCAG AA, measured with a scan of every text element in both themes. The only other colors are status colors: emerald for "open to opportunities" and success, rose for errors.
 
 ## Typography
 
-- **Font:** Outfit (variable, self-hosted via `@fontsource-variable/outfit`), used for both headings (`font-heading`) and body.
+One family: **Outfit** (variable, self-hosted, preloaded so it never shifts the layout).
 
 | Token | Size | Use |
 |---|---|---|
-| `text-hero` / `text-hero-md` / `text-hero-lg` | fluid 3.15–6.25rem | Hero name (mobile / sm+ / lg+) |
-| `text-section` | fluid 2–3.4rem | Section titles |
-| Tailwind `text-xl` … `text-sm` | — | Card titles, body, small text |
-| `text-label` | 0.72rem | Uppercase button and chip labels |
-| `text-eyebrow` | 0.68rem | Uppercase eyebrow above titles |
-| `text-micro` | 0.65rem | Tiny tags |
+| `text-display` + `tracking-display` | fluid 4.6 → 13.5rem, line-height 0.84 | Your name; "Let's work together." |
+| `text-headline` + `tracking-headline` | fluid 2.6 → 5.75rem | Section headings (`h2`) |
+| `text-title` | fluid 1.75 → 2.75rem | Project titles |
+| `text-lead` | fluid 1.25 → 1.85rem | Intro statements |
+| `label` utility | 0.75rem, uppercase, 0.14em tracking | Section numbers, metadata, field labels |
 
-Uppercase text always gets letter-spacing from the tracking scale:
+Body text is `text-base leading-7` in `text-muted` for paragraphs, and `text-fg` for anything that must stand out.
 
-| Token | Value | Use |
+## Layout
+
+- **Container:** `mx-auto max-w-[90rem] px-5 sm:px-8 lg:px-12` on every section.
+- **Grid:** 12 columns on desktop (`lg:grid-cols-12`). Typical splits are 7/4 (text and facts), 5/7 (project text and image) and 3/7 (date and entry).
+- **Section rhythm:** `py-16 md:py-24`. Each section opens with `SectionHeader`: a hairline rule, the "(02) Experience" label, and the headline.
+- **Rows, not cards:** projects and timeline entries are separated by `border-t border-line`.
+- **Radius:** nearly square (`rounded-sm` 4px, `rounded-md` 6px, `rounded-lg` 10px). Pills (`rounded-full`) are only for buttons and tech tags.
+
+## Components
+
+| Component | Where | Notes |
 |---|---|---|
-| `tracking-tag` | 0.08em | Tags |
-| `tracking-label` | 0.16em | Buttons, chips |
-| `tracking-caps` | 0.18em | Small caps text |
-| `tracking-eyebrow` | 0.24em | Eyebrows |
-| `tracking-eyebrow-wide` | 0.28em | Extra-wide eyebrow |
-
-## Elevation
-
-All shadows are tinted with `ink` (or `accent` for glows), so they read correctly in both themes.
-
-| Token | Use |
-|---|---|
-| `shadow-raised-sm` | Chips, small badges, footer |
-| `shadow-raised` | Cards, panels, tabs |
-| `shadow-float` | Large feature cards and documents |
-| `shadow-deep` | Elements floating over imagery |
-| `shadow-glow` / `shadow-glow-soft` | Accent glow for active/hover states |
-| `inset-shadow-ring-accent` | 1px inner accent ring (active nav item) |
-| `inset-shadow-highlight` | Top inner highlight on glassy tiles |
-| `drop-shadow-photo` | Cut-out profile photo |
-
-Colored variants use Tailwind's shadow-color modifier: `shadow-raised-sm shadow-emerald-600/12`.
-
-## Radius
-
-The theme overrides Tailwind's defaults:
-
-| Class | Value | Use |
-|---|---|---|
-| `rounded-sm` | 15px | Chips, small buttons |
-| `rounded-md` | 20px | Inputs, inner panels |
-| `rounded-lg` | 24px | Cards and section shells |
-| `rounded-full` | — | Pills, avatars, icon buttons |
-
-## Surfaces
-
-Reusable backgrounds live in `src/index.css`:
-
-- **Component classes:** `section-shell`, `surface-soft`, `surface-muted`, `glass-panel`, `premium-card`, `animated-border`, `section-aurora`.
-- **Gradient utilities:** `bg-sheen-hero`, `bg-sheen-card`, `bg-sheen-featured`, `bg-glass-tile`, `bg-panel-contact`. They switch automatically in dark mode.
-
-Hand-written CSS derives every violet/ink tint from the tokens, using `color-mix(in srgb, var(--color-accent) 20%, transparent)`. The dark-mode navy gradient stops are still literal values inside those CSS classes; they're candidates for a `night-*` ramp in a later phase.
+| `SectionHeader` | `src/components` | Number, label, headline (`h2`), optional intro |
+| `TimelineRow` | `src/sections/ExperienceSection.jsx` | Date / title / org / details; `headingLevel` keeps the outline valid |
+| Project row | `src/sections/ProjectsSection.jsx` | Numbered; native `<details>` case study (crawlable, keyboard-accessible) |
+| `ContactForm` | `src/components` | Underlined fields with visible labels; background send with states |
+| Buttons | inline | Primary: `rounded-full bg-fg text-bg`. Secondary: `rounded-full border border-line hover:border-fg` |
+| Text links | `link-underline` utility | Underline draws in on hover/focus; external links get an ↗ arrow |
 
 ## Motion
 
-- **Shared values:** easing `[0.22, 1, 0.36, 1]` (`smoothEase` in `src/data/sectionMeta.js`). Scroll reveals come from `src/components/Reveal.jsx`, using `sectionVariants` and `itemVariants`.
-- **Reduced motion:** every animation must check `useReducedMotion()` and fall back to a short fade.
-- **Exception:** Framer Motion can't interpolate CSS variables inside shadow strings, so the timeline pulse keyframes in `TimelineSection.jsx` use the literal rgb of `accent`. Keep them in sync if the accent changes.
+Motion is restrained: content slides up gently as it enters, arrows nudge on hover, and project images scale 2% on hover.
 
-## Changing the brand color
+- **Tokens:** `src/utils/motion.js` (easing, durations, stagger). Reveals use `Reveal` / `itemVariants`.
+- **Hero:** slides only and never fades, so the prerendered page is visible immediately.
+- **Reduced motion:** `MotionConfig reducedMotion="user"` plus the CSS reduced-motion rule make everything instant.
+- **Theme switch:** a circular reveal from the toggle (View Transitions API).
 
-1. Edit `--color-accent` (and `--color-accent-soft`) in `src/index.css`.
-2. Update the rgb in the `shadow-glow*` and `inset-shadow-ring-accent` tokens, plus the timeline pulse in `TimelineSection.jsx`.
-3. Run `npm run build`. Everything else derives from the token.
+## Checking a styling change
 
-## Checking a styling refactor
-
-`.claude/style-snapshot.js` captures the computed styles of every element. Snapshot before and after a change, in both themes, then diff to prove the change is visual-neutral (or to see exactly what moved).
+`.claude/style-snapshot.js` captures the computed styles of every element. Diff before and after in both themes to see exactly what moved.
