@@ -1,30 +1,28 @@
+import { useState } from "react";
 import { m as motion, useReducedMotion } from "framer-motion";
-import { ArrowRight, BriefcaseBusiness, Send } from "lucide-react";
+import { ArrowRight, BriefcaseBusiness, Check, Copy } from "lucide-react";
 import { SiGmail, SiGithub } from "react-icons/si";
 import { FaLinkedin } from "react-icons/fa";
 import { smoothEase, contactItems } from "../data/sectionMeta";
 import SectionTitle from "../components/SectionTitle";
 import Reveal, { itemVariants } from "../components/Reveal";
+import ContactForm from "../components/ContactForm";
 
-function FloatingField({ as = "input", label, className = "", ...props }) {
-  const Field = as;
-
-  return (
-    <label className={`group relative block ${className}`}>
-      <Field
-        {...props}
-        placeholder=" "
-        className="peer w-full rounded-md border border-accent/18 bg-white/55 px-4 pb-2.5 pt-5 text-sm text-ink outline-none transition focus:border-accent focus:bg-white/80 focus:ring-4 focus:ring-accent/10 dark:bg-white/[0.04] dark:text-paper dark:focus:bg-white/[0.06]"
-      />
-      <span className="pointer-events-none absolute left-4 top-2.5 text-sm text-ink/48 transition-all duration-200 peer-placeholder-shown:top-3.5 peer-placeholder-shown:text-base peer-focus:top-1.5 peer-focus:text-xs peer-focus:uppercase peer-focus:tracking-caps peer-focus:text-accent dark:text-paper/45 dark:peer-focus:text-accent-soft">
-        {label}
-      </span>
-    </label>
-  );
-}
+const CONTACT_EMAIL = "shivampisal.866@gmail.com";
 
 function ContactSection() {
   const reduceMotion = useReducedMotion();
+  const [copied, setCopied] = useState(false);
+
+  const copyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(CONTACT_EMAIL);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 2000);
+    } catch {
+      window.location.href = `mailto:${CONTACT_EMAIL}`;
+    }
+  };
 
   return (
     <>
@@ -43,52 +41,7 @@ function ContactSection() {
         />
 
         <div className="grid gap-4 lg:grid-cols-[1.05fr_0.95fr]">
-          <motion.form
-            variants={itemVariants}
-            action="https://formspree.io/f/xykbbnll"
-            method="POST"
-            className="premium-card animated-border glass-panel rounded-lg p-5 md:p-6"
-          >
-            <div className="mb-3.5">
-              <p className="text-eyebrow uppercase tracking-eyebrow text-accent">
-                Send a message
-              </p>
-              <h3 className="mt-2 font-heading text-3xl font-semibold text-ink dark:text-paper">
-                Start the conversation
-              </h3>
-            </div>
-
-            <div className="space-y-2">
-              <FloatingField
-                type="text"
-                name="name"
-                label="Your name"
-                required
-              />
-              <FloatingField
-                type="email"
-                name="email"
-                label="Email address"
-                required
-              />
-              <FloatingField
-                as="textarea"
-                name="message"
-                label="Project details"
-                rows="3"
-                required
-              />
-            </div>
-
-            <button
-              type="submit"
-              className="interactive-ring animated-border btn-gradient-primary mt-4 inline-flex w-full items-center justify-center gap-2 rounded-full px-5 py-3.5 text-sm font-semibold uppercase tracking-caps transition"
-            >
-              <Send size={18} />
-              Send Message
-            </button>
-
-          </motion.form>
+          <ContactForm />
 
           <motion.div variants={itemVariants} className="grid gap-3">
             <div className="premium-card glass-panel rounded-lg p-4 md:p-5">
@@ -104,6 +57,17 @@ function ContactSection() {
                 backend systems, cloud applications, industrial software, and
                 developer-focused products.
               </p>
+              <button
+                type="button"
+                onClick={copyEmail}
+                className="interactive-ring btn-soft-accent mt-4 inline-flex items-center gap-2 rounded-full border px-4 py-2 text-label font-semibold uppercase tracking-label transition"
+              >
+                {copied ? <Check size={14} aria-hidden="true" /> : <Copy size={14} aria-hidden="true" />}
+                {copied ? "Email copied" : "Copy email address"}
+              </button>
+              <span aria-live="polite" className="sr-only">
+                {copied ? "Email address copied to clipboard" : ""}
+              </span>
             </div>
 
             {contactItems.map((item, index) => (
@@ -203,7 +167,7 @@ function ContactSection() {
           </a>
         </div>
         <p className="mt-4 text-xs uppercase tracking-caps text-ink/58 dark:text-paper/46">
-          © 2026 Shivam Pisal
+          © {new Date().getFullYear()} Shivam Pisal
         </p>
       </motion.footer>
     </>

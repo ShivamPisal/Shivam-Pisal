@@ -7,6 +7,7 @@ import {
   ExternalLink,
   Github,
   Layers2,
+  Lock,
   ShieldCheck,
 } from "lucide-react";
 import { projects } from "../data/portfolioData";
@@ -29,36 +30,41 @@ function ProjectActions({ project, compact = false }) {
     ? "interactive-ring btn-soft-accent inline-flex w-full items-center justify-center gap-2 rounded-md border px-5 py-3 text-sm font-semibold uppercase transition sm:w-auto"
     : "interactive-ring btn-soft-accent inline-flex w-full items-center justify-center gap-2 rounded-md border px-5 py-3 text-sm font-semibold uppercase tracking-label transition sm:w-auto";
 
+  // A link like github.com/<user>/<repo> is real source; github.com/<user> is only the profile.
+  const isRepoLink = new URL(project.github).pathname.split("/").filter(Boolean).length >= 2;
+  const unavailableNote =
+    project.projectType === "Company" ? "Company project · code is private" : "No live demo yet";
+
   return (
-    <div className="mt-auto flex flex-wrap gap-3 pt-8">
-      {hasDemo ? (
+    <div className="mt-auto pt-8">
+      <div className="flex flex-wrap gap-3">
+        {hasDemo && (
+          <a
+            href={project.demo}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={buttonClassName}
+          >
+            <ExternalLink size={17} aria-hidden="true" />
+            Live Demo
+          </a>
+        )}
         <a
-          href={project.demo}
+          href={project.github}
           target="_blank"
-          rel="noreferrer"
-          className={buttonClassName}
+          rel="noopener noreferrer"
+          className={hasDemo ? secondaryClassName : buttonClassName}
         >
-          <ExternalLink size={17} />
-          Live Demo
+          <Github size={17} aria-hidden="true" />
+          {isRepoLink ? "Source Code" : "GitHub Profile"}
         </a>
-      ) : (
-        <span
-          className="inline-flex w-full cursor-not-allowed items-center justify-center gap-2 rounded-md border border-accent/18 bg-white/45 px-5 py-3 text-sm font-semibold uppercase tracking-label text-ink/52 dark:bg-white/[0.035] dark:text-paper/48 sm:w-auto"
-          aria-disabled="true"
-        >
-          <ExternalLink size={17} />
-          Demo Unavailable
-        </span>
+      </div>
+      {!hasDemo && (
+        <p className="mt-3 inline-flex items-center gap-2 text-xs uppercase tracking-caps text-ink/55 dark:text-paper/50">
+          <Lock size={13} aria-hidden="true" />
+          {unavailableNote}
+        </p>
       )}
-      <a
-        href={project.github}
-        target="_blank"
-        rel="noreferrer"
-        className={secondaryClassName}
-      >
-        <Github size={17} />
-        Source Code
-      </a>
     </div>
   );
 }
@@ -73,8 +79,12 @@ function ProjectsSection() {
           (project) =>
             project.category.toLowerCase() === projectFilter.toLowerCase(),
         );
-  const visibleProjects = filteredProjects;
   const featuredProject = projects.find((project) => project.featured);
+  // The featured project already has the large card above; don't repeat it under "All".
+  const visibleProjects =
+    projectFilter === "All"
+      ? filteredProjects.filter((project) => project !== featuredProject)
+      : filteredProjects;
 
   return (
     <Reveal
