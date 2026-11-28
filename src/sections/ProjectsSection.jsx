@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { m as motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, m as motion, useReducedMotion } from "framer-motion";
 import {
   Award,
   BadgeCheck,
@@ -297,12 +297,15 @@ function ProjectsSection() {
       </div>
 
       <div className="grid gap-8 lg:grid-cols-2">
+        <AnimatePresence mode="popLayout" initial={false}>
         {visibleProjects.map((project, index) => (
           <motion.article
             key={project.title}
-            initial={{ opacity: 0, y: 18 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.32, ease: smoothEase }}
+            layout={!reduceMotion}
+            initial={{ opacity: 0, y: 18, scale: 0.98 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, scale: 0.96, transition: { duration: 0.18 } }}
+            transition={{ duration: 0.32, ease: smoothEase, layout: { duration: 0.4, ease: smoothEase } }}
             whileHover={reduceMotion ? undefined : { y: -8 }}
             className={`group premium-card animated-border glass-panel flex h-full flex-col overflow-hidden rounded-lg border border-accent/20 shadow-raised transition-transform duration-300 lg:min-h-[44rem] ${
               visibleProjects.length % 2 === 1 && index === visibleProjects.length - 1
@@ -487,6 +490,7 @@ function ProjectsSection() {
             })()}
           </motion.article>
         ))}
+        </AnimatePresence>
       </div>
     </Reveal>
   );

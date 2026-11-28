@@ -52,7 +52,7 @@ import { responsiveImage } from "../utils/responsiveImage";
 import { projects } from "./portfolioData";
 
 export const projectFilters = ["All", ...Array.from(new Set(projects.map((project) => project.category)))];
-export const smoothEase = [0.22, 1, 0.36, 1];
+export { smoothEase } from "../utils/motion";
 export const heroTechItems = ["Java", "Spring Boot", "React", "AWS", "AI Tools"];
 export const heroSkillTickerItems = [
   "Java",

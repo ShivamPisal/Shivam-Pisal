@@ -1,14 +1,15 @@
 import { m as motion, useReducedMotion } from "framer-motion";
+import { duration, smoothEase, stagger } from "../utils/motion";
 
 export const sectionVariants = {
-  hidden: { opacity: 0, y: 36 },
+  hidden: { opacity: 0, y: 28 },
   visible: {
     opacity: 1,
     y: 0,
     transition: {
-      duration: 0.78,
-      ease: [0.22, 1, 0.36, 1],
-      staggerChildren: 0.12,
+      duration: duration.slow,
+      ease: smoothEase,
+      staggerChildren: stagger,
     },
   },
 };
@@ -18,7 +19,7 @@ export const itemVariants = {
   visible: {
     opacity: 1,
     y: 0,
-    transition: { duration: 0.58, ease: [0.22, 1, 0.36, 1] },
+    transition: { duration: duration.slow * 0.8, ease: smoothEase },
   },
 };
 

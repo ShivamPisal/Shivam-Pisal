@@ -1,4 +1,5 @@
 import { useEffect, useLayoutEffect, useState } from "react";
+import { flushSync } from "react-dom";
 import Navbar from "./components/Navbar";
 import ScrollTopButton from "./components/ScrollTopButton";
 import AmbientMotion from "./components/AmbientMotion";
@@ -19,6 +20,32 @@ function App() {
       // Storage can be blocked (private mode); the theme still works for this visit.
     }
   }, [darkMode]);
+
+  // Theme switch with a circular reveal from the toggle button (View Transitions API).
+  // Falls back to an instant switch without support or with reduced motion.
+  const toggleTheme = (event) => {
+    const next = !darkMode;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!document.startViewTransition || reduce) {
+      setDarkMode(next);
+      return;
+    }
+    const x = event?.clientX ?? window.innerWidth - 40;
+    const y = event?.clientY ?? 40;
+    const radius = Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y));
+    const transition = document.startViewTransition(() => {
+      document.documentElement.classList.toggle("dark", next);
+      flushSync(() => setDarkMode(next));
+    });
+    transition.ready
+      .then(() => {
+        document.documentElement.animate(
+          { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${radius}px at ${x}px ${y}px)`] },
+          { duration: 500, easing: "cubic-bezier(0.22, 1, 0.36, 1)", pseudoElement: "::view-transition-new(root)" },
+        );
+      })
+      .catch(() => {});
+  };
 
   useLayoutEffect(() => {
     window.history.scrollRestoration = "manual";
@@ -86,7 +113,7 @@ function App() {
       
       <Navbar
         darkMode={darkMode}
-        onToggleTheme={() => setDarkMode((prev) => !prev)}
+        onToggleTheme={toggleTheme}
       />
       <PortfolioPage />
       <ScrollTopButton />
