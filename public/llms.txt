@@ -15,7 +15,7 @@ Resume (PDF): https://shivampisal.vercel.app/resume.pdf
 ## Education and certification
 
 - B.Tech in Computer Science & Engineering, Sharad Institute of Technology College of Engineering
-- AWS Certified Developer – Associate
+- Preparing for AWS Certified Developer – Associate
 
 ## Skills
 
