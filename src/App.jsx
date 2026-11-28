@@ -1,21 +1,36 @@
-import { useEffect, useLayoutEffect, useState } from "react";
-import { motion, useReducedMotion } from "framer-motion";
+import { useEffect, useLayoutEffect, useSyncExternalStore } from "react";
 import Navbar from "./components/Navbar";
 import ScrollTopButton from "./components/ScrollTopButton";
 import AmbientMotion from "./components/AmbientMotion";
 import PortfolioPage from "./pages/PortfolioPage";
 import { scrollToSectionById } from "./utils/anchorScroll";
+import { getServerThemeSnapshot, getThemeSnapshot, setTheme, subscribeTheme } from "./utils/theme";
 
 function App() {
-  const reduceMotion = useReducedMotion();
-  const [darkMode, setDarkMode] = useState(() => {
-    return localStorage.getItem("theme") !== "light";
-  });
+  const darkMode = useSyncExternalStore(subscribeTheme, getThemeSnapshot, getServerThemeSnapshot);
 
-  useEffect(() => {
-    document.documentElement.classList.toggle("dark", darkMode);
-    localStorage.setItem("theme", darkMode ? "dark" : "light");
-  }, [darkMode]);
+  // Theme switch with a circular reveal from the toggle button (View Transitions API).
+  // Falls back to an instant switch without support or with reduced motion.
+  const toggleTheme = (event) => {
+    const next = !darkMode;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!document.startViewTransition || reduce) {
+      setTheme(next);
+      return;
+    }
+    const x = event?.clientX ?? window.innerWidth - 40;
+    const y = event?.clientY ?? 40;
+    const radius = Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y));
+    const transition = document.startViewTransition(() => setTheme(next));
+    transition.ready
+      .then(() => {
+        document.documentElement.animate(
+          { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${radius}px at ${x}px ${y}px)`] },
+          { duration: 500, easing: "cubic-bezier(0.22, 1, 0.36, 1)", pseudoElement: "::view-transition-new(root)" },
+        );
+      })
+      .catch(() => {});
+  };
 
   useLayoutEffect(() => {
     window.history.scrollRestoration = "manual";
@@ -39,22 +54,26 @@ function App() {
     }
 
     const hashId = window.location.hash.slice(1);
-    const syncHashScroll = () => {
-      if (hashId === "hero") {
-        forceTop();
+    // Sections below the hero load lazily, so wait for the target to exist,
+    // then scroll once more after images and fonts have settled the layout.
+    let rafId = 0;
+    let settleId = 0;
+    const startedAt = performance.now();
+    const waitForTarget = () => {
+      if (document.getElementById(hashId)) {
+        scrollToSectionById(hashId, "auto");
+        settleId = window.setTimeout(() => scrollToSectionById(hashId, "auto"), 250);
         return;
       }
-      scrollToSectionById(hashId, "auto");
+      if (performance.now() - startedAt < 4000) {
+        rafId = window.requestAnimationFrame(waitForTarget);
+      }
     };
-
-    const rafId = window.requestAnimationFrame(() => {
-      window.requestAnimationFrame(syncHashScroll);
-    });
-    const timeoutId = window.setTimeout(syncHashScroll, 160);
+    rafId = window.requestAnimationFrame(waitForTarget);
 
     return () => {
       window.cancelAnimationFrame(rafId);
-      window.clearTimeout(timeoutId);
+      window.clearTimeout(settleId);
       window.history.scrollRestoration = "auto";
     };
   }, []);
@@ -71,22 +90,25 @@ function App() {
   }, []);
 
   return (
-    <motion.div
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      transition={{ duration: reduceMotion ? 0.2 : 0.45 }}
-      className="relative min-h-screen overflow-x-clip bg-transparent text-vintage-dark transition-colors dark:text-vintage-base"
-    >
+    // No page-wide fade-in: it hid the hero (the LCP element) until JS loaded.
+    // The hero has its own entrance animation.
+    <div className="relative min-h-screen overflow-x-clip bg-transparent text-ink transition-colors dark:text-paper">
       <div className="pointer-events-none fixed inset-0 z-10 opacity-[0.025] dark:opacity-[0.045] soft-grid" />
       <AmbientMotion />
       
+      <a
+        href="#main"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-accent focus:px-5 focus:py-3 focus:text-sm focus:font-semibold focus:text-white focus:shadow-glow"
+      >
+        Skip to content
+      </a>
       <Navbar
         darkMode={darkMode}
-        onToggleTheme={() => setDarkMode((prev) => !prev)}
+        onToggleTheme={toggleTheme}
       />
       <PortfolioPage />
       <ScrollTopButton />
-    </motion.div>
+    </div>
   );
 }
 

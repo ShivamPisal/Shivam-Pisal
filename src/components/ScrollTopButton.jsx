@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, m as motion, useReducedMotion } from "framer-motion";
 import { ArrowUp } from "lucide-react";
 
 function ScrollTopButton() {
@@ -23,7 +23,7 @@ function ScrollTopButton() {
           whileHover={reduceMotion ? undefined : { y: -4, scale: 1.05 }}
           whileTap={{ scale: 0.94 }}
           onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-          className="fixed bottom-6 right-6 z-50 rounded-full border border-metallic-gold/30 bg-vintage-dark p-3 text-vintage-base shadow-[0_4px_14px_rgba(124,110,230,0.35)] transition-all hover:scale-105 dark:bg-vintage-base dark:text-vintage-dark"
+          className="fixed bottom-6 right-6 z-50 rounded-full border border-accent/30 bg-ink p-3 text-paper shadow-glow transition-all hover:scale-105 dark:bg-paper dark:text-ink"
           aria-label="Scroll to top"
         >
           <ArrowUp size={24} />

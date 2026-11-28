@@ -1,14 +1,15 @@
-import { motion, useReducedMotion } from "framer-motion";
+import { m as motion, useReducedMotion } from "framer-motion";
+import { duration, smoothEase, stagger } from "../utils/motion";
 
 export const sectionVariants = {
-  hidden: { opacity: 0, y: 36 },
+  hidden: { opacity: 0, y: 28 },
   visible: {
     opacity: 1,
     y: 0,
     transition: {
-      duration: 0.78,
-      ease: [0.22, 1, 0.36, 1],
-      staggerChildren: 0.12,
+      duration: duration.slow,
+      ease: smoothEase,
+      staggerChildren: stagger,
     },
   },
 };
@@ -18,8 +19,21 @@ export const itemVariants = {
   visible: {
     opacity: 1,
     y: 0,
-    transition: { duration: 0.58, ease: [0.22, 1, 0.36, 1] },
+    transition: { duration: duration.slow * 0.8, ease: smoothEase },
   },
+};
+
+// Above-the-fold (eager) content must not start invisible: the prerendered HTML
+// should show it immediately, and opacity: 0 would delay LCP until JS loads.
+// So the hero only slides; it never fades.
+const eagerSectionVariants = {
+  hidden: {},
+  visible: { transition: { staggerChildren: stagger } },
+};
+
+export const heroItemVariants = {
+  hidden: { y: 18 },
+  visible: { y: 0, transition: { duration: duration.slow, ease: smoothEase } },
 };
 
 const reducedSectionVariants = {
@@ -55,7 +69,7 @@ function Reveal({
   return (
     <Component
       id={id}
-      variants={reduceMotion ? reducedSectionVariants : sectionVariants}
+      variants={eager ? eagerSectionVariants : reduceMotion ? reducedSectionVariants : sectionVariants}
       initial="hidden"
       animate={eager ? "visible" : undefined}
       whileInView={eager ? undefined : "visible"}

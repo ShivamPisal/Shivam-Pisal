@@ -1,58 +1,85 @@
 @import "tailwindcss";
 @custom-variant dark (&:is(.dark, .dark *));
 
+/* Design tokens. See DESIGN.md for usage rules. Each token becomes Tailwind
+   utilities (e.g. --color-accent -> text-accent, bg-accent/10). */
 @theme {
-  --color-vintage-base: #f4f7fb;
-  --color-vintage-dark: #111827;
-  --color-vintage-ink: #111827;
-  --color-vintage-soft-ink: #374151;
-  --color-metallic-gold: #7c6ee6;
-  --color-metallic-copper: #5b6473;
-  --color-metallic-champagne: #c7d2fe;
-  --color-vintage-muted: #6b7280;
-  --color-vintage-panel: rgba(255, 255, 255, 0.78);
-  --color-vintage-panel-dark: rgba(17, 24, 39, 0.72);
-  --font-heading: Outfit, ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+  /* Core palette */
+  --color-accent: #7c6ee6; /* brand violet: links, CTAs, highlights */
+  --color-accent-soft: #c7d2fe; /* accent on dark backgrounds */
+  --color-accent-ink: #5b4dd0; /* accent for text on light surfaces (5.7:1, WCAG AA) */
+  --color-ink: #111827; /* primary text (light) / page surface tone */
+  --color-ink-soft: #374151; /* secondary text */
+  --color-ink-muted: #6b7280; /* captions, meta */
+  --color-paper: #f4f7fb; /* primary text (dark) / light surface */
+  --color-steel: #5b6473; /* neutral secondary accent */
+  --color-night: #121a2a; /* dark-mode raised surface */
+
+  /* Third-party brand marks (logos and tech icons only) */
+  --color-brand-aws: #ff9900;
+  --color-brand-docker: #2496ed;
+  --color-brand-gmail: #ea4335;
+  --color-brand-hibernate: #59666c;
+  --color-brand-jira: #2684ff;
+  --color-brand-linkedin: #0a66c2;
+  --color-brand-mysql: #00758f;
+  --color-brand-postgres: #336791;
+  --color-brand-react: #61dafb;
+  --color-brand-scaler: #0052cc;
+  --color-brand-copilot: #0ea5e9;
+  --color-brand-tailwind: #38bdf8;
+  --color-brand-spring: #6db33f;
+  --color-brand-spring-tint: #edf8e6;
+  --color-brand-spring-line: #b8df9b;
+  --color-brand-udemy: #a435f0;
+
+  /* Typography */
+  --font-heading: "Outfit Variable", Outfit, ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+  --text-micro: 0.65rem; /* tiny tags */
+  --text-eyebrow: 0.68rem; /* uppercase labels above titles */
+  --text-label: 0.72rem; /* uppercase button / chip labels */
+  --text-section: clamp(2rem, 4.8vw, 3.4rem); /* section titles */
+  --text-hero: clamp(3.15rem, 7.6vw, 6.1rem); /* hero name, mobile */
+  --text-hero-md: clamp(3.8rem, 6.8vw, 6.25rem); /* hero name, sm+ */
+  --text-hero-lg: clamp(4.15rem, 5.25vw, 5.8rem); /* hero name, lg+ */
+  --tracking-tag: 0.08em;
+  --tracking-label: 0.16em; /* buttons, chips */
+  --tracking-caps: 0.18em; /* small caps text */
+  --tracking-eyebrow: 0.24em; /* eyebrows */
+  --tracking-eyebrow-wide: 0.28em;
+
+  /* Elevation (all tinted with ink so they work on both themes) */
+  --shadow-raised-sm: 0 8px 20px rgb(17 24 39 / 0.08);
+  --shadow-raised: 0 14px 34px rgb(17 24 39 / 0.08);
+  --shadow-float: 0 22px 60px rgb(17 24 39 / 0.12);
+  --shadow-deep: 0 22px 56px rgb(0 0 0 / 0.32);
+  --shadow-glow: 0 0 18px rgb(124 110 230 / 0.35);
+  --shadow-glow-soft: 0 0 20px rgb(124 110 230 / 0.18);
+  --inset-shadow-ring-accent: inset 0 0 0 1px rgb(124 110 230 / 0.2);
+  --inset-shadow-highlight: inset 0 1px 0 rgb(255 255 255 / 0.7);
+  --drop-shadow-photo: 0 18px 24px rgb(15 23 42 / 0.2);
+
+  /* Radii: these override Tailwind's defaults, so rounded-lg = 24px here. */
+  --radius-sm: 15px; /* chips, small buttons */
+  --radius-md: 20px; /* inputs, inner panels */
+  --radius-lg: 24px; /* cards and section shells */
 }
 
+/* Theme-switching variables used by the hand-written CSS below. */
 :root {
   --background: #f6f8fc;
-  --foreground: #111827;
-  --muted: #eef2f7;
-  --muted-foreground: #6b7280;
-  --card: rgba(255, 255, 255, 0.78);
-  --card-foreground: #111827;
-  --primary: #7c6ee6;
-  --primary-foreground: #ffffff;
-  --secondary: #111827;
-  --secondary-foreground: #f4f7fb;
-  --accent: #7c6ee6;
-  --border: rgba(17, 24, 39, 0.12);
-  --input: rgba(255, 255, 255, 0.82);
-  --focus: rgba(124, 110, 230, 0.48);
-  --radius-sm: 15px;
-  --radius-md: 20px;
-  --radius-lg: 24px;
-  --space-1: 5px;
-  --space-2: 10px;
-  --space-3: 15px;
-  --space-4: 20px;
-  --space-5: 25px;
-  --space-6: 30px;
-  --shadow-soft: 0 18px 52px rgba(17, 24, 39, 0.08);
-  --shadow-accent: 0 18px 42px rgba(124, 110, 230, 0.22);
-  --shadow-elevation: 0 14px 34px rgba(17, 24, 39, 0.08);
+  --foreground: var(--color-ink);
+  --border: color-mix(in srgb, var(--color-ink) 12%, transparent);
+  --focus: color-mix(in srgb, var(--color-accent) 48%, transparent);
+  --shadow-soft: 0 18px 52px color-mix(in srgb, var(--color-ink) 8%, transparent);
+  --shadow-accent: 0 18px 42px color-mix(in srgb, var(--color-accent) 22%, transparent);
+  --shadow-elevation: 0 14px 34px color-mix(in srgb, var(--color-ink) 8%, transparent);
 }
 
 html.dark {
   --background: #080b12;
-  --foreground: #f4f7fb;
-  --muted: #111827;
-  --muted-foreground: #9ca3af;
-  --card: rgba(20, 28, 43, 0.86);
-  --card-foreground: #f4f7fb;
-  --border: rgba(199, 210, 254, 0.16);
-  --input: rgba(22, 31, 48, 0.9);
+  --foreground: var(--color-paper);
+  --border: color-mix(in srgb, var(--color-accent-soft) 16%, transparent);
 }
 
 html {
@@ -67,12 +94,12 @@ body,
 
 body {
   margin: 0;
-  font-family: Outfit, ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+  font-family: "Outfit Variable", Outfit, ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
   font-weight: 400;
   color: var(--foreground);
   background:
-    radial-gradient(circle at 12% 4%, rgba(124, 110, 230, 0.12), transparent 26rem),
-    radial-gradient(circle at 88% 18%, rgba(17, 24, 39, 0.055), transparent 24rem),
+    radial-gradient(circle at 12% 4%, color-mix(in srgb, var(--color-accent) 12%, transparent), transparent 26rem),
+    radial-gradient(circle at 88% 18%, color-mix(in srgb, var(--color-ink) 5.5%, transparent), transparent 24rem),
     var(--background);
   text-rendering: geometricPrecision;
 }
@@ -87,7 +114,7 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 *::selection {
-  background: rgba(124, 110, 230, 0.24);
+  background: color-mix(in srgb, var(--color-accent) 24%, transparent);
 }
 
 a {
@@ -110,7 +137,7 @@ a {
 
 html.dark body {
   background:
-    radial-gradient(circle at 18% 8%, rgba(124, 110, 230, 0.14), transparent 32rem),
+    radial-gradient(circle at 18% 8%, color-mix(in srgb, var(--color-accent) 14%, transparent), transparent 32rem),
     radial-gradient(circle at 84% 22%, rgba(59, 130, 246, 0.08), transparent 28rem),
     linear-gradient(180deg, #080b12 0%, #0b1020 46%, #0e1524 100%);
   color: var(--foreground);
@@ -118,7 +145,7 @@ html.dark body {
 
 .glass-panel {
   border: 1px solid var(--border);
-  background: linear-gradient(145deg, rgba(255, 255, 255, 0.9), rgba(244, 247, 251, 0.76));
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.9), color-mix(in srgb, var(--color-paper) 76%, transparent));
   box-shadow:
     var(--shadow-elevation),
     inset 0 1px 0 rgba(255, 255, 255, 0.72);
@@ -130,7 +157,7 @@ html.dark body {
   border-color: var(--border);
   background:
     linear-gradient(145deg, rgba(24, 34, 52, 0.92), rgba(12, 18, 30, 0.9)),
-    radial-gradient(circle at top left, rgba(124, 110, 230, 0.12), transparent 42%);
+    radial-gradient(circle at top left, color-mix(in srgb, var(--color-accent) 12%, transparent), transparent 42%);
   box-shadow:
     0 16px 40px rgba(0, 0, 0, 0.28),
     inset 0 1px 0 rgba(255, 255, 255, 0.07);
@@ -139,10 +166,10 @@ html.dark body {
 .navbar-panel {
   width: min(calc(100% - 1rem), 74rem);
   margin: 0.75rem auto 0;
-  border: 1px solid rgba(124, 110, 230, 0.14);
+  border: 1px solid color-mix(in srgb, var(--color-accent) 14%, transparent);
   border-radius: 999px;
   box-shadow:
-    0 16px 44px rgba(17, 24, 39, 0.1),
+    0 16px 44px color-mix(in srgb, var(--color-ink) 10%, transparent),
     inset 0 1px 0 rgba(255, 255, 255, 0.54);
 }
 
@@ -230,8 +257,8 @@ html.dark body {
   z-index: -1;
   pointer-events: none;
   background-image:
-    linear-gradient(rgba(17, 24, 39, 0.05) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(17, 24, 39, 0.05) 1px, transparent 1px);
+    linear-gradient(color-mix(in srgb, var(--color-ink) 5%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--color-ink) 5%, transparent) 1px, transparent 1px);
   background-size: 30px 30px;
   mask-image: linear-gradient(180deg, transparent, #000 14%, #000 86%, transparent);
 }
@@ -267,7 +294,7 @@ html.dark body {
   inset: -1px;
   border-radius: var(--radius-lg);
   padding: 1px;
-  background: linear-gradient(135deg, rgba(124, 110, 230, 0.34), rgba(17, 24, 39, 0.08), rgba(255, 255, 255, 0.32));
+  background: linear-gradient(135deg, color-mix(in srgb, var(--color-accent) 34%, transparent), color-mix(in srgb, var(--color-ink) 8%, transparent), rgba(255, 255, 255, 0.32));
   -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
   -webkit-mask-composite: xor;
   mask-composite: exclude;
@@ -277,7 +304,7 @@ html.dark body {
 .dark .section-shell::before {
   background: linear-gradient(
     135deg,
-    rgba(124, 110, 230, 0.42),
+    color-mix(in srgb, var(--color-accent) 42%, transparent),
     rgba(156, 163, 175, 0.14),
     rgba(255, 255, 255, 0.06)
   );
@@ -302,7 +329,7 @@ html.dark body {
   pointer-events: none;
   background:
     linear-gradient(120deg, transparent 28%, rgba(255, 255, 255, 0.22), transparent 45%),
-    linear-gradient(180deg, rgba(124, 110, 230, 0.08), transparent 44%);
+    linear-gradient(180deg, color-mix(in srgb, var(--color-accent) 8%, transparent), transparent 44%);
   opacity: 0;
   transform: translateX(-24%);
   will-change: opacity, transform;
@@ -316,8 +343,8 @@ html.dark body {
 
 .dark .premium-card::before {
   background:
-    linear-gradient(120deg, transparent 28%, rgba(124, 110, 230, 0.08), transparent 45%),
-    linear-gradient(180deg, rgba(124, 110, 230, 0.055), transparent 44%);
+    linear-gradient(120deg, transparent 28%, color-mix(in srgb, var(--color-accent) 8%, transparent), transparent 45%),
+    linear-gradient(180deg, color-mix(in srgb, var(--color-accent) 5.5%, transparent), transparent 44%);
 }
 
 .animated-border {
@@ -331,7 +358,7 @@ html.dark body {
   border-radius: inherit;
   padding: 1px;
   pointer-events: none;
-  background: linear-gradient(120deg, rgba(124, 110, 230, 0.1), rgba(124, 110, 230, 0.42), rgba(255, 255, 255, 0.22), rgba(124, 110, 230, 0.1));
+  background: linear-gradient(120deg, color-mix(in srgb, var(--color-accent) 10%, transparent), color-mix(in srgb, var(--color-accent) 42%, transparent), rgba(255, 255, 255, 0.22), color-mix(in srgb, var(--color-accent) 10%, transparent));
   background-size: 220% 220%;
   -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
   -webkit-mask-composite: xor;
@@ -344,8 +371,8 @@ html.dark body {
 
 .soft-grid {
   background-image:
-    linear-gradient(rgba(124, 110, 230, 0.08) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(124, 110, 230, 0.08) 1px, transparent 1px);
+    linear-gradient(color-mix(in srgb, var(--color-accent) 8%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--color-accent) 8%, transparent) 1px, transparent 1px);
   background-size: 30px 30px;
 }
 
@@ -372,7 +399,7 @@ html.dark body {
 
 .dark .hero-photo-frame::before {
   background:
-    radial-gradient(circle at 50% 35%, rgba(255, 255, 255, 0.5), rgba(199, 210, 254, 0.22) 34%, rgba(124, 110, 230, 0.08) 56%, transparent 72%);
+    radial-gradient(circle at 50% 35%, rgba(255, 255, 255, 0.5), color-mix(in srgb, var(--color-accent-soft) 22%, transparent) 34%, color-mix(in srgb, var(--color-accent) 8%, transparent) 56%, transparent 72%);
   opacity: 1;
   filter: blur(26px);
 }
@@ -385,7 +412,7 @@ html.dark body {
 
 .hero-section .glass-panel {
   box-shadow:
-    0 28px 80px rgba(17, 24, 39, 0.12),
+    0 28px 80px color-mix(in srgb, var(--color-ink) 12%, transparent),
     inset 0 1px 0 rgba(255, 255, 255, 0.62);
 }
 
@@ -398,21 +425,21 @@ html.dark body {
 .dark .hero-section {
   box-shadow:
     0 16px 45px rgba(0, 0, 0, 0.24),
-    inset 0 0 0 1px rgba(199, 210, 254, 0.1);
+    inset 0 0 0 1px color-mix(in srgb, var(--color-accent-soft) 10%, transparent);
 }
 
 .project-preview-panel {
-  border: 1px solid rgba(17, 24, 39, 0.1);
+  border: 1px solid color-mix(in srgb, var(--color-ink) 10%, transparent);
   background:
-    radial-gradient(circle at 12% 10%, rgba(124, 110, 230, 0.12), transparent 32%),
-    linear-gradient(135deg, rgba(255, 255, 255, 0.92), rgba(244, 247, 251, 0.84));
+    radial-gradient(circle at 12% 10%, color-mix(in srgb, var(--color-accent) 12%, transparent), transparent 32%),
+    linear-gradient(135deg, rgba(255, 255, 255, 0.92), color-mix(in srgb, var(--color-paper) 84%, transparent));
   box-shadow:
-    0 18px 42px rgba(17, 24, 39, 0.1),
+    0 18px 42px color-mix(in srgb, var(--color-ink) 10%, transparent),
     inset 0 1px 0 rgba(255, 255, 255, 0.8);
 }
 
 .project-preview-panel [class*="border-white/"] {
-  border-color: rgba(17, 24, 39, 0.1);
+  border-color: color-mix(in srgb, var(--color-ink) 10%, transparent);
 }
 
 .project-preview-panel [class*="bg-white/"] {
@@ -420,21 +447,21 @@ html.dark body {
 }
 
 .project-preview-panel [class*="text-white/"] {
-  color: rgba(17, 24, 39, 0.68);
+  color: color-mix(in srgb, var(--color-ink) 68%, transparent);
 }
 
 .project-preview-panel .text-white {
-  color: #111827;
+  color: var(--color-ink);
 }
 
-.project-preview-panel .text-metallic-champagne {
+.project-preview-panel .text-accent-soft {
   color: #4f46e5;
 }
 
 .dark .project-preview-panel {
   border-color: rgba(255, 255, 255, 0.12);
   background:
-    radial-gradient(circle at 12% 10%, rgba(124, 110, 230, 0.18), transparent 32%),
+    radial-gradient(circle at 12% 10%, color-mix(in srgb, var(--color-accent) 18%, transparent), transparent 32%),
     linear-gradient(135deg, #172033, #0e1626 64%, #070b13);
   box-shadow:
     0 8px 20px rgba(0, 0, 0, 0.18),
@@ -457,28 +484,28 @@ html.dark body {
   color: #ffffff;
 }
 
-.dark .project-preview-panel .text-metallic-champagne {
-  color: #c7d2fe;
+.dark .project-preview-panel .text-accent-soft {
+  color: var(--color-accent-soft);
 }
 
 .project-screenshot-card {
-  border: 1px solid rgba(17, 24, 39, 0.1);
+  border: 1px solid color-mix(in srgb, var(--color-ink) 10%, transparent);
   background:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.86), rgba(244, 247, 251, 0.72));
+    linear-gradient(180deg, rgba(255, 255, 255, 0.86), color-mix(in srgb, var(--color-paper) 72%, transparent));
   box-shadow:
-    0 16px 36px rgba(17, 24, 39, 0.09),
+    0 16px 36px color-mix(in srgb, var(--color-ink) 9%, transparent),
     inset 0 1px 0 rgba(255, 255, 255, 0.82);
 }
 
 .project-screenshot-stage {
-  border-bottom: 1px solid rgba(17, 24, 39, 0.08);
+  border-bottom: 1px solid color-mix(in srgb, var(--color-ink) 8%, transparent);
   background:
-    radial-gradient(circle at 18% 12%, rgba(124, 110, 230, 0.12), transparent 36%),
+    radial-gradient(circle at 18% 12%, color-mix(in srgb, var(--color-accent) 12%, transparent), transparent 36%),
     linear-gradient(135deg, #ffffff, #eef2f7);
 }
 
 .project-screenshot-stage img {
-  box-shadow: 0 8px 20px rgba(17, 24, 39, 0.12);
+  box-shadow: 0 8px 20px color-mix(in srgb, var(--color-ink) 12%, transparent);
 }
 
 .dark .project-screenshot-card {
@@ -493,7 +520,7 @@ html.dark body {
 .dark .project-screenshot-stage {
   border-bottom-color: rgba(255, 255, 255, 0.09);
   background:
-    radial-gradient(circle at 18% 12%, rgba(124, 110, 230, 0.16), transparent 36%),
+    radial-gradient(circle at 18% 12%, color-mix(in srgb, var(--color-accent) 16%, transparent), transparent 36%),
     linear-gradient(135deg, #172033, #0d1422);
 }
 
@@ -503,12 +530,12 @@ html.dark body {
 
 .metal-line {
   height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(124, 110, 230, 0.82), rgba(156, 163, 175, 0.45), transparent);
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--color-accent) 82%, transparent), rgba(156, 163, 175, 0.45), transparent);
 }
 
 .metal-line-animated {
   height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(107, 114, 128, 0.28), rgba(124, 110, 230, 0.95), rgba(199, 210, 254, 0.42), transparent);
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--color-ink-muted) 28%, transparent), color-mix(in srgb, var(--color-accent) 95%, transparent), color-mix(in srgb, var(--color-accent-soft) 42%, transparent), transparent);
   background-size: 220% 100%;
   animation: line-shimmer 5s ease-in-out infinite;
 }
@@ -529,8 +556,8 @@ html.dark body {
   width: 18rem;
   height: 18rem;
   border-radius: var(--radius-lg);
-  border: 1px solid rgba(124, 110, 230, 0.12);
-  background: linear-gradient(135deg, rgba(124, 110, 230, 0.1), rgba(107, 114, 128, 0.06), transparent);
+  border: 1px solid color-mix(in srgb, var(--color-accent) 12%, transparent);
+  background: linear-gradient(135deg, color-mix(in srgb, var(--color-accent) 10%, transparent), color-mix(in srgb, var(--color-ink-muted) 6%, transparent), transparent);
   opacity: 0.45;
   transform: rotate(18deg);
   transition: transform 700ms ease, opacity 700ms ease;
@@ -576,13 +603,13 @@ select:focus-visible {
     background-color 260ms cubic-bezier(0.22, 1, 0.36, 1),
     color 260ms cubic-bezier(0.22, 1, 0.36, 1),
     box-shadow 260ms cubic-bezier(0.22, 1, 0.36, 1);
-  box-shadow: 0 0 0 0 rgba(124, 110, 230, 0);
+  box-shadow: 0 0 0 0 color-mix(in srgb, var(--color-accent) 0%, transparent);
 }
 
 .interactive-ring:hover {
   transform: translateY(-2px) scale(1.01);
   box-shadow:
-    0 0 0 5px rgba(124, 110, 230, 0.12),
+    0 0 0 5px color-mix(in srgb, var(--color-accent) 12%, transparent),
     var(--shadow-elevation);
 }
 
@@ -591,11 +618,11 @@ select:focus-visible {
 }
 
 .shadow-\[0_0_18px_rgba\(212\2c 175\2c 55\2c 0\.6\)\] {
-  box-shadow: 0 0 18px rgba(124, 110, 230, 0.38);
+  box-shadow: 0 0 18px color-mix(in srgb, var(--color-accent) 38%, transparent);
 }
 
 .shadow-\[0_0_26px_rgba\(212\2c 175\2c 55\2c 0\.2\)\] {
-  box-shadow: 0 0 26px rgba(124, 110, 230, 0.18);
+  box-shadow: 0 0 26px color-mix(in srgb, var(--color-accent) 18%, transparent);
 }
 
 .interactive-ring:disabled,
@@ -611,9 +638,9 @@ select:focus-visible {
 }
 
 .btn-gradient-primary {
-  border-color: rgba(124, 110, 230, 0.28);
+  border-color: color-mix(in srgb, var(--color-accent) 28%, transparent);
   background:
-    linear-gradient(135deg, #111827 0%, #4338ca 58%, #0891b2 100%);
+    linear-gradient(135deg, var(--color-ink) 0%, #4338ca 58%, #0891b2 100%);
   color: #ffffff;
   box-shadow:
     0 14px 28px rgba(67, 56, 202, 0.2),
@@ -623,27 +650,27 @@ select:focus-visible {
 .btn-gradient-primary:hover {
   border-color: rgba(8, 145, 178, 0.52);
   background:
-    linear-gradient(135deg, #111827 0%, #5b4ff0 54%, #0e7490 100%);
+    linear-gradient(135deg, var(--color-ink) 0%, #5b4ff0 54%, #0e7490 100%);
   color: #ffffff;
 }
 
 .btn-soft-accent {
-  border-color: rgba(124, 110, 230, 0.24);
+  border-color: color-mix(in srgb, var(--color-accent) 24%, transparent);
   background:
-    linear-gradient(135deg, rgba(124, 110, 230, 0.12), rgba(8, 145, 178, 0.08));
+    linear-gradient(135deg, color-mix(in srgb, var(--color-accent) 12%, transparent), rgba(8, 145, 178, 0.08));
   color: var(--foreground);
 }
 
 .btn-soft-accent:hover {
   border-color: rgba(8, 145, 178, 0.42);
   background:
-    linear-gradient(135deg, rgba(124, 110, 230, 0.18), rgba(8, 145, 178, 0.16));
+    linear-gradient(135deg, color-mix(in srgb, var(--color-accent) 18%, transparent), rgba(8, 145, 178, 0.16));
   color: var(--foreground);
 }
 
 .chip-soft-color:nth-child(4n + 1) {
-  border-color: rgba(124, 110, 230, 0.24);
-  background: rgba(124, 110, 230, 0.08);
+  border-color: color-mix(in srgb, var(--color-accent) 24%, transparent);
+  background: color-mix(in srgb, var(--color-accent) 8%, transparent);
 }
 
 .chip-soft-color:nth-child(4n + 2) {
@@ -663,20 +690,20 @@ select:focus-visible {
 
 .dark .btn-gradient-primary {
   background:
-    linear-gradient(135deg, #f4f7fb 0%, #c7d2fe 48%, #67e8f9 100%);
-  color: #111827;
+    linear-gradient(135deg, var(--color-paper) 0%, var(--color-accent-soft) 48%, #67e8f9 100%);
+  color: var(--color-ink);
   box-shadow:
     0 16px 34px rgba(8, 145, 178, 0.14),
     inset 0 1px 0 rgba(255, 255, 255, 0.36);
 }
 
 .dark .btn-gradient-primary:hover {
-  color: #111827;
+  color: var(--color-ink);
 }
 
 .dark .btn-soft-accent {
   background:
-    linear-gradient(135deg, rgba(124, 110, 230, 0.16), rgba(8, 145, 178, 0.1));
+    linear-gradient(135deg, color-mix(in srgb, var(--color-accent) 16%, transparent), rgba(8, 145, 178, 0.1));
   color: var(--foreground);
 }
 
@@ -686,7 +713,7 @@ select:focus-visible {
 
 .dark .interactive-ring:hover {
   box-shadow:
-    0 0 0 4px rgba(124, 110, 230, 0.14),
+    0 0 0 4px color-mix(in srgb, var(--color-accent) 14%, transparent),
     0 20px 38px rgba(0, 0, 0, 0.34);
 }
 
@@ -699,11 +726,11 @@ img {
   height: 1px;
   width: 100%;
   max-width: 12rem;
-  background: linear-gradient(90deg, transparent, rgba(124, 110, 230, 0.85), transparent);
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--color-accent) 85%, transparent), transparent);
 }
 
 .dark .hero-divider {
-  background: linear-gradient(90deg, transparent, rgba(199, 210, 254, 0.75), transparent);
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--color-accent-soft) 75%, transparent), transparent);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -792,4 +819,55 @@ img {
   50% {
     transform: translate3d(26px, -18px, 0) rotate(24deg);
   }
+}
+
+/* Named surface gradients (used instead of one-off bg-[...] values in components). */
+@utility bg-sheen-hero {
+  background-image: linear-gradient(135deg, rgb(255 255 255 / 0.3), transparent 40%, color-mix(in srgb, var(--color-accent) 8%, transparent));
+  @variant dark {
+    background-image: linear-gradient(135deg, rgb(255 255 255 / 0.03), transparent 38%, color-mix(in srgb, var(--color-accent) 8%, transparent));
+  }
+}
+
+@utility bg-sheen-card {
+  background-image:
+    radial-gradient(circle at top left, color-mix(in srgb, var(--color-accent) 14%, transparent), transparent 35%),
+    linear-gradient(135deg, rgb(255 255 255 / 0.18), transparent 60%);
+  @variant dark {
+    background-image:
+      radial-gradient(circle at top left, color-mix(in srgb, var(--color-accent) 12%, transparent), transparent 35%),
+      linear-gradient(135deg, rgb(255 255 255 / 0.04), transparent 60%);
+  }
+}
+
+@utility bg-sheen-featured {
+  background-image:
+    linear-gradient(135deg, color-mix(in srgb, var(--color-accent) 20%, transparent), transparent 42%),
+    radial-gradient(circle at top right, color-mix(in srgb, var(--color-accent-soft) 18%, transparent), transparent 34%),
+    linear-gradient(180deg, transparent, rgb(0 0 0 / 0.18));
+}
+
+@utility bg-glass-tile {
+  background-image: linear-gradient(135deg, rgb(255 255 255 / 0.08), rgb(255 255 255 / 0.025));
+}
+
+@utility bg-panel-contact {
+  background-image: linear-gradient(180deg, rgb(255 255 255 / 0.88), color-mix(in srgb, var(--color-paper) 82%, transparent));
+  @variant dark {
+    background-image: linear-gradient(180deg, rgb(22 31 48 / 0.88), rgb(12 18 30 / 0.84));
+  }
+}
+
+/* Theme toggle circular reveal: let the JS clip-path animation drive the transition. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+/* Accessibility: brand violet (#7c6ee6) is only 3.8:1 on light surfaces, below
+   WCAG AA (4.5:1) for small text. In light mode, violet *text* uses the deeper
+   accent-ink; backgrounds, borders and dark mode keep the brand violet. */
+html:not(.dark) .text-accent {
+  color: var(--color-accent-ink);
 }

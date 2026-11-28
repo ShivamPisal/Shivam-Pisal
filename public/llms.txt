@@ -1,0 +1,35 @@
+# Shivam Pisal
+
+> AI-Assisted Software Engineer based in Pune, India. Builds Java Spring Boot backends, React interfaces, AWS cloud workflows, RAG systems, and industrial software (PLC/OPC UA, SQL Server).
+
+Portfolio: https://shivampisal.vercel.app/
+GitHub: https://github.com/ShivamPisal
+LinkedIn: https://www.linkedin.com/in/shivam-pisal
+Resume (PDF): https://shivampisal.vercel.app/resume.pdf
+
+## Experience
+
+- Software Engineer, CloudTrim Technologies (Mar 2026 – present)
+- Software Developer Intern, CloudTrim Technologies (Sep 2025 – Feb 2026)
+
+## Education and certification
+
+- B.Tech in Computer Science & Engineering, Sharad Institute of Technology College of Engineering
+- AWS Certified Developer – Associate
+
+## Skills
+
+Java, Spring Boot, REST APIs, Hibernate/JPA, React, JavaScript, Tailwind CSS, SQL (MySQL, SQL Server, PostgreSQL), AWS (Lambda, API Gateway, DynamoDB, S3, CloudFront), Docker, Git, industrial automation (PLC, OPC UA), RAG (embeddings, pgvector, Ollama), AI-assisted development (Cursor, Codex, Claude, GitHub Copilot).
+
+## Projects
+
+- Industrial Production & Inspection Platform: production tracking, inspection workflows, machine-data communication, PLC/OPC UA integration, SQL Server.
+- Document Q&A Assistant: offline RAG assistant (Spring Boot, React, PostgreSQL + pgvector, Ollama) with source-grounded answers.
+- Patient Records Portal: personal health records dashboard for vitals, documents, reminders, appointments and family access.
+- Serverless Feedback Web App: AWS Lambda, API Gateway, DynamoDB, S3, CloudFront. Source: https://github.com/ShivamPisal/Serverless-Feedback-Form
+- Smart Serve Cafeteria: full-stack ordering system (Spring Boot, MySQL).
+- React Portfolio Website: this site (React, Tailwind CSS, Vite).
+
+## Contact
+
+Open to full-time software engineering roles and freelance builds. Use the contact form at https://shivampisal.vercel.app/#contact or LinkedIn.

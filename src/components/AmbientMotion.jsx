@@ -1,4 +1,4 @@
-import { motion, useReducedMotion } from "framer-motion";
+import { m as motion, useReducedMotion } from "framer-motion";
 
 const bands = [
   "left-[4%] top-[12%] w-32 rotate-[18deg] sm:w-44 md:left-[8%] md:top-[14%] md:w-56",
@@ -14,7 +14,7 @@ function AmbientMotion() {
       {bands.map((className, index) => (
         <motion.div
           key={className}
-          className={`absolute h-px bg-gradient-to-r from-transparent via-metallic-gold/24 to-transparent ${className}`}
+          className={`absolute h-px bg-gradient-to-r from-transparent via-accent/24 to-transparent ${className}`}
           animate={
             reduceMotion
               ? undefined

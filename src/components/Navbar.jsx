@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, m as motion, useReducedMotion } from "framer-motion";
 import { navLinks } from "../data/portfolioData";
 import {
   BriefcaseBusiness,
@@ -51,6 +51,7 @@ function Navbar({ darkMode, onToggleTheme }) {
   useEffect(() => {
     const ids = navLinks.map((link) => link.id);
     let ticking = false;
+    let lastSection = null;
 
     const updateActiveSection = () => {
       const viewportAnchor = window.innerHeight * 0.28;
@@ -85,6 +86,11 @@ function Navbar({ darkMode, onToggleTheme }) {
         }
       });
 
+      // Close the mobile menu once the visitor scrolls into a different section.
+      if (currentSection !== lastSection) {
+        lastSection = currentSection;
+        setMenuOpen(false);
+      }
       setActiveSection(currentSection);
     };
 
@@ -107,10 +113,6 @@ function Navbar({ darkMode, onToggleTheme }) {
     };
   }, []);
 
-  useEffect(() => {
-    setMenuOpen(false);
-  }, [activeSection]);
-
   return (
     <motion.header
       initial={{ y: reduceMotion ? 0 : -28, opacity: 0 }}
@@ -122,15 +124,17 @@ function Navbar({ darkMode, onToggleTheme }) {
         <a
           href="#hero"
           onClick={(event) => handleNavClick(event, "hero")}
-          className="navbar-brand group flex items-center gap-3 rounded-[15px] focus-ring"
+          className="navbar-brand group flex items-center gap-3 rounded-sm focus-ring"
         >
           <img
-            src="/sp-logo-violet.png"
+            src="/sp-logo-112.webp"
+            width="56"
+            height="56"
             alt="SP Logo"
             className="h-10 w-10 object-contain transition-transform duration-300 group-hover:rotate-3 group-hover:scale-105 sm:w-14"
           />
-          <span className="navbar-brand-name hidden font-heading text-lg font-semibold text-vintage-dark dark:text-vintage-base sm:block">
-            Shivam <span className="text-metallic-gold">Pisal</span>
+          <span className="navbar-brand-name hidden font-heading text-lg font-semibold text-ink dark:text-paper sm:block">
+            Shivam <span className="text-accent">Pisal</span>
           </span>
         </a>
 
@@ -142,29 +146,30 @@ function Navbar({ darkMode, onToggleTheme }) {
             <a
               key={link.id}
               href={`#${link.id}`}
+              aria-current={activeSection === link.id ? "location" : undefined}
               onClick={(event) => handleNavClick(event, link.id)}
-            className={`navbar-link group relative rounded-[15px] px-3 py-2 text-sm font-medium transition duration-300 focus-ring ${
+            className={`navbar-link group relative rounded-sm px-3 py-2 text-sm font-medium transition duration-300 focus-ring ${
                 activeSection === link.id
-                  ? "font-semibold text-vintage-dark dark:text-vintage-base"
-                  : "text-vintage-dark/70 hover:text-vintage-dark dark:text-vintage-base/65 dark:hover:text-vintage-base"
+                  ? "font-semibold text-ink dark:text-paper"
+                  : "text-ink/70 hover:text-ink dark:text-paper/65 dark:hover:text-paper"
               }`}
             >
               {activeSection === link.id && (
                 <motion.span
                   layoutId="nav-active-pill"
-                  className="absolute inset-0 rounded-[15px] bg-metallic-gold/12 shadow-[inset_0_0_0_1px_rgba(124,110,230,0.2)]"
+                  className="absolute inset-0 rounded-sm bg-accent/12 inset-shadow-ring-accent"
                   transition={{ type: "spring", stiffness: 360, damping: 32 }}
                 />
               )}
               <span className="navbar-link-content relative z-10 inline-flex items-center gap-2">
-                <NavIcon size={15} strokeWidth={1.8} className={`navbar-link-icon ${activeSection === link.id ? "text-metallic-gold" : "text-current/65"}`} />
+                <NavIcon size={15} strokeWidth={1.8} className={`navbar-link-icon ${activeSection === link.id ? "text-accent" : "text-current/65"}`} />
                 {link.label}
               </span>
-              <span className="absolute left-4 right-4 bottom-1 h-px origin-left scale-x-0 bg-gradient-to-r from-metallic-gold via-metallic-champagne to-metallic-gold transition-transform duration-300 group-hover:scale-x-100" />
+              <span className="absolute left-4 right-4 bottom-1 h-px origin-left scale-x-0 bg-gradient-to-r from-accent via-accent-soft to-accent transition-transform duration-300 group-hover:scale-x-100" />
               {activeSection === link.id && (
                 <motion.span
                   layoutId="nav-underline"
-                  className="absolute left-4 right-4 bottom-1 h-px bg-gradient-to-r from-metallic-gold via-metallic-champagne to-metallic-copper"
+                  className="absolute left-4 right-4 bottom-1 h-px bg-gradient-to-r from-accent via-accent-soft to-steel"
                   transition={{ type: "spring", stiffness: 380, damping: 34 }}
                 />
               )}
@@ -177,8 +182,8 @@ function Navbar({ darkMode, onToggleTheme }) {
           <button
             type="button"
             onClick={onToggleTheme}
-            className="interactive-ring flex h-11 w-11 items-center justify-center rounded-full border border-metallic-gold/25 bg-vintage-base/70 text-vintage-dark transition focus-ring dark:bg-vintage-dark/65 dark:text-vintage-base"
-            aria-label="Toggle theme"
+            className="interactive-ring flex h-11 w-11 items-center justify-center rounded-full border border-accent/25 bg-paper/70 text-ink transition focus-ring dark:bg-ink/65 dark:text-paper"
+            aria-label={darkMode ? "Switch to light theme" : "Switch to dark theme"}
           >
             {darkMode ? <Sun size={18} /> : <Moon size={18} />}
           </button>
@@ -186,7 +191,7 @@ function Navbar({ darkMode, onToggleTheme }) {
           <button
             type="button"
             onClick={() => setMenuOpen((open) => !open)}
-            className="interactive-ring flex h-11 w-11 items-center justify-center rounded-full border border-metallic-gold/25 bg-vintage-base/70 text-vintage-dark transition focus-ring dark:bg-vintage-dark/65 dark:text-vintage-base md:hidden"
+            className="interactive-ring flex h-11 w-11 items-center justify-center rounded-full border border-accent/25 bg-paper/70 text-ink transition focus-ring dark:bg-ink/65 dark:text-paper md:hidden"
             aria-label="Toggle menu"
             aria-expanded={menuOpen}
           >
@@ -212,22 +217,23 @@ function Navbar({ darkMode, onToggleTheme }) {
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.24, delay: reduceMotion ? 0 : index * 0.035, ease: [0.22, 1, 0.36, 1] }}
                   href={`#${link.id}`}
+                  aria-current={activeSection === link.id ? "location" : undefined}
                   onClick={(event) => handleNavClick(event, link.id)}
-                  className={`flex items-center justify-between rounded-[15px] px-4 py-3 text-sm font-medium transition focus-ring ${
+                  className={`flex items-center justify-between rounded-sm px-4 py-3 text-sm font-medium transition focus-ring ${
                     activeSection === link.id
-                      ? "bg-metallic-gold/12 text-vintage-dark dark:text-vintage-base"
-                      : "text-vintage-dark/70 hover:bg-white/40 dark:text-vintage-base/72 dark:hover:bg-white/5"
+                      ? "bg-accent/12 text-ink dark:text-paper"
+                      : "text-ink/70 hover:bg-white/40 dark:text-paper/72 dark:hover:bg-white/5"
                   }`}
                 >
                   <span className="inline-flex items-center gap-3">
                     {(() => {
                       const NavIcon = navIconMap[link.id] ?? Home;
-                      return <NavIcon size={16} className={activeSection === link.id ? "text-metallic-gold" : "text-current/65"} />;
+                      return <NavIcon size={16} className={activeSection === link.id ? "text-accent" : "text-current/65"} />;
                     })()}
                     {link.label}
                   </span>
                   {activeSection === link.id && (
-                    <span className="h-2 w-2 rounded-full bg-metallic-gold shadow-[0_0_18px_rgba(124,110,230,0.38)]" />
+                    <span className="h-2 w-2 rounded-full bg-accent shadow-glow" />
                   )}
                 </motion.a>
               ))}

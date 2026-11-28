@@ -2,23 +2,24 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/png" href="/sp-logo-violet.png" />
-    <link rel="apple-touch-icon" href="/sp-logo-violet.png" />
-    <link rel="manifest" href="/site.webmanifest" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+      // Apply the saved theme before first paint so light-mode visitors don't see a dark flash.
+      (function () {
+        var theme = null;
+        try { theme = localStorage.getItem("theme"); } catch (e) {}
+        if (theme !== "light") document.documentElement.classList.add("dark");
+      })();
+    </script>
+    <link rel="icon" type="image/png" sizes="192x192" href="/sp-logo-192.png" />
+    <link rel="apple-touch-icon" href="/sp-logo-192.png" />
+    <link rel="manifest" href="/site.webmanifest" />
     <link rel="canonical" href="https://shivampisal.vercel.app/" />
     <link rel="alternate" hreflang="en-IN" href="https://shivampisal.vercel.app/" />
     <link rel="alternate" hreflang="x-default" href="https://shivampisal.vercel.app/" />
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <meta
       name="description"
       content="Official portfolio of Shivam Pisal, AI-Assisted Software Engineer in Pune building Java Spring Boot backends, React interfaces, AWS cloud workflows, RAG systems, and industrial software."
-    />
-    <meta
-      name="keywords"
-      content="Shivam Pisal, Shivam Pisal portfolio, shivampisal.vercel.app, shivampisal.in, Shivam Pisal software engineer, AI-assisted software engineer, Java developer, Spring Boot developer, React developer, AWS developer, RAG developer, industrial software developer, Pune software engineer"
     />
     <meta name="author" content="Shivam Pisal" />
     <meta name="creator" content="Shivam Pisal" />
@@ -38,9 +39,9 @@
     <meta property="og:url" content="https://shivampisal.vercel.app/" />
     <meta property="og:title" content="Shivam Pisal | AI-Assisted Software Engineer Portfolio" />
     <meta property="og:description" content="Explore Shivam Pisal's software engineering portfolio, projects, skills, experience, certifications, resume, and contact details." />
-    <meta property="og:image" content="https://shivampisal.vercel.app/linkedin-thumbnail.png" />
-    <meta property="og:image:secure_url" content="https://shivampisal.vercel.app/linkedin-thumbnail.png" />
-    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image" content="https://shivampisal.vercel.app/linkedin-thumbnail.jpg" />
+    <meta property="og:image:secure_url" content="https://shivampisal.vercel.app/linkedin-thumbnail.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="Shivam Pisal AI-Assisted Software Engineer portfolio preview" />
@@ -48,7 +49,7 @@
     <meta name="twitter:url" content="https://shivampisal.vercel.app/" />
     <meta name="twitter:title" content="Shivam Pisal | AI-Assisted Software Engineer Portfolio" />
     <meta name="twitter:description" content="Official portfolio of Shivam Pisal featuring Java, Spring Boot, React, AWS, SQL, RAG, industrial software, and AI-assisted development work." />
-    <meta name="twitter:image" content="https://shivampisal.vercel.app/linkedin-thumbnail.png" />
+    <meta name="twitter:image" content="https://shivampisal.vercel.app/linkedin-thumbnail.jpg" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -61,7 +62,6 @@
               "Shivam Pisal",
               "Shivam Pisal - AI-Assisted Software Engineer",
               "shivampisal.vercel.app",
-              "shivampisal.in",
               "Shivam Pisal Portfolio"
             ],
             "url": "https://shivampisal.vercel.app/",
@@ -89,14 +89,12 @@
             "@id": "https://shivampisal.vercel.app/#person",
             "name": "Shivam Pisal",
             "alternateName": [
-              "shivampisal.in",
               "shivampisal.vercel.app",
               "Shivam Pisal Software Engineer"
             ],
             "url": "https://shivampisal.vercel.app/",
-            "image": "https://shivampisal.vercel.app/linkedin-thumbnail.png",
+            "image": "https://shivampisal.vercel.app/shivam-pisal.jpg",
             "jobTitle": "AI-Assisted Software Engineer",
-            "email": "mailto:shivampisal.866@gmail.com",
             "address": {
               "@type": "PostalAddress",
               "addressLocality": "Pune",

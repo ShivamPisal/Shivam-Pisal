@@ -1,4 +1,4 @@
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 import { itemVariants } from "./Reveal";
 
 function SectionTitle({
@@ -14,13 +14,13 @@ function SectionTitle({
       variants={itemVariants}
       className={`mb-10 text-center md:mb-12 ${className}`}
     >
-      <p className="mb-3 text-[0.72rem] font-bold uppercase text-metallic-copper dark:text-metallic-champagne">
+      <p className="mb-3 text-label font-bold uppercase text-steel dark:text-accent-soft">
         {eyebrow}
       </p>
-      <h2 className={`mx-auto max-w-4xl text-balance font-heading text-[clamp(2rem,4.8vw,3.4rem)] font-bold leading-[1.08] text-vintage-dark dark:text-vintage-base ${titleClassName}`}>
+      <h2 className={`mx-auto max-w-4xl text-balance font-heading text-section font-bold leading-[1.08] text-ink dark:text-paper ${titleClassName}`}>
         {title}
       </h2>
-      <p className={`mx-auto mt-5 max-w-2xl text-pretty text-base leading-8 text-vintage-dark/74 dark:text-vintage-base/70 md:text-lg ${subtitleClassName}`}>
+      <p className={`mx-auto mt-5 max-w-2xl text-pretty text-base leading-8 text-ink/74 dark:text-paper/70 md:text-lg ${subtitleClassName}`}>
         {subtitle}
       </p>
       <motion.div
