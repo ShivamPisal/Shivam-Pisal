@@ -3,7 +3,7 @@
 //    no-JS visitors get the full content; the browser then hydrates it.
 // 2. Stamp sitemap.xml with the build date.
 import { createHash } from "node:crypto";
-import { readFile, rm, writeFile } from "node:fs/promises";
+import { readdir, readFile, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
 
@@ -20,6 +20,18 @@ const placeholder = '<div id="app"></div>';
 if (!page.includes(placeholder)) throw new Error("index.html has no empty #app placeholder");
 // (React 19 already emits <link rel="preload"> for the fetchPriority="high" hero photo.)
 page = page.replace(placeholder, `<div id="app">${appHtml}</div>`);
+
+// Preload the Latin subset of Outfit so it is ready before first paint. Without it the
+// page first renders in the system fallback font; on Linux/Android that font is wider,
+// and swapping to Outfit shifts the layout (CLS 0.12 measured in CI).
+const fontFile = (await readdir(path.join(dist, "assets"))).find((f) =>
+  /^outfit-latin-wght-normal-.*\.woff2$/.test(f),
+);
+if (!fontFile) throw new Error("Outfit latin woff2 not found in dist/assets");
+page = page.replace(
+  "</head>",
+  `  <link rel="preload" href="/assets/${fontFile}" as="font" type="font/woff2" crossorigin />\n  </head>`,
+);
 
 // Every inline executable script must be allowed by hash in the CSP (vercel.json),
 // otherwise the browser blocks it in production. Fail the build instead.
